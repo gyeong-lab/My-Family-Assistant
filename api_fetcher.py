@@ -548,6 +548,25 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         elif "총병상수" in itm:
             rec["total_beds"] = int(val)
 
+    # 12. DT_1YL202004: 노후주택비율 (30년 이상 노후주택 비율 -> 비노후 신축·준신축 비율, 2025)
+    for row in _query("101", "DT_1YL202004", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = row.get("ITM_NM") or ""
+        val = _f(row.get("DT"))
+        if code and "노후주택비율" in itm and val is not None:
+            rec = out.setdefault(code, {})
+            rec["old_housing_pct"] = round(val, 2)
+            rec["non_old_housing_pct"] = round(100.0 - val, 2)
+
+    # 13. DT_MLTM_5721: 시도별 대중교통 접근시간 (10분 이내 접근 비율 = 역세권·대중교통 접근성, 2025)
+    for row in _query("116", "DT_MLTM_5721", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = (row.get("ITM_NM") or "").strip()
+        val = _f(row.get("DT"))
+        if code and itm in ("5분미만", "5분~10분") and val is not None:
+            rec = out.setdefault(code, {})
+            rec["transit_within_10m_pct"] = round((rec.get("transit_within_10m_pct") or 0.0) + val, 2)
+
     return out
 
 

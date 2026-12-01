@@ -30,12 +30,14 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("reb_total_jeonse_man", "주택종합 평균 전세가격(만원)", False),
         ("reb_total_wolse_man", "주택종합 평균 월세가격(만원)", False),
         ("housing_asset_under_300m_pct", "예산(3억원 이하) 충족 가능 주택 비중(%)", True),
+        ("non_old_housing_pct", "[신] 비노후(30년 미만) 주택 비율(%)", True),
     ],
     "childcare": [
         ("daycare_per_1k_infants", "영유아 1,000명당 어린이집 수(개)", True),
     ],
     "education": [
         ("schools_per_1k_students", "학령인구 1,000명당 초·중·고 학교 수(개)", True),
+        ("elementary_schools_per_1k_students", "[초] 학령인구 1,000명당 초등학교 수(개)", True),
         ("students_per_class", "학급당 학생 수(명)", False),
     ],
     "medical": [
@@ -47,6 +49,7 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     "living": [
         ("park_area_per_1k", "인구 천명당 도시공원 조성면적(천㎡)", True),
         ("libraries_per_10k", "인구 1만 명당 공공도서관 수(개)", True),
+        ("transit_within_10m_pct", "[역] 10분 이내 대중교통 접근 비율(%)", True),
     ],
     "safety": [
         ("safety_grade_avg", "공식 지역안전등급 평균(1~5등급, 낮을수록 안전)", False),
@@ -69,6 +72,9 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "employment_rate": {"raw_name": "15~64세 고용률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2025", "unit": "%"},
     "unemployment_rate": {"raw_name": "실업률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2025", "unit": "%"},
     "newlywed_income_median_man": {"raw_name": "초혼 신혼부부 소득 중앙값", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "만원"},
+    "non_old_housing_pct": {"raw_name": "100 - 30년 이상 노후주택비율(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL202004)", "year": "2025", "unit": "%"},
+    "elementary_schools_per_1k_students": {"raw_name": "초등학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
+    "transit_within_10m_pct": {"raw_name": "대중교통 10분 이내(5분미만+5~10분) 접근 비율(시도)", "source": "국토교통부 KOSIS (116/DT_MLTM_5721)", "year": "2025", "unit": "%"},
     "park_area_per_1k": {"raw_name": "인구 천명당 도시공원조성면적(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21281)", "year": "2025", "unit": "천㎡/천명"},
     "libraries_per_10k": {"raw_name": "공공도서관 수 ÷ 총인구×10,000", "source": "행정안전부 KOSIS (110/DT_110001_A033)", "year": "2024", "unit": "개/만명"},
     "safety_grade_avg": {"raw_name": "지역안전등급현황 6개 분야(교통·화재·범죄·생활안전·자살·감염병) 평균 등급", "source": "행정안전부 KOSIS (101/DT_1YL20341)", "year": "2024", "unit": "등급"},
