@@ -863,6 +863,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "libraries_per_10k": safe_div(kosis_red_map.get("library_count", {}).get(code, {}).get("val"), total_pop, 10000.0),
             # MOLIT Apt Rent OpenAPI sample + REB(한국부동산원) KOSIS 84m2 매매/전세 실거래 중위가격
             "molit_sample_district": molit_map.get(code, {}).get("sample_district"),
+            "apt_sale_median_man": kosis_ext_map.get(code, {}).get("apt_sale_median_84_man"),
             "apt_sale_median_84_man": kosis_ext_map.get(code, {}).get("apt_sale_median_84_man"),
             "apt_jeonse_reb_84_man": kosis_ext_map.get(code, {}).get("apt_jeonse_median_84_man"),
             "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man") or kosis_ext_map.get(code, {}).get("apt_jeonse_median_84_man") or kosis_dom_map.get(code, {}).get("reb_apt_jeonse_84_man"),

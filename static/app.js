@@ -737,16 +737,20 @@ function collectRecommendInput() {
   DOMAIN_ORDER.forEach((d) => {
     weights[d] = Number(document.getElementById(`wSlider_${d}`).value);
   });
+  const optNum = (id) => {
+    const v = document.getElementById(id)?.value;
+    return v === "" || v === undefined || v === null ? null : Number(v);
+  };
   return {
-    monthly_income_man: Number(document.getElementById("recIncome").value),
-    own_funds_man: Number(document.getElementById("recFunds").value),
+    monthly_income_man: Number(document.getElementById("recIncome").value || 0),
+    own_funds_man: Number(document.getElementById("recFunds").value || 0),
     housing_mode: document.getElementById("recHousingMode").value,
-    max_jeonse_man: Number(document.getElementById("recMaxJeonse").value),
-    max_sale_man: Number(document.getElementById("recMaxSale").value),
-    max_wolse_deposit_man: Number(document.getElementById("recMaxWolseDep").value),
-    max_wolse_monthly_man: Number(document.getElementById("recMaxWolseMon").value),
-    annual_rate_pct: Number(document.getElementById("recRate").value),
-    max_burden_ratio_pct: Number(document.getElementById("recBurdenLimit").value),
+    max_jeonse_man: optNum("recMaxJeonse"),
+    max_sale_man: optNum("recMaxSale"),
+    max_wolse_deposit_man: optNum("recMaxWolseDep"),
+    max_wolse_monthly_man: optNum("recMaxWolseMon"),
+    annual_rate_pct: optNum("recRate") ?? 3.8,
+    max_burden_ratio_pct: optNum("recBurdenLimit"),
     child_count: Number(document.getElementById("recChildCount")?.value || 0),
     weights,
   };
