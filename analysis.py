@@ -38,6 +38,8 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     ],
     "education": [
         ("students_per_teacher", "교원 1인당 학생 수(명, 낮을수록 유리)", False),
+        ("total_schools_count", "초·중·고 학교 총수(NEIS)", True),
+        ("schools_per_10k_students", "학령인구 1만명당 초·중·고 학교 수(NEIS)", True),
     ],
     "medical": [
         ("pediatrics_per_10k_children", "아동 1만명당 소아청소년과 수(심평원)", True),

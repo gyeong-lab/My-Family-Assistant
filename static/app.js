@@ -547,6 +547,7 @@ function renderCompareTable(compared) {
     ["아동 만명당 소아청소년과(심평원)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
     ["인구 10만명당 산부인과(심평원)", (c) => fmtNum(c.raw.obgyn_per_100k, "개")],
     ["교원 1인당 학생 수(KOSIS)", (c) => fmtNum(c.raw.students_per_teacher, "명")],
+    ["초·중·고 학교 총수(NEIS)", (c) => fmtNum(c.raw.total_schools_count, "개")],
     ["인구 천명당 도시공원면적", (c) => fmtNum(c.raw.park_area_per_1k, "천㎡")],
     ["아동 만명당 어린이 교통사고", (c) => fmtNum(c.raw.child_traffic_accidents_per_10k, "건")],
     ["자동차 천대당 교통사고", (c) => fmtNum(c.raw.traffic_accidents_per_1k_cars, "건")],

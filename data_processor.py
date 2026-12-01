@@ -713,9 +713,11 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     hira_cache_path = os.path.join(raw_dir, "api_cache", "hira_medical.json")
     molit_cache_path = os.path.join(raw_dir, "api_cache", "molit_rent.json")
     kosis_dom_path = os.path.join(raw_dir, "api_cache", "kosis_domains.json")
+    neis_path = os.path.join(raw_dir, "api_cache", "neis_schools.json")
     raw_hira = json.load(open(hira_cache_path, encoding="utf-8")) if os.path.exists(hira_cache_path) else {}
     raw_molit = json.load(open(molit_cache_path, encoding="utf-8")) if os.path.exists(molit_cache_path) else {}
     kosis_dom_map = json.load(open(kosis_dom_path, encoding="utf-8")) if os.path.exists(kosis_dom_path) else {}
+    neis_map = json.load(open(neis_path, encoding="utf-8")) if os.path.exists(neis_path) else {}
     hira_map = {API_TO_KOSIS.get(k, k): v for k, v in raw_hira.items()}
     molit_map = {API_TO_KOSIS.get(k, k): v for k, v in raw_molit.items()}
 
@@ -801,8 +803,13 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "apt_wolse_deposit_man": molit_map.get(code, {}).get("apt_wolse_deposit_median_man"),
             "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man"),
             "apt_wolse_tx_count": molit_map.get(code, {}).get("apt_wolse_tx_count"),
-            # KOSIS OpenAPI Education / Living / Safety (2025)
+            # KOSIS OpenAPI Education / Living / Safety (2025) & NEIS School Info
             "students_per_teacher": kosis_dom_map.get(code, {}).get("students_per_teacher"),
+            "elementary_schools_count": neis_map.get(code, {}).get("elementary_schools_count"),
+            "middle_schools_count": neis_map.get(code, {}).get("middle_schools_count"),
+            "high_schools_count": neis_map.get(code, {}).get("high_schools_count"),
+            "total_schools_count": neis_map.get(code, {}).get("total_schools_count"),
+            "schools_per_10k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 10000.0),
             "park_area_per_1k": kosis_dom_map.get(code, {}).get("park_area_per_1k"),
             "child_traffic_accidents": kosis_dom_map.get(code, {}).get("child_traffic_accidents"),
             "child_traffic_accidents_per_10k": safe_div(kosis_dom_map.get(code, {}).get("child_traffic_accidents"), child_pop, 10000.0),

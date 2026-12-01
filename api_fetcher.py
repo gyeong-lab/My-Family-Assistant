@@ -49,7 +49,7 @@ SGIS_TO_STD_CODE = {}
 
 def load_env(path: str = ENV_PATH) -> Dict[str, str]:
     env: Dict[str, str] = {}
-    for k in ("KOSIS_API_KEY", "HIRA_HOSPITAL_API_KEY", "MOLIT_APT_RENT_API_KEY", "SGIS_CONSUMER_KEY", "SGIS_CONSUMER_SECRET", "GEMINI_API_KEY"):
+    for k in ("KOSIS_API_KEY", "HIRA_HOSPITAL_API_KEY", "MOLIT_APT_RENT_API_KEY", "SGIS_CONSUMER_KEY", "SGIS_CONSUMER_SECRET", "GEMINI_API_KEY", "NEIS_API_KEY"):
         v = os.environ.get(k, "").strip()
         if v:
             env[k] = v
@@ -354,6 +354,61 @@ def fetch_kosis_domain_indicators(api_key: str) -> Dict[str, Dict[str, Any]]:
     return out
 
 
+# 17개 시도교육청 코드 -> KOSIS 시도코드
+NEIS_SIDO_CODES: List[Tuple[str, str, str]] = [
+    ("11", "B10", "서울특별시"), ("21", "C10", "부산광역시"), ("22", "D10", "대구광역시"),
+    ("23", "E10", "인천광역시"), ("24", "F10", "광주광역시"), ("25", "G10", "대전광역시"),
+    ("26", "H10", "울산광역시"), ("29", "I10", "세종특별자치시"), ("31", "J10", "경기도"),
+    ("32", "K10", "강원특별자치도"), ("33", "M10", "충청북도"), ("34", "N10", "충청남도"),
+    ("35", "P10", "전북특별자치도"), ("36", "Q10", "전라남도"), ("37", "R10", "경상북도"),
+    ("38", "S10", "경상남도"), ("39", "T10", "제주특별자치도"),
+]
+
+
+def fetch_neis_schools(api_key: str) -> Dict[str, Dict[str, Any]]:
+    """Fetch 17-sido elementary, middle, and high school counts from NEIS schoolInfo API."""
+    url = "https://open.neis.go.kr/hub/schoolInfo"
+    session = _build_session()
+    kinds = [
+        ("elementary_schools_count", "초등학교"),
+        ("middle_schools_count", "중학교"),
+        ("high_schools_count", "고등학교"),
+    ]
+
+    def _fetch_one(item: Tuple[str, str, str]) -> Tuple[str, Dict[str, Any]]:
+        kosis_code, atpt, name = item
+        rec: Dict[str, Any] = {}
+        for field, kind_nm in kinds:
+            try:
+                r = session.get(
+                    url,
+                    params={
+                        "KEY": api_key,
+                        "Type": "json",
+                        "pIndex": 1,
+                        "pSize": 1,
+                        "ATPT_OFCDC_SC_CODE": atpt,
+                        "SCHUL_KND_SC_NM": kind_nm,
+                    },
+                    timeout=10,
+                )
+                head = r.json().get("schoolInfo", [{}])[0].get("head", []) if r.status_code == 200 else []
+                cnt = head[0].get("list_total_count") if head else None
+                rec[field] = int(cnt) if cnt is not None else None
+            except Exception as exc:
+                logger.warning("[NEIS] %s %s failed: %s", name, kind_nm, exc)
+                rec[field] = None
+        vals = [rec.get(k) for k, _ in kinds if rec.get(k) is not None]
+        rec["total_schools_count"] = sum(vals) if vals else None
+        return kosis_code, rec
+
+    out: Dict[str, Dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for code, rec in ex.map(_fetch_one, NEIS_SIDO_CODES):
+            out[code] = rec
+    return out
+
+
 def run_all() -> Dict[str, Any]:
     os.makedirs(CACHE_DIR, exist_ok=True)
     env = load_env()
@@ -388,6 +443,13 @@ def run_all() -> Dict[str, Any]:
             json.dump(kosis_dom, f, ensure_ascii=False, indent=2)
         summary["kosis_domain_regions"] = len(kosis_dom)
         logger.info("[API] Saved KOSIS education/living/safety data for %d sidos", len(kosis_dom))
+
+    if env.get("NEIS_API_KEY"):
+        neis = fetch_neis_schools(env["NEIS_API_KEY"])
+        with open(os.path.join(CACHE_DIR, "neis_schools.json"), "w", encoding="utf-8") as f:
+            json.dump(neis, f, ensure_ascii=False, indent=2)
+        summary["neis_regions"] = len(neis)
+        logger.info("[API] Saved NEIS school counts for %d sidos", len(neis))
 
     return summary
 
