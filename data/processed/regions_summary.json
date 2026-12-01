@@ -134,6 +134,9 @@
     "old_housing_pct": 29.9,
     "non_old_housing_pct": 70.1,
     "transit_within_10m_pct": 68.82,
+    "restaurants_per_10k": 98.36,
+    "large_retail_per_capita": 252.62,
+    "culture_facilities_per_100k": 5.1,
     "park_area_per_1k": 4.6,
     "safety_grade_avg": 2.33,
     "safety_grades": {
@@ -500,6 +503,9 @@
     "old_housing_pct": 34.8,
     "non_old_housing_pct": 65.2,
     "transit_within_10m_pct": 65.06,
+    "restaurants_per_10k": 110.97,
+    "large_retail_per_capita": 186.74,
+    "culture_facilities_per_100k": 4.5,
     "park_area_per_1k": 12.1,
     "safety_grade_avg": 3.33,
     "safety_grades": {
@@ -866,6 +872,9 @@
     "old_housing_pct": 32.6,
     "non_old_housing_pct": 67.4,
     "transit_within_10m_pct": 68.59,
+    "restaurants_per_10k": 108.99,
+    "large_retail_per_capita": 169.53,
+    "culture_facilities_per_100k": 4.5,
     "park_area_per_1k": 9.8,
     "safety_grade_avg": 3.83,
     "safety_grades": {
@@ -1232,6 +1241,9 @@
     "old_housing_pct": 31.6,
     "non_old_housing_pct": 68.4,
     "transit_within_10m_pct": 67.83,
+    "restaurants_per_10k": 91.54,
+    "large_retail_per_capita": 93.58,
+    "culture_facilities_per_100k": 4.2,
     "park_area_per_1k": 13.4,
     "safety_grade_avg": 2.83,
     "safety_grades": {
@@ -1598,6 +1610,9 @@
     "old_housing_pct": 31.1,
     "non_old_housing_pct": 68.9,
     "transit_within_10m_pct": 69.57,
+    "restaurants_per_10k": 100.32,
+    "large_retail_per_capita": 113.25,
+    "culture_facilities_per_100k": 6.4,
     "park_area_per_1k": 13.0,
     "safety_grade_avg": 3.0,
     "safety_grades": {
@@ -1964,6 +1979,9 @@
     "old_housing_pct": 40.0,
     "non_old_housing_pct": 60.0,
     "transit_within_10m_pct": 66.96,
+    "restaurants_per_10k": 110.83,
+    "large_retail_per_capita": 177.88,
+    "culture_facilities_per_100k": 4.4,
     "park_area_per_1k": 13.6,
     "safety_grade_avg": 3.17,
     "safety_grades": {
@@ -2330,6 +2348,9 @@
     "old_housing_pct": 32.4,
     "non_old_housing_pct": 67.6,
     "transit_within_10m_pct": 67.95,
+    "restaurants_per_10k": 122.03,
+    "large_retail_per_capita": 135.58,
+    "culture_facilities_per_100k": 4.5,
     "park_area_per_1k": 10.7,
     "safety_grade_avg": 3.0,
     "safety_grades": {
@@ -2696,6 +2717,9 @@
     "old_housing_pct": 7.8,
     "non_old_housing_pct": 92.2,
     "transit_within_10m_pct": 66.55,
+    "restaurants_per_10k": 88.63,
+    "large_retail_per_capita": 145.93,
+    "culture_facilities_per_100k": 7.4,
     "park_area_per_1k": 61.9,
     "safety_grade_avg": 2.5,
     "safety_grades": {
@@ -3062,6 +3086,9 @@
     "old_housing_pct": 20.7,
     "non_old_housing_pct": 79.3,
     "transit_within_10m_pct": 67.72,
+    "restaurants_per_10k": 91.52,
+    "large_retail_per_capita": 125.12,
+    "culture_facilities_per_100k": 4.6,
     "park_area_per_1k": 11.3,
     "safety_grade_avg": 1.5,
     "safety_grades": {
@@ -3428,6 +3455,9 @@
     "old_housing_pct": 35.6,
     "non_old_housing_pct": 64.4,
     "transit_within_10m_pct": 60.66,
+    "restaurants_per_10k": 171.42,
+    "large_retail_per_capita": 53.8,
+    "culture_facilities_per_100k": 16.5,
     "park_area_per_1k": 15.7,
     "safety_grade_avg": 3.67,
     "safety_grades": {
@@ -3794,6 +3824,9 @@
     "old_housing_pct": 34.1,
     "non_old_housing_pct": 65.9,
     "transit_within_10m_pct": 64.45,
+    "restaurants_per_10k": 135.17,
+    "large_retail_per_capita": 62.56,
+    "culture_facilities_per_100k": 9.2,
     "park_area_per_1k": 15.7,
     "safety_grade_avg": 2.83,
     "safety_grades": {
@@ -4160,6 +4193,9 @@
     "old_housing_pct": 28.2,
     "non_old_housing_pct": 71.8,
     "transit_within_10m_pct": 63.71,
+    "restaurants_per_10k": 130.33,
+    "large_retail_per_capita": 73.47,
+    "culture_facilities_per_100k": 9.5,
     "park_area_per_1k": 12.1,
     "safety_grade_avg": 3.17,
     "safety_grades": {
@@ -4526,6 +4562,9 @@
     "old_housing_pct": 40.5,
     "non_old_housing_pct": 59.5,
     "transit_within_10m_pct": 62.44,
+    "restaurants_per_10k": 117.33,
+    "large_retail_per_capita": 54.76,
+    "culture_facilities_per_100k": 10.9,
     "park_area_per_1k": 20.1,
     "safety_grade_avg": 2.67,
     "safety_grades": {
@@ -4892,6 +4931,9 @@
     "old_housing_pct": 45.6,
     "non_old_housing_pct": 54.4,
     "transit_within_10m_pct": 62.59,
+    "restaurants_per_10k": 126.26,
+    "large_retail_per_capita": 33.2,
+    "culture_facilities_per_100k": 13.6,
     "park_area_per_1k": 27.1,
     "safety_grade_avg": 3.67,
     "safety_grades": {
@@ -5258,6 +5300,9 @@
     "old_housing_pct": 40.4,
     "non_old_housing_pct": 59.6,
     "transit_within_10m_pct": 64.41,
+    "restaurants_per_10k": 142.29,
+    "large_retail_per_capita": 38.39,
+    "culture_facilities_per_100k": 9.0,
     "park_area_per_1k": 16.5,
     "safety_grade_avg": 3.33,
     "safety_grades": {
@@ -5624,6 +5669,9 @@
     "old_housing_pct": 35.1,
     "non_old_housing_pct": 64.9,
     "transit_within_10m_pct": 64.68,
+    "restaurants_per_10k": 132.85,
+    "large_retail_per_capita": 78.22,
+    "culture_facilities_per_100k": 7.2,
     "park_area_per_1k": 16.4,
     "safety_grade_avg": 2.83,
     "safety_grades": {
@@ -5990,6 +6038,9 @@
     "old_housing_pct": 31.3,
     "non_old_housing_pct": 68.7,
     "transit_within_10m_pct": 62.65,
+    "restaurants_per_10k": 179.91,
+    "large_retail_per_capita": 70.03,
+    "culture_facilities_per_100k": 18.9,
     "park_area_per_1k": 18.8,
     "safety_grade_avg": 3.33,
     "safety_grades": {

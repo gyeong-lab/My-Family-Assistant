@@ -290,7 +290,7 @@ KOSIS_NAME_TO_CODE = {
     "광주광역시": "24", "대전광역시": "25", "울산광역시": "26", "세종특별자치시": "29",
     "경기도": "31", "강원특별자치도": "32", "강원도": "32", "충청북도": "33",
     "충청남도": "34", "전북특별자치도": "35", "전라북도": "35", "전라남도": "36",
-    "경상북도": "37", "경상남도": "38", "제주특별자치도": "39",
+    "경상북도": "37", "경상남도": "38", "제주특별자치도": "39", "제주도": "39",
     "서울": "11", "부산": "21", "대구": "22", "인천": "23",
     "광주": "24", "대전": "25", "울산": "26", "세종": "29",
     "경기": "31", "강원": "32", "충북": "33", "충남": "34",
@@ -566,6 +566,31 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and itm in ("5분미만", "5분~10분") and val is not None:
             rec = out.setdefault(code, {})
             rec["transit_within_10m_pct"] = round((rec.get("transit_within_10m_pct") or 0.0) + val, 2)
+
+    # 14. DT_3KB9020: 음식점업 사업체 수 (2024)
+    for row in _query("101", "DT_3KB9020", "Y", "2024", "2024", {"objL1": "ALL", "objL2": "ALL", "objL3": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        c2 = (row.get("C2_NM") or "").strip()
+        itm = (row.get("ITM_NM") or "").strip()
+        val = _f(row.get("DT"))
+        if code and c2 == "음식점업" and itm == "사업체수" and val is not None:
+            out.setdefault(code, {})["restaurant_count"] = int(val)
+
+    # 15. DT_1K41005: 시도별 대형소매점(백화점·대형마트) 판매액 (2026.09, 백만원)
+    for row in _query("101", "DT_1K41005", "M", "202609", "202609", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = (row.get("ITM_NM") or "").strip()
+        val = _f(row.get("DT"))
+        if code and "대형소매점" in itm and val is not None:
+            out.setdefault(code, {})["large_retail_sales_m"] = round(val, 1)
+
+    # 16. DT_1YL20931: 인구 십만명당 문화기반시설수 (2024)
+    for row in _query("101", "DT_1YL20931", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = (row.get("ITM_NM") or "").strip()
+        val = _f(row.get("DT"))
+        if code and "인구십만명당" in itm and val is not None:
+            out.setdefault(code, {})["culture_facilities_per_100k"] = round(val, 2)
 
     return out
 
