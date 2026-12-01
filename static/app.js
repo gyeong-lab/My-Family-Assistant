@@ -367,13 +367,18 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
     .filter((r) => r.net_migration_rate !== null && r.net_migration_rate !== undefined)
     .sort((a, b) => b.net_migration_rate - a.net_migration_rate);
 
+  const ageGrp = document.getElementById("migAgeGroup")?.value || "total";
+  const ageLabel = ageGrp === "youth" ? "청년층(20~34세)" : (ageGrp === "infant" ? "영유아(0~4세)" : "전체 연령");
+  const nrTitleEl = document.getElementById("netRateChartTitle");
+  if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰)`;
+
   destroyChart("netRate");
   APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
     type: "bar",
     data: {
       labels: sortedRate.map((r) => r.region_name),
       datasets: [{
-        label: "순이동률 (천명당, ‰)",
+        label: `${ageLabel} 순이동률 (천명당, ‰)`,
         data: sortedRate.map((r) => r.net_migration_rate),
         backgroundColor: sortedRate.map((r) => (r.net_migration_rate >= 0 ? "#2b6cb0" : "#e53e3e")),
       }],
