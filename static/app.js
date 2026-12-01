@@ -93,6 +93,9 @@ function setupEventListeners() {
   document.getElementById("btnRunCompare").addEventListener("click", runRegionCompare);
 
   document.getElementById("recHousingMode").addEventListener("change", toggleHousingInputs);
+  ["recFunds", "recMaxLoan"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", syncHousingBudgetFromFundsAndLoan);
+  });
   document.getElementById("recPreset").addEventListener("change", () => {
     applyPresetWeights();
     if (APP.ready) runRecommendation();
@@ -956,6 +959,16 @@ function applyChildAgeSuggestion() {
   applyPresetWeights();
 }
 
+function syncHousingBudgetFromFundsAndLoan() {
+  const funds = Number(document.getElementById("recFunds")?.value || 0);
+  const loan = Number(document.getElementById("recMaxLoan")?.value || 0);
+  const total = Math.max(0, funds + loan);
+  const jeonseEl = document.getElementById("recMaxJeonse");
+  const saleEl = document.getElementById("recMaxSale");
+  if (jeonseEl) jeonseEl.value = total;
+  if (saleEl) saleEl.value = total;
+}
+
 function toggleHousingInputs() {
   const mode = document.getElementById("recHousingMode").value;
   document.getElementById("grpMaxJeonse").classList.toggle("hidden", mode !== "jeonse");
@@ -1172,7 +1185,7 @@ function resetRecommendForm() {
   document.getElementById("recFunds").value = 15000;
   if (document.getElementById("recMaxLoan")) document.getElementById("recMaxLoan").value = 40000;
   document.getElementById("recHousingMode").value = "jeonse";
-  document.getElementById("recMaxJeonse").value = 100000;
+  syncHousingBudgetFromFundsAndLoan();
   if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
   document.getElementById("recPreset").value = "balanced";
   toggleHousingInputs();
