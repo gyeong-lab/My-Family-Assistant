@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.pytest_cache/
+tests/
+submission/
+.env
+*.pyc
+*.lnk
+*.xlsx
+청년의 지역간 이동 데이터/
