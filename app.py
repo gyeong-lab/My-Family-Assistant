@@ -363,6 +363,128 @@ def api_sensitivity():
     return api_response(True, res)
 
 
+def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[str, Any]:
+    """Use Gemini to decide if an external KOSIS table is needed, then query KOSIS OpenAPI live."""
+    import requests as http_requests
+    import api_fetcher
+
+    if not kosis_key or not gemini_key:
+        return {"used": False}
+
+    # 1. Ask Gemini if external KOSIS search is needed & extract a concise Korean search keyword
+    route_prompt = (
+        "사용자의 질문이 현재 웹앱에 이미 로드된 7개 분야(주거·육아·교육·의료·경제·생활·안전), "
+        "17개 시도 점수, 추천/가중치/대출/부담률/순이동/신혼부부 통계만으로 답할 수 있는지 판단하세요.\n"
+        "만약 보유 데이터에 없는 새로운 공공통계(예: 혼인건수, 이혼율, 사교육비, 빈집, 행복주택, 범죄율 등)를 묻는다면 "
+        "JSON으로 {\"needs_kosis\": true, \"keyword\": \"2~6자 한글 통계검색어\"} 를 출력하세요.\n"
+        "보유 데이터나 추천 규칙 질문이면 {\"needs_kosis\": false, \"keyword\": \"\"} 를 출력하세요.\n"
+        f"질문: {question}"
+    )
+    keyword = ""
+    try:
+        r = http_requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+            params={"key": gemini_key},
+            json={
+                "contents": [{"parts": [{"text": route_prompt}]}],
+                "generationConfig": {"temperature": 0.0, "maxOutputTokens": 80, "responseMimeType": "application/json"},
+            },
+            timeout=10,
+        )
+        if r.status_code == 200:
+            txt = "".join(
+                p.get("text", "")
+                for p in r.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            ).strip()
+            parsed = json.loads(txt)
+            if not parsed.get("needs_kosis"):
+                return {"used": False}
+            keyword = str(parsed.get("keyword") or "").strip()
+    except Exception as exc:
+        logger.info("[CHAT-KOSIS] route skipped: %s", exc)
+        return {"used": False}
+
+    if not keyword:
+        return {"used": False}
+
+    # 2. Search KOSIS statisticsSearch.do
+    try:
+        sr = http_requests.get(
+            "https://kosis.kr/openapi/statisticsSearch.do",
+            params={"method": "getList", "apiKey": kosis_key, "searchNm": keyword, "format": "json", "jsonVD": "Y"},
+            timeout=10,
+        ).json()
+    except Exception as exc:
+        logger.warning("[CHAT-KOSIS] search failed: %s", exc)
+        return {"used": True, "keyword": keyword, "found": False, "rows": []}
+
+    if not isinstance(sr, list) or not sr:
+        return {"used": True, "keyword": keyword, "found": False, "rows": []}
+
+    # 3. Try top 3 candidate tables for 17-sido or national rows
+    for cand in sr[:3]:
+        org_id = cand.get("ORG_ID")
+        tbl_id = cand.get("TBL_ID")
+        tbl_nm = cand.get("TBL_NM")
+        end_prd = str(cand.get("END_PRD_DE") or "2025")
+        if not org_id or not tbl_id:
+            continue
+        for objs in ({"objL1": "ALL", "objL2": ""}, {"objL1": "ALL", "objL2": "ALL"}):
+            try:
+                pr = http_requests.get(
+                    "https://kosis.kr/openapi/Param/statisticsParameterData.do",
+                    params={
+                        "method": "getList",
+                        "apiKey": kosis_key,
+                        "itmId": "ALL",
+                        "format": "json",
+                        "jsonVD": "Y",
+                        "prdSe": "Y",
+                        "startPrdDe": end_prd,
+                        "endPrdDe": end_prd,
+                        "orgId": org_id,
+                        "tblId": tbl_id,
+                        **objs,
+                    },
+                    timeout=12,
+                ).json()
+            except Exception:
+                continue
+            if isinstance(pr, list) and pr:
+                compact = []
+                for row in pr:
+                    c1 = (row.get("C1_NM") or "").strip()
+                    if c1 in api_fetcher.KOSIS_NAME_TO_CODE or c1 in ("전국", "전체", "계"):
+                        compact.append({
+                            "지역": c1,
+                            "구분": (row.get("C2_NM") or "").strip(),
+                            "항목": (row.get("ITM_NM") or "").strip(),
+                            "단위": (row.get("UNIT_NM") or "").strip(),
+                            "시점": row.get("PRD_DE"),
+                            "값": row.get("DT"),
+                        })
+                if not compact:
+                    compact = [
+                        {
+                            "구분1": (row.get("C1_NM") or "").strip(),
+                            "구분2": (row.get("C2_NM") or "").strip(),
+                            "항목": (row.get("ITM_NM") or "").strip(),
+                            "단위": (row.get("UNIT_NM") or "").strip(),
+                            "시점": row.get("PRD_DE"),
+                            "값": row.get("DT"),
+                        }
+                        for row in pr[:30]
+                    ]
+                return {
+                    "used": True,
+                    "keyword": keyword,
+                    "found": True,
+                    "source": f"KOSIS {org_id}/{tbl_id} ({tbl_nm}, {end_prd})",
+                    "rows": compact[:45],
+                }
+    return {"used": True, "keyword": keyword, "found": False, "rows": []}
+
+
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
     import requests as http_requests
@@ -404,12 +526,27 @@ def api_chat():
         })
     domain_spec = {d: [m[1] for m in ms] for d, ms in analysis.DOMAIN_METRICS.items()}
     user_ctx = body.get("context") or {}
+    live_kosis = _live_kosis_lookup(question, env.get("KOSIS_API_KEY", ""), api_key)
+    live_kosis_block = ""
+    if live_kosis.get("used"):
+        if live_kosis.get("found"):
+            live_kosis_block = (
+                f"\n\n[실시간 KOSIS OpenAPI 조회 결과 - 출처: {live_kosis['source']}]\n"
+                f"{json.dumps(live_kosis['rows'], ensure_ascii=False)}"
+            )
+        else:
+            live_kosis_block = (
+                f"\n\n[실시간 KOSIS OpenAPI 조회 결과]\n"
+                f"검색어 '{live_kosis.get('keyword')}'로 KOSIS OpenAPI를 조회했으나 해당 조건의 통계 수치를 찾지 못했습니다."
+            )
+
     sys_prompt = (
         "당신은 'My Family Assistant(우리 가족 정착도우미)' 웹앱의 경영통계·공공데이터 해설 AI 질문봇입니다. "
-        "반드시 아래 [추천 알고리즘 및 자동 보정 규칙], [7개 분야별 실제 평가 지표], [17개 시도 공공데이터 및 분야별 점수], [현재 사용자 화면 컨텍스트]를 근거로 한국어로 간결하고 정확하게 답변하세요. "
+        "반드시 아래 [추천 알고리즘 및 자동 보정 규칙], [7개 분야별 실제 평가 지표], [17개 시도 공공데이터 및 분야별 점수], [현재 사용자 화면 컨텍스트] 및 [실시간 KOSIS OpenAPI 조회 결과]만을 근거로 한국어로 간결하고 정확하게 답변하세요. "
         "사용자가 가중치 자동 보정, 표준화 방식, 예산·대출 필터 규칙을 질문하면 아래 [추천 알고리즘 및 자동 보정 규칙]을 그대로 명확히 설명하세요. "
         "특정 분야 가중치를 100%로 두고 나머지를 0%로 설정하면 해당 분야 점수만 100% 반영됩니다(타 분야가 섞이지 않음). "
-        "아래 데이터·규칙에 없는 수치나 전망은 지어내지 마세요.\n\n"
+        "만약 아래 제공된 데이터 및 실시간 KOSIS 조회 결과에서 해당 수치나 사실을 확인할 수 없다면, 절대 추측하거나 지어내지 말고 "
+        "'현재 보유 데이터 및 실시간 KOSIS OpenAPI 조회 결과에서 해당 내용을 확인할 수 없습니다.'라고 명확히 답변하세요.\n\n"
         "[추천 알고리즘 및 자동 보정 규칙]\n"
         "- 표준화: 전국 17개 시도 고정 기준 T-점수 = clip(50 + 12×Z, 15, 90)\n"
         "- 자녀 수·연령대 자동 가중치 보정: 자녀 2명 이상이면 육아 가중치 ×(1 + 0.15×min(자녀수-1,4)), 의료 가중치 ×(1 + 0.10×min(자녀수-1,4)) 상향. "
@@ -418,6 +555,7 @@ def api_chat():
         f"[7개 분야별 실제 평가 지표]\n{json.dumps(domain_spec, ensure_ascii=False)}\n\n"
         f"[17개 시도 공공데이터 및 분야별 점수]\n{json.dumps(compact_regions, ensure_ascii=False)}\n\n"
         f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False)}"
+        f"{live_kosis_block}"
     )
 
     models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-pro-latest"]
@@ -429,7 +567,7 @@ def api_chat():
                 params={"key": api_key},
                 json={
                     "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
-                    "generationConfig": {"temperature": 0.3, "maxOutputTokens": 600},
+                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 650},
                 },
                 timeout=20,
             )
@@ -438,7 +576,12 @@ def api_chat():
                 parts = cands[0].get("content", {}).get("parts", []) if cands else []
                 answer = "".join(p.get("text", "") for p in parts).strip()
                 if answer:
-                    return api_response(True, {"answer": answer, "model": model_name})
+                    return api_response(True, {
+                        "answer": answer,
+                        "model": model_name,
+                        "live_kosis_used": bool(live_kosis.get("used")),
+                        "live_source": live_kosis.get("source"),
+                    })
             last_err = f"{model_name} HTTP {resp.status_code}"
         except Exception as exc:
             last_err = f"{model_name}: {exc}"

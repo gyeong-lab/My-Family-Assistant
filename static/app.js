@@ -1106,7 +1106,12 @@ async function loadDataManagementView() {
         method: "POST",
         body: JSON.stringify({ question: q, context: ctx }),
       });
-      pending.textContent = res.ok ? (res.data?.answer || "답변을 생성하지 못했습니다.") : `오류: ${res.error || "요청 실패"}`;
+      if (res.ok) {
+        const src = res.data?.live_source ? `\n\n[실시간 API 조회: ${res.data.live_source}]` : "";
+        pending.textContent = (res.data?.answer || "답변을 생성하지 못했습니다.") + src;
+      } else {
+        pending.textContent = `오류: ${res.error || "요청 실패"}`;
+      }
     } catch (err) {
       pending.textContent = `오류: ${err.message}`;
     }
