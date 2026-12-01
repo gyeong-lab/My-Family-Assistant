@@ -22,7 +22,7 @@ const DOMAIN_LABELS = {
   living: "생활 환경",
   safety: "안전 환경",
 };
-const PALETTE = ["#1b365d", "#3a7d6b", "#2b6cb0", "#d97706", "#805ad5", "#e53e3e", "#319795"];
+const PALETTE = ["#E11D48", "#2563EB", "#16A34A", "#F59E0B", "#9333EA", "#0891B2", "#DB2777"];
 
 function fmtNum(v, suffix = "") {
   if (v === null || v === undefined || Number.isNaN(v)) return "-";
@@ -632,14 +632,34 @@ function renderCompareCharts(compared) {
     type: "radar",
     data: {
       labels: DOMAIN_ORDER.map((d) => DOMAIN_LABELS[d]),
-      datasets: compared.map((c, idx) => ({
-        label: c.region_name,
-        data: DOMAIN_ORDER.map((d) => c.domain_scores[d] ?? 0),
-        borderColor: PALETTE[idx % PALETTE.length],
-        backgroundColor: PALETTE[idx % PALETTE.length] + "22",
-      })),
+      datasets: compared.map((c, idx) => {
+        const col = PALETTE[idx % PALETTE.length];
+        return {
+          label: c.region_name,
+          data: DOMAIN_ORDER.map((d) => c.domain_scores[d] ?? 0),
+          borderColor: col,
+          backgroundColor: col + "1F",
+          borderWidth: 2.8,
+          pointBackgroundColor: col,
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 1.5,
+          pointRadius: 4.5,
+          pointHoverRadius: 6.5,
+        };
+      }),
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { stepSize: 20, backdropColor: "rgba(255,255,255,0.85)" },
+          pointLabels: { font: { size: 12, weight: "600" }, color: "#1e293b" },
+        },
+      },
+    },
   });
 
   const reasonEl = document.getElementById("radarReasonSummary");
@@ -883,14 +903,34 @@ function renderRecommendResults(data) {
     type: "radar",
     data: {
       labels: DOMAIN_ORDER.map((d) => DOMAIN_LABELS[d]),
-      datasets: top5.slice(0, 3).map((r, idx) => ({
-        label: r.region_name,
-        data: DOMAIN_ORDER.map((d) => r.domain_scores[d] ?? 0),
-        borderColor: PALETTE[idx % PALETTE.length],
-        backgroundColor: PALETTE[idx % PALETTE.length] + "22",
-      })),
+      datasets: top5.slice(0, 3).map((r, idx) => {
+        const col = PALETTE[idx % PALETTE.length];
+        return {
+          label: r.region_name,
+          data: DOMAIN_ORDER.map((d) => r.domain_scores[d] ?? 0),
+          borderColor: col,
+          backgroundColor: col + "1F",
+          borderWidth: 2.8,
+          pointBackgroundColor: col,
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 1.5,
+          pointRadius: 4.5,
+          pointHoverRadius: 6.5,
+        };
+      }),
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { stepSize: 20, backdropColor: "rgba(255,255,255,0.85)" },
+          pointLabels: { font: { size: 12, weight: "600" }, color: "#1e293b" },
+        },
+      },
+    },
   });
 
   // Unmet / insufficient
