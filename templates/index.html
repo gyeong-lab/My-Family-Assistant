@@ -205,13 +205,12 @@
 
       <div class="card">
         <div class="card-header">
-          <h3>7개 분야별 상대점수 계산 방법 (고정 17개 시도 최소-최대 정규화)</h3>
-          <span class="badge-note">0~100점 척도 · 결측 임의대체 금지</span>
+          <h3>7개 분야별 상대점수 계산 방법 (고정 17개 시도 극단값 완화 T-점수)</h3>
+          <span class="badge-note">평균 50점 · 표준편차 12점 · 15~90점 범위 제한</span>
         </div>
         <p class="muted-note">
-          전국 17개 시도를 고정 기준으로 <strong>최소-최대 정규화(Min-Max Scaling, 0~100점)</strong>를 적용합니다.
-          긍정 지표(+)는 <code>(관측값 - 최솟값) / (최댓값 - 최솟값) × 100</code>, 부정 지표(-)는 <code>(최댓값 - 관측값) / (최댓값 - 최솟값) × 100</code>으로 계산하며,
-          시설 절대 개수가 아닌 <strong>대상 인구 대비 비율</strong>만 사용합니다. (신혼부부 주택소유율·신혼부부 수·출생아 수·청년 순이동률은 별도 참고지표로 분리)
+          단순 Min-Max(0~100)에서 1~2개 극단값 때문에 0점·100점이 속출하는 현상을 완화하기 위해, 전국 17개 시도 고정 기준 <strong>Z-점수 기반 T-점수 = clip(50 + 12 × Z, 15, 90)</strong>를 적용합니다.
+          긍정(+) 지표는 <code>Z = (관측값 - 평균) / 표준편차</code>, 부정(-) 지표는 <code>Z = (평균 - 관측값) / 표준편차</code>로 계산하며, 결측치는 임의 대체하지 않습니다.
         </p>
         <div class="table-wrap" style="margin-top: 10px;">
           <table class="data-table">

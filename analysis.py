@@ -359,13 +359,13 @@ def normalize_metrics_across_regions(
     all_regions: List[Dict[str, Any]]
 ) -> Tuple[Dict[str, Dict[str, Optional[float]]], Dict[str, Dict[str, Any]]]:
     """
-    고정된 전체 지역 집합(all_regions)을 기준으로 최소-최대 정규화(0~100점)를 수행합니다.
-    - 긍정 지표: (x - min) / (max - min) * 100
-    - 부정 지표: (max - x) / (max - min) * 100
+    고정된 전체 지역 집합(all_regions)을 기준으로 Z-점수 기반 T-점수(50 + 12×Z, 15~90점 클리핑) 표준화를 수행합니다.
+    - 단순 Min-Max(0~100)에서 1~2개 극단값 때문에 0점·100점이 속출하는 극단적 쏠림을 통계적으로 완화합니다.
+    - 긍정 지표: Z = (x - μ) / σ,  부정 지표: Z = (μ - x) / σ
+    - T = clip(50 + 12 * Z, 15, 90)
     - 결측치(None)는 0점이나 50점으로 임의 대체하지 않고 None으로 유지합니다.
-    - 모든 지역 값이 동일한 경우(max == min) 변별력 없음(discriminative=False, 50.0) 표기
     """
-    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 최소-최대 정규화(0~100) 수행")
+    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 극단값 완화 T-점수(50+12Z, 15~90) 수행")
     metric_bounds: Dict[str, Dict[str, Any]] = {}
     normalized_by_region: Dict[str, Dict[str, Optional[float]]] = {
         r["region_code"]: {} for r in all_regions
@@ -384,7 +384,7 @@ def normalize_metrics_across_regions(
             vmin, vmax = min(valid), max(valid)
             mean_v = float(np.mean(valid))
             std_v = float(np.std(valid, ddof=1)) if len(valid) > 1 else 0.0
-            discriminative = (vmax > vmin)
+            discriminative = (vmax > vmin) and (std_v > 1e-12)
             metric_bounds[key] = {
                 "min": vmin,
                 "max": vmax,
@@ -403,8 +403,9 @@ def normalize_metrics_across_regions(
                 elif not discriminative:
                     normalized_by_region[r["region_code"]][key] = 50.0
                 else:
-                    score = ((v - vmin) / (vmax - vmin) * 100.0) if is_positive else ((vmax - v) / (vmax - vmin) * 100.0)
-                    normalized_by_region[r["region_code"]][key] = round(max(0.0, min(100.0, score)), 2)
+                    z = (v - mean_v) / std_v if is_positive else (mean_v - v) / std_v
+                    score = max(15.0, min(90.0, 50.0 + 12.0 * z))
+                    normalized_by_region[r["region_code"]][key] = round(score, 2)
 
     return normalized_by_region, metric_bounds
 

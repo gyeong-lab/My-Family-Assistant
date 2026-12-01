@@ -82,10 +82,12 @@ def main():
             pct_scores = []
             for key, _, pos in ms:
                 vals = [float(x[key]) for x in regions if x.get(key) is not None]
-                vmin, vmax = min(vals), max(vals)
+                mean_v = float(np.mean(vals))
+                std_v = float(np.std(vals, ddof=1))
                 v = float(reg[key])
-                mm = (v - vmin) / (vmax - vmin) * 100.0 if pos else (vmax - v) / (vmax - vmin) * 100.0
-                ind_scores.append(round(mm, 2))
+                z = (v - mean_v) / std_v if pos else (mean_v - v) / std_v
+                t_val = max(15.0, min(90.0, 50.0 + 12.0 * z))
+                ind_scores.append(round(t_val, 2))
                 arr = np.array(vals)
                 rk = rankdata(arr if pos else -arr, method="average")
                 idx = [x["region_code"] for x in regions].index(code)
