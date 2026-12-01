@@ -100,37 +100,37 @@ FAMILY_PRESETS: Dict[str, Dict[str, Any]] = {
     "budget_saver": {
         "label": "주거비 절약형",
         "description": "주거비 부담 완화와 경제 여건을 우선하는 예시 설정입니다.",
-        "weights": {"housing": 40, "childcare": 10, "education": 10, "medical": 10, "economy": 15, "living": 5, "safety": 10},
+        "weights": {"housing": 50, "childcare": 10, "education": 5, "medical": 5, "economy": 15, "living": 5, "safety": 10},
     },
     "infant_care": {
         "label": "영유아 육아 중심형",
         "description": "영유아 보육시설과 소아·응급 의료 접근성을 중시하는 예시 설정입니다.",
-        "weights": {"housing": 20, "childcare": 30, "education": 10, "medical": 20, "economy": 5, "living": 5, "safety": 10},
+        "weights": {"housing": 10, "childcare": 50, "education": 5, "medical": 20, "economy": 5, "living": 5, "safety": 5},
     },
     "education_focus": {
         "label": "교육환경 중심형",
         "description": "학령기 자녀의 교육 인프라와 안전한 통학·생활 환경을 중시하는 예시 설정입니다.",
-        "weights": {"housing": 15, "childcare": 10, "education": 35, "medical": 10, "economy": 10, "living": 5, "safety": 15},
+        "weights": {"housing": 10, "childcare": 5, "education": 50, "medical": 10, "economy": 10, "living": 5, "safety": 10},
     },
     "medical_focus": {
         "label": "의료환경 중심형",
-        "description": "소아청소년과, 산부인과 및 응급의료 인프라를 우선하는 예시 설정입니다.",
-        "weights": {"housing": 20, "childcare": 15, "education": 10, "medical": 35, "economy": 5, "living": 5, "safety": 10},
+        "description": "소아청소년과 및 응급의료 인프라를 우선하는 예시 설정입니다.",
+        "weights": {"housing": 10, "childcare": 15, "education": 5, "medical": 50, "economy": 5, "living": 5, "safety": 10},
     },
     "job_focus": {
         "label": "일자리 중심형",
         "description": "지역 고용 여건과 가계 소득 수준을 우선하는 예시 설정입니다.",
-        "weights": {"housing": 20, "childcare": 10, "education": 10, "medical": 10, "economy": 35, "living": 10, "safety": 5},
+        "weights": {"housing": 15, "childcare": 5, "education": 5, "medical": 5, "economy": 55, "living": 10, "safety": 5},
     },
     "living_focus": {
         "label": "생활 편의 중심형",
-        "description": "공원, 도서관, 문화·환경 쾌적성을 중시하는 예시 설정입니다.",
-        "weights": {"housing": 20, "childcare": 10, "education": 10, "medical": 10, "economy": 10, "living": 30, "safety": 10},
+        "description": "공원, 도서관 등 생활·환경 쾌적성을 중시하는 예시 설정입니다.",
+        "weights": {"housing": 10, "childcare": 5, "education": 10, "medical": 5, "economy": 10, "living": 50, "safety": 10},
     },
     "safety_focus": {
         "label": "안전 중심형",
-        "description": "지역안전지수와 교통·생활 안전 지표를 최우선하는 예시 설정입니다.",
-        "weights": {"housing": 20, "childcare": 15, "education": 10, "medical": 10, "economy": 10, "living": 5, "safety": 30},
+        "description": "교통·생활 안전 지표를 최우선하는 예시 설정입니다.",
+        "weights": {"housing": 10, "childcare": 10, "education": 10, "medical": 5, "economy": 10, "living": 5, "safety": 50},
     },
 }
 

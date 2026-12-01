@@ -94,7 +94,10 @@ function setupEventListeners() {
   document.getElementById("btnRunCompare").addEventListener("click", runRegionCompare);
 
   document.getElementById("recHousingMode").addEventListener("change", toggleHousingInputs);
-  document.getElementById("recPreset").addEventListener("change", applyPresetWeights);
+  document.getElementById("recPreset").addEventListener("change", () => {
+    applyPresetWeights();
+    if (APP.ready) runRecommendation();
+  });
   document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
   document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
