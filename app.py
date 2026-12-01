@@ -164,7 +164,7 @@ def api_data_status():
 @app.route("/api/data/reprocess", methods=["POST"])
 def api_data_reprocess():
     logger.info("[REQUEST] POST /api/data/reprocess")
-    data_processor.build_processed_datasets()
+    data_processor.build_all_datasets()
     refresh_app_data()
     return api_response(
         True,
@@ -186,7 +186,7 @@ def api_data_upload():
     save_path = os.path.join(data_processor.DATA_RAW_DIR, safe_name)
     f.save(save_path)
     logger.info("[DATA] CSV 업로드 저장: %s", safe_name)
-    data_processor.build_processed_datasets()
+    data_processor.build_all_datasets()
     refresh_app_data()
     return api_response(True, {"file": safe_name, "message": f"'{safe_name}' 업로드 및 재처리 완료"})
 

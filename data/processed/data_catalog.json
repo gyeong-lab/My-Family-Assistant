@@ -1,15 +1,11 @@
 {
-  "generated_at": "2026-12-01T15:50:46.686471",
+  "generated_at": "2026-12-01T16:52:13.878565",
   "region_count": 17,
-  "source": "사용자 제공 KOSIS CSV 13종 + KOSIS(교육·공원·안전)/심평원(의료)/국토교통부(전월세)/SGIS(행정경계) OpenAPI (2015~2026.10)",
+  "source": "사용자 제공 KOSIS CSV 8종 + KOSIS(교육·공원·안전)/심평원(의료)/국토교통부(전월세)/SGIS(행정경계) OpenAPI (2015~2026.10)",
   "datasets": [
     {
       "file": "migration_sido_2016_2026.csv",
       "size_bytes": 12908
-    },
-    {
-      "file": "newlywed_household_size_2024.csv",
-      "size_bytes": 2596
     },
     {
       "file": "newlywed_household_size_multi.csv",
@@ -18,10 +14,6 @@
     {
       "file": "newlywed_housing_asset_7yr_multi.csv",
       "size_bytes": 7090
-    },
-    {
-      "file": "newlywed_income_2024.csv",
-      "size_bytes": 2623
     },
     {
       "file": "newlywed_income_7yr_multi.csv",
@@ -36,20 +28,8 @@
       "size_bytes": 8872
     },
     {
-      "file": "newlywed_remarry_housing_asset_2024.csv",
-      "size_bytes": 1638
-    },
-    {
-      "file": "newlywed_remarry_marriage_year_2024.csv",
-      "size_bytes": 1888
-    },
-    {
       "file": "newlywed_sido_total_multi.csv",
       "size_bytes": 10283
-    },
-    {
-      "file": "newlywed_summary_sido_2024.csv",
-      "size_bytes": 1256
     },
     {
       "file": "population_age_sido_2017_2026.csv",

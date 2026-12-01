@@ -358,94 +358,102 @@ def parse_newlywed_data(raw_dir: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[s
     sido_nw: Dict[str, Dict[str, Any]] = {}
     nat_nw: Dict[str, Any] = {}
 
-    # 1. newlywed_summary_sido_2024.csv
-    rows = read_csv_rows(os.path.join(raw_dir, "newlywed_summary_sido_2024.csv"))
-    for r in rows[2:]:
-        reg_raw = r[0].strip()
-        rec = {
-            "newlywed_couples": to_numeric_clean(r[1]),
-            "newlywed_dual_income_count": to_numeric_clean(r[2]),
-            "newlywed_dual_income_pct": to_numeric_clean(r[3]),
-            "newlywed_homeowner_count": to_numeric_clean(r[4]),
-            "newlywed_homeownership_pct": to_numeric_clean(r[5]),
-            "newlywed_total_homes": to_numeric_clean(r[6]),
-            "newlywed_avg_owned_homes": to_numeric_clean(r[7]),
-            "newlywed_avg_births": to_numeric_clean(r[8]),
-        }
-        if reg_raw == "전국":
-            nat_nw.update(rec)
-        else:
-            sido = normalize_sido_name(reg_raw)
-            if sido:
-                sido_nw.setdefault(sido["code"], {}).update(rec)
+    # 1. newlywed_summary_sido_2024.csv (optional if multi-year present)
+    p1 = os.path.join(raw_dir, "newlywed_summary_sido_2024.csv")
+    if os.path.exists(p1):
+        rows = read_csv_rows(p1)
+        for r in rows[2:]:
+            reg_raw = r[0].strip()
+            rec = {
+                "newlywed_couples": to_numeric_clean(r[1]),
+                "newlywed_dual_income_count": to_numeric_clean(r[2]),
+                "newlywed_dual_income_pct": to_numeric_clean(r[3]),
+                "newlywed_homeowner_count": to_numeric_clean(r[4]),
+                "newlywed_homeownership_pct": to_numeric_clean(r[5]),
+                "newlywed_total_homes": to_numeric_clean(r[6]),
+                "newlywed_avg_owned_homes": to_numeric_clean(r[7]),
+                "newlywed_avg_births": to_numeric_clean(r[8]),
+            }
+            if reg_raw == "전국":
+                nat_nw.update(rec)
+            else:
+                sido = normalize_sido_name(reg_raw)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {}).update(rec)
 
-    # 2. newlywed_income_2024.csv
-    rows = read_csv_rows(os.path.join(raw_dir, "newlywed_income_2024.csv"))
-    for r in rows[3:]:
-        cat1, cat2 = r[0].strip(), r[1].strip()
-        rec = {
-            "newlywed_income_under_10m_pct": to_numeric_clean(r[3]),
-            "newlywed_income_10_30m_pct": to_numeric_clean(r[4]),
-            "newlywed_income_30_50m_pct": to_numeric_clean(r[5]),
-            "newlywed_income_50_70m_pct": to_numeric_clean(r[6]),
-            "newlywed_income_70_100m_pct": to_numeric_clean(r[7]),
-            "newlywed_income_over_100m_pct": to_numeric_clean(r[8]),
-            "newlywed_income_mean_man": to_numeric_clean(r[9]),
-            "newlywed_income_median_man": to_numeric_clean(r[10]),
-        }
-        if cat1 == "전국":
-            nat_nw.update(rec)
-        elif cat1 == "시도별":
-            sido = normalize_sido_name(cat2)
-            if sido:
-                sido_nw.setdefault(sido["code"], {}).update(rec)
+    # 2. newlywed_income_2024.csv (optional if multi-year present)
+    p2 = os.path.join(raw_dir, "newlywed_income_2024.csv")
+    if os.path.exists(p2):
+        rows = read_csv_rows(p2)
+        for r in rows[3:]:
+            cat1, cat2 = r[0].strip(), r[1].strip()
+            rec = {
+                "newlywed_income_under_10m_pct": to_numeric_clean(r[3]),
+                "newlywed_income_10_30m_pct": to_numeric_clean(r[4]),
+                "newlywed_income_30_50m_pct": to_numeric_clean(r[5]),
+                "newlywed_income_50_70m_pct": to_numeric_clean(r[6]),
+                "newlywed_income_70_100m_pct": to_numeric_clean(r[7]),
+                "newlywed_income_over_100m_pct": to_numeric_clean(r[8]),
+                "newlywed_income_mean_man": to_numeric_clean(r[9]),
+                "newlywed_income_median_man": to_numeric_clean(r[10]),
+            }
+            if cat1 == "전국":
+                nat_nw.update(rec)
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {}).update(rec)
 
-    # 3. newlywed_remarry_housing_asset_2024.csv (all newlyweds owning a home by asset bracket)
-    rows = read_csv_rows(os.path.join(raw_dir, "newlywed_remarry_housing_asset_2024.csv"))
-    for r in rows[2:]:
-        cat1, cat2 = r[0].strip(), r[1].strip()
-        total = to_numeric_clean(r[2])
-        b1 = to_numeric_clean(r[3])  # <=6천만
-        b2 = to_numeric_clean(r[4])  # 6천~1.5억
-        b3 = to_numeric_clean(r[5])  # 1.5억~3억
-        b4 = to_numeric_clean(r[6])  # 3억~6억
-        b5 = to_numeric_clean(r[7])  # >6억
-        under_150m = safe_div((b1 or 0) + (b2 or 0), total, 100.0) if total else None
-        under_300m = safe_div((b1 or 0) + (b2 or 0) + (b3 or 0), total, 100.0) if total else None
-        over_600m = safe_div(b5, total, 100.0) if (total and b5 is not None) else None
-        rec = {
-            "housing_asset_total": total,
-            "housing_asset_under_150m_pct": under_150m,
-            "housing_asset_under_300m_pct": under_300m,
-            "housing_asset_over_600m_pct": over_600m,
-            "housing_asset_brackets": {
-                "6천만원 이하": b1,
-                "6천만원~1.5억원": b2,
-                "1.5억~3억원": b3,
-                "3억~6억원": b4,
-                "6억원 초과": b5,
-            },
-        }
-        if cat1 == "전국":
-            nat_nw.update(rec)
-        elif cat1 == "시도별":
-            sido = normalize_sido_name(cat2)
-            if sido:
-                sido_nw.setdefault(sido["code"], {}).update(rec)
+    # 3. newlywed_remarry_housing_asset_2024.csv (optional if multi-year present)
+    p3 = os.path.join(raw_dir, "newlywed_remarry_housing_asset_2024.csv")
+    if os.path.exists(p3):
+        rows = read_csv_rows(p3)
+        for r in rows[2:]:
+            cat1, cat2 = r[0].strip(), r[1].strip()
+            total = to_numeric_clean(r[2])
+            b1 = to_numeric_clean(r[3])
+            b2 = to_numeric_clean(r[4])
+            b3 = to_numeric_clean(r[5])
+            b4 = to_numeric_clean(r[6])
+            b5 = to_numeric_clean(r[7])
+            under_150m = safe_div((b1 or 0) + (b2 or 0), total, 100.0) if total else None
+            under_300m = safe_div((b1 or 0) + (b2 or 0) + (b3 or 0), total, 100.0) if total else None
+            over_600m = safe_div(b5, total, 100.0) if (total and b5 is not None) else None
+            rec = {
+                "housing_asset_total": total,
+                "housing_asset_under_150m_pct": under_150m,
+                "housing_asset_under_300m_pct": under_300m,
+                "housing_asset_over_600m_pct": over_600m,
+                "housing_asset_brackets": {
+                    "6천만원 이하": b1,
+                    "6천만원~1.5억원": b2,
+                    "1.5억~3억원": b3,
+                    "3억~6억원": b4,
+                    "6억원 초과": b5,
+                },
+            }
+            if cat1 == "전국":
+                nat_nw.update(rec)
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {}).update(rec)
 
-    # 4. newlywed_household_size_2024.csv
-    rows = read_csv_rows(os.path.join(raw_dir, "newlywed_household_size_2024.csv"))
-    for r in rows[2:]:
-        cat1, cat2 = r[0].strip(), r[1].strip()
-        total = to_numeric_clean(r[2])
-        p3_plus = sum(to_numeric_clean(r[i]) or 0 for i in (5, 6, 7, 8, 9))
-        share_3plus = safe_div(p3_plus, total, 100.0) if total else None
-        if cat1 == "전국":
-            nat_nw["newlywed_3plus_household_pct"] = share_3plus
-        elif cat1 == "시도별":
-            sido = normalize_sido_name(cat2)
-            if sido:
-                sido_nw.setdefault(sido["code"], {})["newlywed_3plus_household_pct"] = share_3plus
+    # 4. newlywed_household_size_2024.csv (optional if multi-year present)
+    p4 = os.path.join(raw_dir, "newlywed_household_size_2024.csv")
+    if os.path.exists(p4):
+        rows = read_csv_rows(p4)
+        for r in rows[2:]:
+            cat1, cat2 = r[0].strip(), r[1].strip()
+            total = to_numeric_clean(r[2])
+            p3_plus = sum(to_numeric_clean(r[i]) or 0 for i in (5, 6, 7, 8, 9))
+            share_3plus = safe_div(p3_plus, total, 100.0) if total else None
+            if cat1 == "전국":
+                nat_nw["newlywed_3plus_household_pct"] = share_3plus
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {})["newlywed_3plus_household_pct"] = share_3plus
 
     # 5. newlywed_income_births_2015_2024.csv
     rows = read_csv_rows(os.path.join(raw_dir, "newlywed_income_births_2015_2024.csv"))
@@ -518,10 +526,16 @@ def _parse_newlywed_multiyear(
             b15 = series.get("2015", {}).get("avg_births")
             b24 = series.get("2024", {}).get("avg_births")
             b_chg = round(b24 - b15, 2) if (b15 is not None and b24 is not None) else None
+            s24 = series.get("2024", {})
             if reg_raw == "전국":
                 nat_nw["newlywed_series"] = series
                 nat_nw["newlywed_homeownership_change_2015_2024_pp"] = ho_chg
                 nat_nw["newlywed_births_change_2015_2024"] = b_chg
+                nat_nw.setdefault("newlywed_couples", s24.get("couples"))
+                nat_nw.setdefault("newlywed_dual_income_pct", s24.get("dual_income_pct"))
+                nat_nw.setdefault("newlywed_homeownership_pct", s24.get("homeownership_pct"))
+                nat_nw.setdefault("newlywed_avg_owned_homes", s24.get("avg_owned_homes"))
+                nat_nw.setdefault("newlywed_avg_births", s24.get("avg_births"))
             else:
                 sido = normalize_sido_name(reg_raw)
                 if sido:
@@ -529,6 +543,11 @@ def _parse_newlywed_multiyear(
                     d["newlywed_series"] = series
                     d["newlywed_homeownership_change_2015_2024_pp"] = ho_chg
                     d["newlywed_births_change_2015_2024"] = b_chg
+                    d.setdefault("newlywed_couples", s24.get("couples"))
+                    d.setdefault("newlywed_dual_income_pct", s24.get("dual_income_pct"))
+                    d.setdefault("newlywed_homeownership_pct", s24.get("homeownership_pct"))
+                    d.setdefault("newlywed_avg_owned_homes", s24.get("avg_owned_homes"))
+                    d.setdefault("newlywed_avg_births", s24.get("avg_births"))
 
     # 6b. newlywed_income_7yr_multi.csv (2019~2024, 9 cols/year)
     p_inc = os.path.join(raw_dir, "newlywed_income_7yr_multi.csv")
@@ -558,6 +577,14 @@ def _parse_newlywed_multiyear(
             _assign(cat1, cat2, "newlywed_7yr_income_series", inc_series)
             _assign(cat1, cat2, "newlywed_7yr_income_median_2024", m24)
             _assign(cat1, cat2, "newlywed_7yr_income_growth_2019_2024_pct", growth)
+            if cat1 == "전국":
+                nat_nw.setdefault("newlywed_income_mean_man", inc_series.get("2024", {}).get("mean_man"))
+                nat_nw.setdefault("newlywed_income_median_man", m24)
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {}).setdefault("newlywed_income_mean_man", inc_series.get("2024", {}).get("mean_man"))
+                    sido_nw.setdefault(sido["code"], {}).setdefault("newlywed_income_median_man", m24)
 
     # 6c. newlywed_housing_asset_7yr_multi.csv (2019~2024, 6 cols/year)
     p_ha = os.path.join(raw_dir, "newlywed_housing_asset_7yr_multi.csv")
@@ -588,6 +615,18 @@ def _parse_newlywed_multiyear(
                     "over_600m_pct": safe_div(b5, tot, 100.0) if (tot and b5 is not None) else None,
                 }
             _assign(cat1, cat2, "housing_asset_7yr_series", ha_series)
+            ha24 = ha_series.get("2024", {})
+            if cat1 == "전국":
+                nat_nw.setdefault("housing_asset_under_150m_pct", ha24.get("under_150m_pct"))
+                nat_nw.setdefault("housing_asset_under_300m_pct", ha24.get("under_300m_pct"))
+                nat_nw.setdefault("housing_asset_over_600m_pct", ha24.get("over_600m_pct"))
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    d = sido_nw.setdefault(sido["code"], {})
+                    d.setdefault("housing_asset_under_150m_pct", ha24.get("under_150m_pct"))
+                    d.setdefault("housing_asset_under_300m_pct", ha24.get("under_300m_pct"))
+                    d.setdefault("housing_asset_over_600m_pct", ha24.get("over_600m_pct"))
 
     # 6d. newlywed_household_size_multi.csv (2015~2024, 9 cols/year)
     p_hs = os.path.join(raw_dir, "newlywed_household_size_multi.csv")
@@ -611,6 +650,12 @@ def _parse_newlywed_multiyear(
                 p3_plus = sum(to_numeric_clean(r[c0 + k]) or 0.0 for k in (3, 4, 5, 6, 7))
                 hs_series[yr] = safe_div(p3_plus, tot, 100.0) if tot else None
             _assign(cat1, cat2, "household_size_3plus_series", hs_series)
+            if cat1 == "전국":
+                nat_nw.setdefault("newlywed_3plus_household_pct", hs_series.get("2024"))
+            elif cat1 == "시도별":
+                sido = normalize_sido_name(cat2)
+                if sido:
+                    sido_nw.setdefault(sido["code"], {}).setdefault("newlywed_3plus_household_pct", hs_series.get("2024"))
 
     # 6e. newlywed_marriage_year_7yr_multi.csv (2019~2024, 8 cols/year)
     p_my = os.path.join(raw_dir, "newlywed_marriage_year_7yr_multi.csv")
@@ -951,7 +996,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     catalog = {
         "generated_at": datetime.now().isoformat(),
         "region_count": len(regions),
-        "source": "사용자 제공 KOSIS CSV 13종 + KOSIS(교육·공원·안전)/심평원(의료)/국토교통부(전월세)/SGIS(행정경계) OpenAPI (2015~2026.10)",
+        "source": "사용자 제공 KOSIS CSV 8종 + KOSIS(교육·공원·안전)/심평원(의료)/국토교통부(전월세)/SGIS(행정경계) OpenAPI (2015~2026.10)",
         "datasets": [
             {"file": fn, "size_bytes": os.path.getsize(os.path.join(raw_dir, fn))}
             for fn in sorted(os.listdir(raw_dir))
