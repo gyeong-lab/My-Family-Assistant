@@ -535,6 +535,19 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
             rec["safety_grades"] = grades
             rec["safety_grade_avg"] = round(sum(grades.values()) / len(grades), 2)
 
+    # 11. DT_1YL20971: 인구 천명당 의료기관병상수 (2025)
+    for row in _query("101", "DT_1YL20971", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = row.get("ITM_NM") or ""
+        val = _f(row.get("DT"))
+        if not code or val is None:
+            continue
+        rec = out.setdefault(code, {})
+        if "인구 천명당" in itm:
+            rec["beds_per_1k"] = round(val, 2)
+        elif "총병상수" in itm:
+            rec["total_beds"] = int(val)
+
     return out
 
 

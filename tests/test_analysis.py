@@ -37,6 +37,7 @@ SAMPLE_TEST_REGIONS = [
         "total_net_migration": 1500,
         "total_net_migration_rate": 1.5,
         "daycare_count": 120,
+        "beds_per_1k": 12.5,
         "pediatrics_per_10k_children": 4.2,
     },
     {
@@ -61,6 +62,7 @@ SAMPLE_TEST_REGIONS = [
         "total_net_migration": -800,
         "total_net_migration_rate": -0.8,
         "daycare_count": 200,
+        "beds_per_1k": 16.0,
         "pediatrics_per_10k_children": 6.0,
     },
     {

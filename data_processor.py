@@ -916,6 +916,8 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "emergency_count": kosis_red_map.get("emergency_count", {}).get(code, {}).get("val") or med25.get("emergency"),
             "emergency_per_100k": safe_div(kosis_red_map.get("emergency_count", {}).get(code, {}).get("val"), total_pop, 100000.0),
             "emergency_per_1m": safe_div(kosis_red_map.get("emergency_count", {}).get(code, {}).get("val"), total_pop, 1000000.0),
+            "beds_per_1k": kosis_ext_map.get(code, {}).get("beds_per_1k"),
+            "total_beds": kosis_ext_map.get(code, {}).get("total_beds"),
             # Economy (2025 KOSIS 101/DT_1DA7004S 고용률/실업률/경제활동참가율 + 2024 신혼부부 소득)
             "employment_rate": kosis_red_map.get("employment_rate", {}).get(code, {}).get("val") or kosis_ext_map.get(code, {}).get("employment_rate_15_64"),
             "unemployment_rate": kosis_red_map.get("unemployment_rate", {}).get(code, {}).get("val") or kosis_ext_map.get(code, {}).get("unemployment_rate"),

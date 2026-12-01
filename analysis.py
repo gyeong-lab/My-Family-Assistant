@@ -39,8 +39,7 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("students_per_class", "학급당 학생 수(명)", False),
     ],
     "medical": [
-        ("pediatrics_per_10k_children", "아동 1만 명당 소아청소년과 의원 수(개)", True),
-        ("emergency_per_100k", "인구 10만 명당 응급의료기관 수(개)", True),
+        ("beds_per_1k", "인구 천명당 의료기관 병상수(병상)", True),
     ],
     "economy": [
         ("newlywed_income_median_man", "비교 가능 지역별 소득(신혼부부 중앙값, 만원)", True),
@@ -64,6 +63,7 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
     "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
+    "beds_per_1k": {"raw_name": "인구 천명당 의료기관병상수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20971)", "year": "2025", "unit": "병상/천명"},
     "pediatrics_per_10k_children": {"raw_name": "시도별 표시과목별 의원(소아청소년과) ÷ 0~17세 인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
     "emergency_per_100k": {"raw_name": "응급의료기관 및 응급실 운영기관 수 ÷ 총인구×100,000", "source": "국립중앙의료원 KOSIS (411/DT_41104_411)", "year": "2025", "unit": "개/10만명"},
     "employment_rate": {"raw_name": "15~64세 고용률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2025", "unit": "%"},
