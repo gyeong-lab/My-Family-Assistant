@@ -209,9 +209,10 @@ def api_map():
 @app.route("/api/migration", methods=["POST"])
 def api_migration():
     body = request.get_json(silent=True) or {}
-    year = body.get("year")
+    year = str(body.get("year") or "2025")
     region_code = body.get("region_code")
-    logger.info(f"[REQUEST] POST /api/migration (year={year}, region_code={region_code})")
+    age_group = str(body.get("age_group") or "total")
+    logger.info(f"[REQUEST] POST /api/migration (year={year}, region_code={region_code}, age_group={age_group})")
 
     if not APP_STATE["ready"] or not APP_STATE["migration"]:
         return api_response(
@@ -222,7 +223,33 @@ def api_migration():
 
     mig = dict(APP_STATE["migration"])
     mig["income_births_trend"] = APP_STATE.get("housing", {}).get("national", {}).get("income_births_trend", {})
-    return api_response(True, {"migration": mig, "selected_year": year, "selected_region": region_code})
+    if age_group == "youth" and year == "2025":
+        import copy
+        by_year = copy.deepcopy(mig.get("by_year", {}))
+        reg_map = {r["region_code"]: r for r in APP_STATE.get("regions", [])}
+        youth_rows = []
+        for row in by_year.get("2025", []):
+            rinfo = reg_map.get(row.get("region_code"), {})
+            yn = rinfo.get("youth_20_34_net_migration")
+            yr = rinfo.get("youth_20_34_net_migration_rate")
+            new_row = dict(row)
+            if yn is not None:
+                new_row["net_migration"] = yn
+                new_row["net_migration_rate"] = yr
+                # Also load inflow/outflow from kosis_extra_tables if cached
+            youth_rows.append(new_row)
+        # Enrich inflow/outflow from kosis_extra_tables.json when available
+        ext_path = os.path.join(data_processor.DATA_RAW_DIR, "api_cache", "kosis_extra_tables.json")
+        if os.path.exists(ext_path):
+            ext = json.load(open(ext_path, encoding="utf-8"))
+            for row in youth_rows:
+                e = ext.get(row.get("region_code"), {})
+                if e.get("youth_20_34_inflow") is not None:
+                    row["inflow"] = e["youth_20_34_inflow"]
+                    row["outflow"] = e["youth_20_34_outflow"]
+        by_year["2025"] = youth_rows
+        mig["by_year"] = by_year
+    return api_response(True, {"migration": mig, "selected_year": year, "selected_region": region_code, "age_group": age_group})
 
 
 @app.route("/api/region/compare", methods=["POST"])

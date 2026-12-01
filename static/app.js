@@ -73,12 +73,11 @@ function setupEventListeners() {
   document.getElementById("btnResetMigrationFilters").addEventListener("click", () => {
     console.log("[FILTER] 인구이동 필터 초기화");
     document.getElementById("migRegion").value = "";
-    document.getElementById("migAgeGroup").value = "youth";
-    document.getElementById("migGender").value = "all";
+    document.getElementById("migAgeGroup").value = "total";
     loadMigrationView();
   });
 
-  ["migYear", "migRegion", "migAgeGroup", "migGender"].forEach((id) => {
+  ["migYear", "migRegion", "migAgeGroup"].forEach((id) => {
     document.getElementById(id).addEventListener("change", () => {
       console.log(`[FILTER] 분석 조건 변경 (${id})`);
       loadMigrationView();
@@ -286,11 +285,11 @@ async function loadMigrationView() {
   console.log("[MIGRATION] 인구이동 분석 요청");
   const selectedYear = document.getElementById("migYear").value || "2025";
   const selectedRegion = document.getElementById("migRegion").value || "";
+  const ageGroup = document.getElementById("migAgeGroup").value || "total";
   const payload = {
     year: selectedYear,
     region_code: selectedRegion,
-    age_group: document.getElementById("migAgeGroup").value,
-    gender: document.getElementById("migGender").value,
+    age_group: ageGroup,
   };
   const res = await fetchJson("/api/migration", { method: "POST", body: JSON.stringify(payload) });
   if (!res.ok || !res.data?.migration) return;
@@ -301,7 +300,8 @@ async function loadMigrationView() {
 
   document.getElementById("kpiRegionCount").textContent = `${filteredRows.length}개`;
 
-  const totalYouth = APP.regions.reduce((acc, r) => acc + (r.youth_population || 0), 0);
+  const regionSubset = selectedRegion ? APP.regions.filter((r) => r.region_code === selectedRegion) : APP.regions;
+  const totalYouth = regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
   document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
 
   const validNet = yearRows.filter((r) => r.net_migration !== null && r.net_migration !== undefined);
@@ -312,8 +312,14 @@ async function loadMigrationView() {
     document.getElementById("kpiTopOutflow").textContent = `${last.region_name} (${fmtNum(last.net_migration, "명")})`;
   }
 
-  renderMigrationCharts(mig, filteredRows, yearRows);
-  renderTab1SummaryTable(APP.regions);
+  renderMigrationCharts(mig, filteredRows, yearRows, selectedRegion);
+  renderTab1SummaryTable(regionSubset);
+  // 지도도 선택 연도·지역에 맞춰 함께 갱신
+  const mapSource = regionSubset.map((r) => {
+    const yr = yearRows.find((y) => y.region_code === r.region_code);
+    return yr ? { ...r, total_net_migration: yr.net_migration, total_net_migration_rate: yr.net_migration_rate } : r;
+  });
+  renderKoreaMap(mapSource);
 }
 
 function renderTab1SummaryTable(regions) {
@@ -354,10 +360,10 @@ function renderTab1SummaryTable(regions) {
   `;
 }
 
-function renderMigrationCharts(mig, filteredRows, allYearRows) {
+function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = "") {
   console.log("[CHART] 인구이동 차트 업데이트");
-  // 1. 순이동률 순위
-  const sortedRate = [...allYearRows]
+  // 1. 순이동률 순위 (지역 필터 반영)
+  const sortedRate = [...filteredRows]
     .filter((r) => r.net_migration_rate !== null && r.net_migration_rate !== undefined)
     .sort((a, b) => b.net_migration_rate - a.net_migration_rate);
 
@@ -367,7 +373,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows) {
     data: {
       labels: sortedRate.map((r) => r.region_name),
       datasets: [{
-        label: "총인구 순이동률 (천명당, ‰)",
+        label: "순이동률 (천명당, ‰)",
         data: sortedRate.map((r) => r.net_migration_rate),
         backgroundColor: sortedRate.map((r) => (r.net_migration_rate >= 0 ? "#2b6cb0" : "#e53e3e")),
       }],
@@ -375,8 +381,33 @@ function renderMigrationCharts(mig, filteredRows, allYearRows) {
     options: { indexAxis: "y", responsive: true, maintainAspectRatio: false },
   });
 
-  // 2. 연도별 전국 청년(19~34세) · 영유아(0~5세) 인구 추이
-  if (mig.national_trend && mig.national_trend.length) {
+  // 2. 연도별 청년(19~34세) · 영유아(0~5세) 인구 추이 (지역 선택 시 해당 시도 추이 표시)
+  const selRegObj = selectedRegion ? APP.regions.find((r) => r.region_code === selectedRegion) : null;
+  if (selRegObj && selRegObj.population_series) {
+    const yrs = Object.keys(selRegObj.population_series).sort();
+    destroyChart("migTrend");
+    APP.charts.migTrend = new Chart(document.getElementById("chartMigTrend"), {
+      type: "line",
+      data: {
+        labels: yrs,
+        datasets: [
+          {
+            label: `${selRegObj.region_name} 청년 인구(19~34세, 만명)`,
+            data: yrs.map((y) => selRegObj.population_series[y]?.youth_19_34 ? +(selRegObj.population_series[y].youth_19_34 / 10000).toFixed(1) : null),
+            borderColor: "#1b365d",
+            tension: 0.25,
+          },
+          {
+            label: `${selRegObj.region_name} 영유아 인구(0~5세, 만명)`,
+            data: yrs.map((y) => selRegObj.population_series[y]?.infant_0_5 ? +(selRegObj.population_series[y].infant_0_5 / 10000).toFixed(1) : null),
+            borderColor: "#3a7d6b",
+            tension: 0.25,
+          },
+        ],
+      },
+      options: { responsive: true, maintainAspectRatio: false },
+    });
+  } else if (mig.national_trend && mig.national_trend.length) {
     destroyChart("migTrend");
     APP.charts.migTrend = new Chart(document.getElementById("chartMigTrend"), {
       type: "line",
@@ -384,13 +415,13 @@ function renderMigrationCharts(mig, filteredRows, allYearRows) {
         labels: mig.national_trend.map((t) => t.year),
         datasets: [
           {
-            label: "청년 인구(19~34세, 만명)",
+            label: "전국 청년 인구(19~34세, 만명)",
             data: mig.national_trend.map((t) => t.youth_population ? +(t.youth_population / 10000).toFixed(1) : null),
             borderColor: "#1b365d",
             tension: 0.25,
           },
           {
-            label: "영유아 인구(0~5세, 만명)",
+            label: "전국 영유아 인구(0~5세, 만명)",
             data: mig.national_trend.map((t) => t.infant_population ? +(t.infant_population / 10000).toFixed(1) : null),
             borderColor: "#3a7d6b",
             tension: 0.25,
