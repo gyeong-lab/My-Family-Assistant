@@ -267,11 +267,11 @@ def analyze_housing_budget(
     """
     housing_mode = housing_mode if housing_mode in ("sale", "jeonse", "wolse") else "jeonse"
 
-    # 지역 대표 주거비 추출
-    sale_med = safe_float(region.get("apt_sale_median_man"))
-    jeonse_med = safe_float(region.get("apt_jeonse_median_man"))
+    # 지역 대표 주거비 추출 (단일 고가 자치구 표본 편향을 피하기 위해 시도 전체 주택종합 중위·평균 수준 우선 사용)
+    sale_med = safe_float(region.get("reb_total_sale_man")) or safe_float(region.get("apt_sale_median_man"))
+    jeonse_med = safe_float(region.get("reb_total_jeonse_man")) or safe_float(region.get("apt_jeonse_median_man"))
     wolse_dep_med = safe_float(region.get("apt_wolse_deposit_man"))
-    wolse_mon_med = safe_float(region.get("apt_monthly_rent_man"))
+    wolse_mon_med = safe_float(region.get("reb_total_wolse_man")) or safe_float(region.get("apt_monthly_rent_man"))
 
     expected_price_man = None
     needed_loan_man = 0.0

@@ -755,6 +755,7 @@ function collectRecommendInput() {
     max_wolse_deposit_man: optNum("recMaxWolseDep"),
     max_wolse_monthly_man: optNum("recMaxWolseMon"),
     annual_rate_pct: optNum("recRate") ?? 3.8,
+    max_burden_ratio_pct: optNum("recBurdenLimit"),
     child_count: Number(document.getElementById("recChildCount")?.value || 0),
     weights,
   };
@@ -911,6 +912,7 @@ function resetRecommendForm() {
   document.getElementById("recFunds").value = 15000;
   document.getElementById("recHousingMode").value = "jeonse";
   document.getElementById("recMaxJeonse").value = 100000;
+  if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
   document.getElementById("recPreset").value = "balanced";
   toggleHousingInputs();
   applyPresetWeights();
