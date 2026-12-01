@@ -911,7 +911,7 @@ function resetRecommendForm() {
   document.getElementById("recIncome").value = 550;
   document.getElementById("recFunds").value = 15000;
   document.getElementById("recHousingMode").value = "jeonse";
-  document.getElementById("recMaxJeonse").value = 35000;
+  document.getElementById("recMaxJeonse").value = 50000;
   document.getElementById("recPreset").value = "balanced";
   toggleHousingInputs();
   applyPresetWeights();
