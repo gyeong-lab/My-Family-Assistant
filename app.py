@@ -567,7 +567,7 @@ def api_chat():
                 params={"key": api_key},
                 json={
                     "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
-                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 650},
+                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048},
                 },
                 timeout=20,
             )

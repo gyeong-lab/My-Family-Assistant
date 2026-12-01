@@ -353,10 +353,10 @@ body {
   position: fixed;
   right: 24px;
   bottom: 80px;
-  width: 360px;
+  width: 410px;
   max-width: calc(100vw - 32px);
-  height: 480px;
-  max-height: calc(100vh - 110px);
+  height: 540px;
+  max-height: calc(100vh - 100px);
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -384,6 +384,7 @@ body {
 }
 .ai-chat-messages {
   flex: 1;
+  min-height: 0;
   padding: 12px;
   overflow-y: auto;
   display: flex;
@@ -395,9 +396,11 @@ body {
   padding: 9px 12px;
   border-radius: 10px;
   font-size: 0.85rem;
-  line-height: 1.45;
-  max-width: 88%;
+  line-height: 1.5;
+  max-width: 92%;
   white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .ai-msg.bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; color: #1e293b; }
 .ai-msg.user { background: var(--sage); color: #fff; align-self: flex-end; }

@@ -1112,6 +1112,7 @@ async function loadDataManagementView() {
       } else {
         pending.textContent = `오류: ${res.error || "요청 실패"}`;
       }
+      box.scrollTop = box.scrollHeight;
     } catch (err) {
       pending.textContent = `오류: ${err.message}`;
     }
