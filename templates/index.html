@@ -252,9 +252,16 @@
               <label for="recIncome">부부 합산 월 실수령액 (만원)</label>
               <input type="number" id="recIncome" value="550" min="0" step="10" />
             </div>
-            <div class="form-group">
-              <label for="recFunds">현재 보유 주거 자금 (만원)</label>
-              <input type="number" id="recFunds" value="15000" min="0" step="500" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="recFunds">현재 보유 주거 자금 (만원)</label>
+                <input type="number" id="recFunds" value="15000" min="0" step="500" />
+              </div>
+              <div class="form-group">
+                <label for="recMaxLoan">은행 대출 가능 금액 (만원)</label>
+                <input type="number" id="recMaxLoan" value="40000" min="0" step="1000" placeholder="제한 없음" />
+                <small class="muted-note" style="display:block; margin-top:4px; line-height:1.35;">부족 자금이 이 한도를 넘으면 예산 미충족으로 분류됩니다 (비워두면 제한 없음).</small>
+              </div>
             </div>
             <div class="form-row">
               <div class="form-group">

@@ -818,6 +818,7 @@ function collectRecommendInput() {
   return {
     monthly_income_man: Number(document.getElementById("recIncome").value || 0),
     own_funds_man: Number(document.getElementById("recFunds").value || 0),
+    max_loan_man: optNum("recMaxLoan"),
     housing_mode: document.getElementById("recHousingMode").value,
     max_jeonse_man: optNum("recMaxJeonse"),
     max_sale_man: optNum("recMaxSale"),
@@ -1000,6 +1001,7 @@ function renderSensitivityTable(sens) {
 function resetRecommendForm() {
   document.getElementById("recIncome").value = 550;
   document.getElementById("recFunds").value = 15000;
+  if (document.getElementById("recMaxLoan")) document.getElementById("recMaxLoan").value = 40000;
   document.getElementById("recHousingMode").value = "jeonse";
   document.getElementById("recMaxJeonse").value = 100000;
   if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
