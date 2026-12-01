@@ -64,6 +64,8 @@ function setupTabs() {
       console.log(`[TAB] 탭 전환: ${targetId}`);
       if (targetId === "tab-migration" && APP.map) {
         setTimeout(() => APP.map.invalidateSize(), 120);
+      } else if (targetId === "tab-data") {
+        loadDataManagementView();
       }
     });
   });
@@ -154,9 +156,10 @@ async function loadInitialData() {
     initMap();
 
     if (APP.ready) {
-      await Promise.all([loadMigrationView(), loadCorrelation()]);
+      await Promise.allSettled([loadMigrationView(), loadCorrelation(), loadDataManagementView()]);
+    } else {
+      await loadDataManagementView();
     }
-    await loadDataManagementView();
   } catch (err) {
     console.error("[ERROR] 초기 데이터 로딩 실패:", err);
   }
