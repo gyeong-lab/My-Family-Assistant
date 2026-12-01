@@ -434,18 +434,28 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     if not keyword:
         return {"used": False}
 
-    # 2. Search KOSIS statisticsSearch.do
-    try:
-        sr = http_requests.get(
-            "https://kosis.kr/openapi/statisticsSearch.do",
-            params={"method": "getList", "apiKey": kosis_key, "searchNm": keyword, "format": "json", "jsonVD": "Y"},
-            timeout=10,
-        ).json()
-    except Exception as exc:
-        logger.warning("[CHAT-KOSIS] search failed: %s", exc)
-        return {"used": True, "keyword": keyword, "found": False, "rows": []}
+    # 2. Search KOSIS statisticsSearch.do (prefer sido-level query when a region is mentioned)
+    mentioned_regions = [name for name in api_fetcher.KOSIS_NAME_TO_CODE.keys() if name in question or (len(name) >= 2 and name[:2] in question)]
+    sr: List[Dict[str, Any]] = []
+    seen_tbls = set()
+    search_terms = ([f"시도별 {keyword}", keyword] if mentioned_regions and "시도" not in keyword else [keyword])
+    for term in search_terms:
+        try:
+            res_list = http_requests.get(
+                "https://kosis.kr/openapi/statisticsSearch.do",
+                params={"method": "getList", "apiKey": kosis_key, "searchNm": term, "format": "json", "jsonVD": "Y"},
+                timeout=10,
+            ).json()
+            if isinstance(res_list, list):
+                for item in res_list:
+                    tid = (item.get("ORG_ID"), item.get("TBL_ID"))
+                    if tid not in seen_tbls:
+                        seen_tbls.add(tid)
+                        sr.append(item)
+        except Exception as exc:
+            logger.warning("[CHAT-KOSIS] search (%s) failed: %s", term, exc)
 
-    if not isinstance(sr, list) or not sr:
+    if not sr:
         return {"used": True, "keyword": keyword, "found": False, "rows": []}
 
     # 3. Rank candidate tables by recency & sido-level relevance, skip unrelated foreign/North Korea tables
@@ -458,17 +468,17 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
         if keyword in nm:
             sc += 5
         if any(k in nm for k in ("시도", "지역별", "시·도")):
-            sc += 4
+            sc += 6
         if end_p >= "2024":
             sc += 3
         elif end_p >= "2022":
             sc += 1
         return (sc, end_p)
 
-    ranked_cands = sorted(sr[:12], key=_score_cand, reverse=True)
-    mentioned_regions = [name for name in api_fetcher.KOSIS_NAME_TO_CODE.keys() if name in question or (len(name) >= 2 and name[:2] in question)]
+    ranked_cands = sorted(sr[:20], key=_score_cand, reverse=True)
 
-    for cand in ranked_cands[:4]:
+    fallback_res = None
+    for cand in ranked_cands[:5]:
         if _score_cand(cand)[0] < 0:
             continue
         org_id = cand.get("ORG_ID")
@@ -521,6 +531,30 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
                     prioritized = [r for r in compact if any(m in r["지역"] for m in mentioned_regions) or r["지역"] in ("전국", "전체")]
                     if prioritized:
                         compact = prioritized
+                    else:
+                        # Table has sido rows, but none match mentioned_regions
+                        continue
+                elif mentioned_regions and not compact:
+                    # Table has no sido column at all; save as fallback and keep looking for a sido table
+                    if fallback_res is None:
+                        fallback_res = {
+                            "used": True,
+                            "keyword": keyword,
+                            "found": True,
+                            "source": f"KOSIS {org_id}/{tbl_id} ({tbl_nm}, {end_prd})",
+                            "rows": [
+                                {
+                                    "구분1": (row.get("C1_NM") or "").strip(),
+                                    "구분2": (row.get("C2_NM") or "").strip(),
+                                    "항목": (row.get("ITM_NM") or "").strip(),
+                                    "단위": (row.get("UNIT_NM") or "").strip(),
+                                    "시점": row.get("PRD_DE"),
+                                    "값": row.get("DT"),
+                                }
+                                for row in got_list[:35]
+                            ],
+                        }
+                    continue
                 if not compact:
                     compact = [
                         {
@@ -540,6 +574,8 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
                     "source": f"KOSIS {org_id}/{tbl_id} ({tbl_nm}, {end_prd})",
                     "rows": compact[:50],
                 }
+    if fallback_res is not None:
+        return fallback_res
     return {"used": True, "keyword": keyword, "found": False, "rows": []}
 
 

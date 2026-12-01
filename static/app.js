@@ -1268,7 +1268,13 @@ async function loadDataManagementView() {
     if (sendBtn) sendBtn.disabled = true;
     appendMsg("user", q);
     const pending = appendMsg("bot", "");
-    pending.innerHTML = `<span class="ai-loading"><span class="ai-spinner"></span>데이터를 조회·분석 중입니다...</span>`;
+    const setStatus = (msg) => {
+      pending.innerHTML = `<span class="ai-loading"><span class="ai-spinner"></span>${msg}</span>`;
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+    setStatus("데이터를 조회·분석 중입니다...");
+    const t1 = setTimeout(() => setStatus("실시간 KOSIS 공공데이터 API를 검색·조회 중입니다..."), 2000);
+    const t2 = setTimeout(() => setStatus("조회된 데이터를 바탕으로 답변을 정리 중입니다 (잠시만 기다려주세요)..."), 5000);
     try {
       const ctx = APP.lastRecommendResult ? {
         top5: APP.lastRecommendResult.top5?.map((r) => ({ region: r.region_name, score: r.final_score })),
@@ -1288,6 +1294,8 @@ async function loadDataManagementView() {
     } catch (err) {
       pending.textContent = `오류: ${err.message}`;
     } finally {
+      clearTimeout(t1);
+      clearTimeout(t2);
       if (sendBtn) sendBtn.disabled = false;
     }
   }
