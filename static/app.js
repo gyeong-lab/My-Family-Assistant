@@ -862,7 +862,7 @@ function renderCompareTable(compared) {
     ["[육아] 영유아 천명당 어린이집 수", (c) => fmtNum(c.raw.daycare_per_1k_infants, "개")],
     ["[육아] 영유아 천명당 유치원 수(2026)", (c) => fmtNum(c.raw.kindergartens_per_1k_infants, "개")],
     ["[육아] 영유아 만명당 육아종합지원센터", (c) => fmtNum(c.raw.childcare_centers_per_10k_infants, "개")],
-    ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],
+    ["[교육] 면적 10㎢당 학교 밀집도", (c) => fmtNum(c.raw.schools_per_10km2, "개")],
     ["[교육] 학급당 학생 수", (c) => fmtNum(c.raw.students_per_class, "명")],
     ["[교육] 학령인구 천명당 사설학원 수(2025)", (c) => fmtNum(c.raw.academies_per_1k_students, "개")],
     ["[교육] 초·중·고 사교육 참여율(2025)", (c) => fmtNum(c.raw.private_edu_participation_pct, "%")],

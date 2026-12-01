@@ -54,7 +54,8 @@
     "kindergarten_count": 724,
     "kindergarten_year": "2026",
     "childcare_support_centers": 26,
-    "private_edu_participation_pct": 82.57
+    "private_edu_participation_pct": 82.57,
+    "pop_density_km2": 15390.5
   },
   "21": {
     "youth_20_34_inflow": 135267.0,
@@ -111,7 +112,8 @@
     "kindergarten_count": 363,
     "kindergarten_year": "2026",
     "childcare_support_centers": 13,
-    "private_edu_participation_pct": 76.23
+    "private_edu_participation_pct": 76.23,
+    "pop_density_km2": 4192.7
   },
   "22": {
     "youth_20_34_inflow": 95587.0,
@@ -168,7 +170,8 @@
     "kindergarten_count": 286,
     "kindergarten_year": "2026",
     "childcare_support_centers": 4,
-    "private_edu_participation_pct": 75.33
+    "private_edu_participation_pct": 75.33,
+    "pop_density_km2": 1576.1
   },
   "23": {
     "youth_20_34_inflow": 134463.0,
@@ -225,7 +228,8 @@
     "kindergarten_count": 391,
     "kindergarten_year": "2026",
     "childcare_support_centers": 8,
-    "private_edu_participation_pct": 75.16
+    "private_edu_participation_pct": 75.16,
+    "pop_density_km2": 2892.4
   },
   "24": {
     "youth_20_34_inflow": 62373.0,
@@ -282,7 +286,8 @@
     "kindergarten_count": 258,
     "kindergarten_year": "2026",
     "childcare_support_centers": 3,
-    "private_edu_participation_pct": 71.75
+    "private_edu_participation_pct": 71.75,
+    "pop_density_km2": 2858.4
   },
   "25": {
     "youth_20_34_inflow": 86834.0,
@@ -339,7 +344,8 @@
     "kindergarten_count": 237,
     "kindergarten_year": "2026",
     "childcare_support_centers": 3,
-    "private_edu_participation_pct": 75.42
+    "private_edu_participation_pct": 75.42,
+    "pop_density_km2": 2721.8
   },
   "26": {
     "youth_20_34_inflow": 44174.0,
@@ -396,7 +402,8 @@
     "kindergarten_count": 179,
     "kindergarten_year": "2026",
     "childcare_support_centers": 6,
-    "private_edu_participation_pct": 74.75
+    "private_edu_participation_pct": 74.75,
+    "pop_density_km2": 1038.2
   },
   "29": {
     "youth_20_34_inflow": 19154.0,
@@ -453,7 +460,8 @@
     "kindergarten_count": 64,
     "kindergarten_year": "2026",
     "childcare_support_centers": 1,
-    "private_edu_participation_pct": 79.92
+    "private_edu_participation_pct": 79.92,
+    "pop_density_km2": 844.0
   },
   "31": {
     "youth_20_34_inflow": 565775.0,
@@ -510,7 +518,8 @@
     "kindergarten_count": 2043,
     "kindergarten_year": "2026",
     "childcare_support_centers": 34,
-    "private_edu_participation_pct": 78.54
+    "private_edu_participation_pct": 78.54,
+    "pop_density_km2": 1368.4
   },
   "33": {
     "youth_20_34_inflow": 73260.0,
@@ -567,7 +576,8 @@
     "kindergarten_count": 307,
     "kindergarten_year": "2026",
     "childcare_support_centers": 6,
-    "private_edu_participation_pct": 70.15
+    "private_edu_participation_pct": 70.15,
+    "pop_density_km2": 223.7
   },
   "34": {
     "youth_20_34_inflow": 90061.0,
@@ -624,7 +634,8 @@
     "kindergarten_count": 479,
     "kindergarten_year": "2026",
     "childcare_support_centers": 4,
-    "private_edu_participation_pct": 70.03
+    "private_edu_participation_pct": 70.03,
+    "pop_density_km2": 272.7
   },
   "36": {
     "youth_20_34_inflow": 57414.0,
@@ -681,7 +692,8 @@
     "kindergarten_count": 490,
     "kindergarten_year": "2026",
     "childcare_support_centers": 4,
-    "private_edu_participation_pct": 68.05
+    "private_edu_participation_pct": 68.05,
+    "pop_density_km2": 143.8
   },
   "37": {
     "youth_20_34_inflow": 91574.0,
@@ -738,7 +750,8 @@
     "kindergarten_count": 612,
     "kindergarten_year": "2026",
     "childcare_support_centers": 7,
-    "private_edu_participation_pct": 70.91
+    "private_edu_participation_pct": 70.91,
+    "pop_density_km2": 139.3
   },
   "38": {
     "youth_20_34_inflow": 111697.0,
@@ -795,7 +808,8 @@
     "kindergarten_count": 621,
     "kindergarten_year": "2026",
     "childcare_support_centers": 6,
-    "private_edu_participation_pct": 72.38
+    "private_edu_participation_pct": 72.38,
+    "pop_density_km2": 308.5
   },
   "39": {
     "youth_20_34_inflow": 24089.0,
@@ -852,7 +866,8 @@
     "kindergarten_count": 120,
     "kindergarten_year": "2026",
     "childcare_support_centers": 2,
-    "private_edu_participation_pct": 72.5
+    "private_edu_participation_pct": 72.5,
+    "pop_density_km2": 361.8
   },
   "32": {
     "youth_20_34_inflow": 61086.0,
@@ -909,7 +924,8 @@
     "kindergarten_count": 346,
     "kindergarten_year": "2026",
     "childcare_support_centers": 4,
-    "private_edu_participation_pct": 69.93
+    "private_edu_participation_pct": 69.93,
+    "pop_density_km2": 90.2
   },
   "35": {
     "youth_20_34_inflow": 64003.0,
@@ -966,6 +982,7 @@
     "kindergarten_count": 453,
     "kindergarten_year": "2026",
     "childcare_support_centers": 8,
-    "private_edu_participation_pct": 66.38
+    "private_edu_participation_pct": 66.38,
+    "pop_density_km2": 216.9
   }
 }

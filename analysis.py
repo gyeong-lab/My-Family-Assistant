@@ -38,7 +38,7 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("childcare_centers_per_10k_infants", "영유아 1만 명당 육아종합지원센터 수(개)", True),
     ],
     "education": [
-        ("schools_per_1k_students", "학령인구 1,000명당 초·중·고 학교 수(개)", True),
+        ("schools_per_10km2", "생활권 면적 10㎢당 초·중·고 학교 밀집도(개)", True),
         ("students_per_class", "학급당 학생 수(명)", False),
         ("academies_per_1k_students", "학령인구 1,000명당 사설학원 수(개)", True),
         ("private_edu_participation_pct", "초·중·고 사교육 참여율(%)", True),
@@ -74,7 +74,7 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
     "kindergartens_per_1k_infants": {"raw_name": "유치원 수 ÷ 영유아(0~5세) 인구×1,000", "source": "국가데이터처 KOSIS (101/DT_1YL21201)", "year": "2026", "unit": "개/천명"},
     "childcare_centers_per_10k_infants": {"raw_name": "육아종합지원센터(시도+시군구) ÷ 영유아(0~5세)×10,000", "source": "교육부·보건복지부 KOSIS (112/DT_15407_NN010)", "year": "2025", "unit": "개/만명"},
-    "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
+    "schools_per_10km2": {"raw_name": "초·중·고 학교 수 ÷ 시도 면적(㎢)×10", "source": "나이스(NEIS) schoolInfo · KOSIS 인구밀도(101/DT_1B08024)", "year": "2025~2026", "unit": "개/10㎢"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
     "academies_per_1k_students": {"raw_name": "사설학원 수 ÷ 학령인구(6~17세)×1,000", "source": "국가데이터처 KOSIS (101/DT_1YL21191)", "year": "2025", "unit": "개/천명"},
     "private_edu_participation_pct": {"raw_name": "학교급 및 시도별 사교육 참여율(평균)", "source": "국가데이터처 KOSIS (101/DT_1PE107)", "year": "2025", "unit": "%"},

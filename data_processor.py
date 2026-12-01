@@ -968,6 +968,11 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "high_schools_count": neis_map.get(code, {}).get("high_schools_count"),
             "total_schools_count": neis_map.get(code, {}).get("total_schools_count"),
             "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 1000.0),
+            "schools_per_10km2": safe_div(
+                neis_map.get(code, {}).get("total_schools_count"),
+                (total_pop / kosis_ext_map[code]["pop_density_km2"]) if (total_pop and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                10.0,
+            ),
             "elementary_schools_per_1k_students": safe_div(neis_map.get(code, {}).get("elementary_schools_count"), school_pop, 1000.0),
             "schools_per_10k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 10000.0),
             "old_housing_pct": kosis_ext_map.get(code, {}).get("old_housing_pct"),

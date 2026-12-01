@@ -635,6 +635,13 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and itm == "평균" and val is not None:
             out.setdefault(code, {})["private_edu_participation_pct"] = round(val, 2)
 
+    # 21. DT_1B08024: 인구밀도 (명/㎢, 2025 -> 시도별 면적 및 학교 밀집도 산출)
+    for row in _query("101", "DT_1B08024", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        val = _f(row.get("DT"))
+        if code and val is not None:
+            out.setdefault(code, {})["pop_density_km2"] = round(val, 2)
+
     return out
 
 
