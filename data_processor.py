@@ -794,9 +794,9 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "obgyn_per_100k": safe_div(hira_map.get(code, {}).get("obgyn_count") or med25.get("obgyn"), total_pop, 100000.0),
             "emergency_count": med25.get("emergency"),
             "emergency_per_1m": safe_div(med25.get("emergency"), total_pop, 1000000.0),
-            # MOLIT Apt Rent OpenAPI sample (representative sigungu per sido)
+            # MOLIT Apt Rent OpenAPI sample + REB(한국부동산원) KOSIS 84m2 fallback
             "molit_sample_district": molit_map.get(code, {}).get("sample_district"),
-            "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man"),
+            "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man") or kosis_dom_map.get(code, {}).get("reb_apt_jeonse_84_man"),
             "apt_jeonse_tx_count": molit_map.get(code, {}).get("apt_jeonse_tx_count"),
             "apt_wolse_deposit_man": molit_map.get(code, {}).get("apt_wolse_deposit_median_man"),
             "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man"),
