@@ -53,7 +53,8 @@
     "academies_per_1k": 1.7,
     "kindergarten_count": 724,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 26
+    "childcare_support_centers": 26,
+    "private_edu_participation_pct": 82.57
   },
   "21": {
     "youth_20_34_inflow": 135267.0,
@@ -109,7 +110,8 @@
     "academies_per_1k": 1.9,
     "kindergarten_count": 363,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 13
+    "childcare_support_centers": 13,
+    "private_edu_participation_pct": 76.23
   },
   "22": {
     "youth_20_34_inflow": 95587.0,
@@ -165,7 +167,8 @@
     "academies_per_1k": 2.0,
     "kindergarten_count": 286,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 4
+    "childcare_support_centers": 4,
+    "private_edu_participation_pct": 75.33
   },
   "23": {
     "youth_20_34_inflow": 134463.0,
@@ -221,7 +224,8 @@
     "academies_per_1k": 1.6,
     "kindergarten_count": 391,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 8
+    "childcare_support_centers": 8,
+    "private_edu_participation_pct": 75.16
   },
   "24": {
     "youth_20_34_inflow": 62373.0,
@@ -277,7 +281,8 @@
     "academies_per_1k": 2.5,
     "kindergarten_count": 258,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 3
+    "childcare_support_centers": 3,
+    "private_edu_participation_pct": 71.75
   },
   "25": {
     "youth_20_34_inflow": 86834.0,
@@ -333,7 +338,8 @@
     "academies_per_1k": 1.7,
     "kindergarten_count": 237,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 3
+    "childcare_support_centers": 3,
+    "private_edu_participation_pct": 75.42
   },
   "26": {
     "youth_20_34_inflow": 44174.0,
@@ -389,7 +395,8 @@
     "academies_per_1k": 2.4,
     "kindergarten_count": 179,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 6
+    "childcare_support_centers": 6,
+    "private_edu_participation_pct": 74.75
   },
   "29": {
     "youth_20_34_inflow": 19154.0,
@@ -445,7 +452,8 @@
     "academies_per_1k": 2.7,
     "kindergarten_count": 64,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 1
+    "childcare_support_centers": 1,
+    "private_edu_participation_pct": 79.92
   },
   "31": {
     "youth_20_34_inflow": 565775.0,
@@ -501,7 +509,8 @@
     "academies_per_1k": 2.0,
     "kindergarten_count": 2043,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 34
+    "childcare_support_centers": 34,
+    "private_edu_participation_pct": 78.54
   },
   "33": {
     "youth_20_34_inflow": 73260.0,
@@ -557,7 +566,8 @@
     "academies_per_1k": 1.6,
     "kindergarten_count": 307,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 6
+    "childcare_support_centers": 6,
+    "private_edu_participation_pct": 70.15
   },
   "34": {
     "youth_20_34_inflow": 90061.0,
@@ -613,7 +623,8 @@
     "academies_per_1k": 1.5,
     "kindergarten_count": 479,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 4
+    "childcare_support_centers": 4,
+    "private_edu_participation_pct": 70.03
   },
   "36": {
     "youth_20_34_inflow": 57414.0,
@@ -669,7 +680,8 @@
     "academies_per_1k": 1.6,
     "kindergarten_count": 490,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 4
+    "childcare_support_centers": 4,
+    "private_edu_participation_pct": 68.05
   },
   "37": {
     "youth_20_34_inflow": 91574.0,
@@ -725,7 +737,8 @@
     "academies_per_1k": 1.5,
     "kindergarten_count": 612,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 7
+    "childcare_support_centers": 7,
+    "private_edu_participation_pct": 70.91
   },
   "38": {
     "youth_20_34_inflow": 111697.0,
@@ -781,7 +794,8 @@
     "academies_per_1k": 2.0,
     "kindergarten_count": 621,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 6
+    "childcare_support_centers": 6,
+    "private_edu_participation_pct": 72.38
   },
   "39": {
     "youth_20_34_inflow": 24089.0,
@@ -837,7 +851,8 @@
     "academies_per_1k": 2.0,
     "kindergarten_count": 120,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 2
+    "childcare_support_centers": 2,
+    "private_edu_participation_pct": 72.5
   },
   "32": {
     "youth_20_34_inflow": 61086.0,
@@ -893,7 +908,8 @@
     "academies_per_1k": 1.6,
     "kindergarten_count": 346,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 4
+    "childcare_support_centers": 4,
+    "private_edu_participation_pct": 69.93
   },
   "35": {
     "youth_20_34_inflow": 64003.0,
@@ -949,6 +965,7 @@
     "academies_per_1k": 2.3,
     "kindergarten_count": 453,
     "kindergarten_year": "2026",
-    "childcare_support_centers": 8
+    "childcare_support_centers": 8,
+    "private_edu_participation_pct": 66.38
   }
 }

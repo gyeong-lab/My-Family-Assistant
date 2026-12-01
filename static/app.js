@@ -865,6 +865,7 @@ function renderCompareTable(compared) {
     ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],
     ["[교육] 학급당 학생 수", (c) => fmtNum(c.raw.students_per_class, "명")],
     ["[교육] 인구 천명당 사설학원 수(2025)", (c) => fmtNum(c.raw.academies_per_1k, "개")],
+    ["[교육] 초·중·고 사교육 참여율(2025)", (c) => fmtNum(c.raw.private_edu_participation_pct, "%")],
     ["[의료] 인구 천명당 의료기관 병상수(2025)", (c) => fmtNum(c.raw.beds_per_1k, "병상")],
     ["[의료] 인구 만명당 전체 의원 수(2026)", (c) => fmtNum(c.raw.clinics_per_10k, "개")],
     ["[의료] 아동 만명당 소아청소년과(2026)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
