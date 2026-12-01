@@ -45,8 +45,8 @@
     "pediatrics_count": 269,
     "obgyn_count": 77,
     "general_hosp_count": 9,
-    "tertiary_hosp_count": null,
-    "total_general_hospitals": 9
+    "tertiary_hosp_count": 1,
+    "total_general_hospitals": 10
   },
   "36": {
     "pediatrics_count": 118,

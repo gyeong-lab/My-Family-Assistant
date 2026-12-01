@@ -43,6 +43,8 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("pediatrics_per_10k_children", "아동 1만명당 소아청소년과 수(심평원)", True),
         ("obgyn_per_100k", "인구 10만명당 산부인과 수(심평원)", True),
         ("general_hospitals_per_100k", "인구 10만명당 종합·상급종합병원 수(심평원)", True),
+        ("tertiary_hosp_count", "상급종합병원 수(대형 대학병원, 심평원)", True),
+        ("pediatrics_count", "소아청소년과 진료기관 총수(심평원)", True),
     ],
     "economy": [
         ("newlywed_income_median_man", "신혼부부 소득 중앙값(만원)", True),

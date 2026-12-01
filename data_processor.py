@@ -785,6 +785,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "special_students_per_teacher": safe_div(sp25.get("students"), sp25.get("teachers"), 1.0),
             # Medical (HIRA OpenAPI live data + fallback)
             "public_hospitals_count": hira_map.get(code, {}).get("total_general_hospitals") or med25.get("public_hospitals"),
+            "tertiary_hosp_count": hira_map.get(code, {}).get("tertiary_hosp_count"),
             "general_hospitals_per_100k": safe_div(hira_map.get(code, {}).get("total_general_hospitals"), total_pop, 100000.0),
             "public_hospitals_per_100k": safe_div(med25.get("public_hospitals"), total_pop, 100000.0),
             "pediatrics_count": hira_map.get(code, {}).get("pediatrics_count") or med25.get("pediatrics"),
