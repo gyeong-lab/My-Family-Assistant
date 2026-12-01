@@ -807,27 +807,6 @@ function renderRecommendResults(data) {
     options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } },
   });
 
-  const reasonEl = document.getElementById("radarReasonSummary");
-  if (reasonEl) {
-    const lines = compared.map((c) => {
-      const doms = (c.score_breakdown || []).filter((d) => d.domain_score != null);
-      const sorted = [...doms].sort((a, b) => b.domain_score - a.domain_score);
-      const best = sorted[0];
-      const worst = sorted[sorted.length - 1];
-      const fmtDomReason = (d) => {
-        if (!d) return "-";
-        const m = d.metrics?.[0];
-        const obs = m && m.observed_value != null ? ` (${m.label}: ${m.observed_value.toLocaleString()}${m.unit})` : "";
-        return `${d.domain_label} ${d.domain_score}점${obs}`;
-      };
-      return `<div><strong>${c.region_name}</strong> — ▲ 최고: ${fmtDomReason(best)} · ▼ 최저: ${fmtDomReason(worst)}</div>`;
-    });
-    reasonEl.innerHTML = `
-      <div style="margin-bottom:4px;"><strong>📌 점수 산출 요약:</strong> 전국 17개 시도 평균=50점 기준 <code>T = 50 + 12×Z</code> (15~90점, 인구 보정 비율 지표 사용 · 상세 수치는 아래 산출 근거 표 참조)</div>
-      ${lines.join("")}
-    `;
-  }
-
   // Unmet / insufficient
   const unmet = data.budget_unmet || [];
   const insuff = data.insufficient_data || [];
