@@ -759,11 +759,13 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     molit_cache_path = os.path.join(raw_dir, "api_cache", "molit_rent.json")
     kosis_dom_path = os.path.join(raw_dir, "api_cache", "kosis_domains.json")
     kosis_red_path = os.path.join(raw_dir, "api_cache", "kosis_redesigned.json")
+    kosis_ext_path = os.path.join(raw_dir, "api_cache", "kosis_extra_tables.json")
     neis_path = os.path.join(raw_dir, "api_cache", "neis_schools.json")
     raw_hira = json.load(open(hira_cache_path, encoding="utf-8")) if os.path.exists(hira_cache_path) else {}
     raw_molit = json.load(open(molit_cache_path, encoding="utf-8")) if os.path.exists(molit_cache_path) else {}
     kosis_dom_map = json.load(open(kosis_dom_path, encoding="utf-8")) if os.path.exists(kosis_dom_path) else {}
     kosis_red_map = json.load(open(kosis_red_path, encoding="utf-8")) if os.path.exists(kosis_red_path) else {}
+    kosis_ext_map = json.load(open(kosis_ext_path, encoding="utf-8")) if os.path.exists(kosis_ext_path) else {}
     neis_map = json.load(open(neis_path, encoding="utf-8")) if os.path.exists(neis_path) else {}
     hira_map = {
         API_TO_KOSIS.get(k, k): (
@@ -826,9 +828,9 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "inter_sido_inflow": mig25.get("inter_sido_in"),
             "inter_sido_outflow": mig25.get("inter_sido_out"),
             "inter_sido_net": mig25.get("inter_sido_net"),
-            # Childcare (2025 KOSIS e-지방지표 101/DT_1YL20951)
-            "daycare_count": dc25,
-            "daycare_per_1k_infants": kosis_red_map.get("daycare_per_1k_infants", {}).get(code, {}).get("val") or safe_div(dc25, infant_pop, 1000.0),
+            # Childcare (2025 KOSIS e-지방지표 101/DT_1YL20951 + 112/DT_15407_NN003)
+            "daycare_count": kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25,
+            "daycare_per_1k_infants": kosis_red_map.get("daycare_per_1k_infants", {}).get(code, {}).get("val") or safe_div(kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25, infant_pop, 1000.0),
             "daycare_change_2021_2025_pct": safe_div((dc25 - dc21) if (dc25 is not None and dc21) else None, dc21, 100.0),
             # Education (2025 KOSIS 101/DT_1YL15001 + NEIS schoolInfo)
             "special_schools_count": sp25.get("schools"),
@@ -844,37 +846,49 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "tertiary_hosp_count": hira_map.get(code, {}).get("tertiary_hosp_count"),
             "general_hospitals_per_100k": safe_div(hira_map.get(code, {}).get("total_general_hospitals"), total_pop, 100000.0),
             "public_hospitals_per_100k": safe_div(med25.get("public_hospitals"), total_pop, 100000.0),
-            "pediatrics_count": kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val") or hira_map.get(code, {}).get("pediatrics_count"),
-            "pediatrics_per_10k_children": safe_div(kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val"), child_pop, 10000.0),
+            "pediatrics_count": kosis_ext_map.get(code, {}).get("pediatrics_clinic_count_2026") or kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val") or hira_map.get(code, {}).get("pediatrics_count"),
+            "pediatrics_per_10k_children": safe_div(kosis_ext_map.get(code, {}).get("pediatrics_clinic_count_2026") or kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val"), child_pop, 10000.0),
+            "total_clinic_count_2026": kosis_ext_map.get(code, {}).get("total_clinic_count_2026"),
             "obgyn_count": hira_map.get(code, {}).get("obgyn_count") or med25.get("obgyn"),
             "obgyn_per_100k": safe_div(hira_map.get(code, {}).get("obgyn_count") or med25.get("obgyn"), total_pop, 100000.0),
             "emergency_count": kosis_red_map.get("emergency_count", {}).get(code, {}).get("val") or med25.get("emergency"),
             "emergency_per_100k": safe_div(kosis_red_map.get("emergency_count", {}).get(code, {}).get("val"), total_pop, 100000.0),
             "emergency_per_1m": safe_div(kosis_red_map.get("emergency_count", {}).get(code, {}).get("val"), total_pop, 1000000.0),
-            # Economy (2025 KOSIS 고용률/실업률 + 2024 신혼부부 소득)
-            "employment_rate": kosis_red_map.get("employment_rate", {}).get(code, {}).get("val"),
-            "unemployment_rate": kosis_red_map.get("unemployment_rate", {}).get(code, {}).get("val"),
+            # Economy (2025 KOSIS 101/DT_1DA7004S 고용률/실업률/경제활동참가율 + 2024 신혼부부 소득)
+            "employment_rate": kosis_red_map.get("employment_rate", {}).get(code, {}).get("val") or kosis_ext_map.get(code, {}).get("employment_rate_15_64"),
+            "unemployment_rate": kosis_red_map.get("unemployment_rate", {}).get(code, {}).get("val") or kosis_ext_map.get(code, {}).get("unemployment_rate"),
+            "labor_participation_rate": kosis_ext_map.get(code, {}).get("labor_participation_rate"),
             # Living (KOSIS 도시공원 + 행안부 공공도서관)
             "library_count": kosis_red_map.get("library_count", {}).get(code, {}).get("val"),
             "libraries_per_10k": safe_div(kosis_red_map.get("library_count", {}).get(code, {}).get("val"), total_pop, 10000.0),
-            # MOLIT Apt Rent OpenAPI sample + REB(한국부동산원) KOSIS 84m2 fallback
+            # MOLIT Apt Rent OpenAPI sample + REB(한국부동산원) KOSIS 84m2 매매/전세 실거래 중위가격
             "molit_sample_district": molit_map.get(code, {}).get("sample_district"),
-            "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man") or kosis_dom_map.get(code, {}).get("reb_apt_jeonse_84_man"),
+            "apt_sale_median_84_man": kosis_ext_map.get(code, {}).get("apt_sale_median_84_man"),
+            "apt_jeonse_reb_84_man": kosis_ext_map.get(code, {}).get("apt_jeonse_median_84_man"),
+            "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man") or kosis_ext_map.get(code, {}).get("apt_jeonse_median_84_man") or kosis_dom_map.get(code, {}).get("reb_apt_jeonse_84_man"),
             "apt_jeonse_tx_count": molit_map.get(code, {}).get("apt_jeonse_tx_count"),
             "apt_wolse_deposit_man": molit_map.get(code, {}).get("apt_wolse_deposit_median_man"),
             "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man"),
             "apt_wolse_tx_count": molit_map.get(code, {}).get("apt_wolse_tx_count"),
-            # KOSIS OpenAPI Education / Living / Safety (2025) & NEIS School Info
-            "students_per_teacher": kosis_dom_map.get(code, {}).get("students_per_teacher"),
+            # KOSIS OpenAPI Education / Living / Safety (2024~2025) & NEIS School Info
+            "students_per_teacher": kosis_dom_map.get(code, {}).get("students_per_teacher") or kosis_ext_map.get(code, {}).get("students_per_teacher"),
             "elementary_schools_count": neis_map.get(code, {}).get("elementary_schools_count"),
             "middle_schools_count": neis_map.get(code, {}).get("middle_schools_count"),
             "high_schools_count": neis_map.get(code, {}).get("high_schools_count"),
             "total_schools_count": neis_map.get(code, {}).get("total_schools_count"),
             "schools_per_10k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 10000.0),
-            "park_area_per_1k": kosis_dom_map.get(code, {}).get("park_area_per_1k"),
+            "park_area_per_1k": kosis_dom_map.get(code, {}).get("park_area_per_1k") or kosis_ext_map.get(code, {}).get("park_area_per_1k"),
+            "safety_grade_avg": kosis_ext_map.get(code, {}).get("safety_grade_avg"),
+            "safety_grades": kosis_ext_map.get(code, {}).get("safety_grades"),
             "child_traffic_accidents": kosis_dom_map.get(code, {}).get("child_traffic_accidents"),
             "child_traffic_accidents_per_10k": safe_div(kosis_dom_map.get(code, {}).get("child_traffic_accidents"), child_pop, 10000.0),
             "traffic_accidents_per_1k_cars": kosis_dom_map.get(code, {}).get("traffic_accidents_per_1k_cars"),
+            # Youth Migration & Migration Reasons (KOSIS 101/DT_1B26001_A04, 101/DT_1B26B23)
+            "youth_20_34_net_migration": kosis_ext_map.get(code, {}).get("youth_20_34_net_migration"),
+            "youth_20_34_net_migration_rate": safe_div(kosis_ext_map.get(code, {}).get("youth_20_34_net_migration"), youth_pop, 1000.0),
+            "migration_reason_job_pct": kosis_ext_map.get(code, {}).get("migration_reason_job_pct"),
+            "migration_reason_housing_pct": kosis_ext_map.get(code, {}).get("migration_reason_housing_pct"),
+            "migration_reason_family_pct": kosis_ext_map.get(code, {}).get("migration_reason_family_pct"),
             # Newlywed Economy & Family (2024)
             "newlywed_couples": nw.get("newlywed_couples"),
             "newlywed_7yr_couples": nw.get("newlywed_7yr_couples"),

@@ -51,24 +51,26 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("libraries_per_10k", "인구 1만 명당 공공도서관 수(개)", True),
     ],
     "safety": [
+        ("safety_grade_avg", "공식 지역안전등급 평균(1~5등급, 낮을수록 안전)", False),
         ("child_traffic_accidents_per_10k", "아동 1만 명당 어린이 교통사고 발생건수(건)", False),
         ("traffic_accidents_per_1k_cars", "자동차 천대당 교통사고 발생건수(건)", False),
     ],
 }
 
 METRIC_METADATA: Dict[str, Dict[str, str]] = {
-    "apt_jeonse_median_man": {"raw_name": "아파트 전월세 실거래가 / 전세 실거래 중위가격", "source": "국토교통부 OpenAPI · 한국부동산원(408/DT_KAB_11672_S26)", "year": "2025", "unit": "만원"},
+    "apt_jeonse_median_man": {"raw_name": "아파트 전월세 실거래가 / 전세 실거래 중위가격", "source": "국토교통부 OpenAPI · 한국부동산원(408/DT_KAB_11672_S26)", "year": "2025~2026", "unit": "만원"},
     "housing_asset_under_300m_pct": {"raw_name": "7년이내 신혼부부 주택자산 가액별 분포(3억원 이하 비중)", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "%"},
-    "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951)", "year": "2025", "unit": "개/천명"},
+    "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
     "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
     "pediatrics_per_10k_children": {"raw_name": "시도별 표시과목별 의원(소아청소년과) ÷ 0~17세 인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
     "emergency_per_100k": {"raw_name": "응급의료기관 및 응급실 운영기관 수 ÷ 총인구×100,000", "source": "국립중앙의료원 KOSIS (411/DT_41104_411)", "year": "2025", "unit": "개/10만명"},
-    "employment_rate": {"raw_name": "고용률(시도)", "source": "국가데이터처 KOSIS (101/INH_1DA7014S_03)", "year": "2025", "unit": "%"},
-    "unemployment_rate": {"raw_name": "실업률(시도)", "source": "국가데이터처 KOSIS (101/INH_1DA7104S)", "year": "2025", "unit": "%"},
+    "employment_rate": {"raw_name": "15~64세 고용률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2025", "unit": "%"},
+    "unemployment_rate": {"raw_name": "실업률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2025", "unit": "%"},
     "newlywed_income_median_man": {"raw_name": "초혼 신혼부부 소득 중앙값", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "만원"},
     "park_area_per_1k": {"raw_name": "인구 천명당 도시공원조성면적(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21281)", "year": "2025", "unit": "천㎡/천명"},
     "libraries_per_10k": {"raw_name": "공공도서관 수 ÷ 총인구×10,000", "source": "행정안전부 KOSIS (110/DT_110001_A033)", "year": "2024", "unit": "개/만명"},
+    "safety_grade_avg": {"raw_name": "지역안전등급현황 6개 분야(교통·화재·범죄·생활안전·자살·감염병) 평균 등급", "source": "행정안전부 KOSIS (101/DT_1YL20341)", "year": "2024", "unit": "등급"},
     "child_traffic_accidents_per_10k": {"raw_name": "어린이 교통사고건수 ÷ 0~17세 인구×10,000", "source": "국가데이터처 KOSIS (101/DT_1YL202107)", "year": "2025", "unit": "건/만명"},
     "traffic_accidents_per_1k_cars": {"raw_name": "자동차 천대당 교통사고발생건수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21051)", "year": "2025", "unit": "건/천대"},
 }
@@ -78,7 +80,11 @@ REFERENCE_METRICS: List[Tuple[str, str, str]] = [
     ("newlywed_couples", "신혼부부 수(초혼 5년이내)", "쌍"),
     ("newlywed_avg_births", "신혼부부 평균 출생아 수", "명"),
     ("total_net_migration_rate", "총인구 순이동률(참고)", "‰"),
+    ("youth_20_34_net_migration_rate", "청년(20~34세) 순이동률", "‰"),
     ("youth_pop_ratio", "청년(19~34세) 인구 비중", "%"),
+    ("apt_sale_median_84_man", "아파트 매매 실거래 중위가격(84㎡)", "만원"),
+    ("migration_reason_job_pct", "직업 사유 전입 비중", "%"),
+    ("migration_reason_housing_pct", "주택 사유 전입 비중", "%"),
 ]
 
 DOMAIN_LABELS: Dict[str, str] = {

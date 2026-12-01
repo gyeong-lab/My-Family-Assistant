@@ -291,6 +291,10 @@ KOSIS_NAME_TO_CODE = {
     "경기도": "31", "강원특별자치도": "32", "강원도": "32", "충청북도": "33",
     "충청남도": "34", "전북특별자치도": "35", "전라북도": "35", "전라남도": "36",
     "경상북도": "37", "경상남도": "38", "제주특별자치도": "39",
+    "서울": "11", "부산": "21", "대구": "22", "인천": "23",
+    "광주": "24", "대전": "25", "울산": "26", "세종": "29",
+    "경기": "31", "강원": "32", "충북": "33", "충남": "34",
+    "전북": "35", "전남": "36", "경북": "37", "경남": "38", "제주": "39",
 }
 
 
@@ -351,6 +355,186 @@ def fetch_kosis_domain_indicators(api_key: str) -> Dict[str, Dict[str, Any]]:
                 out[code][f"{field}_year"] = prd
         except Exception as exc:
             logger.warning("[KOSIS] %s failed: %s", tbl_id, exc)
+    return out
+
+
+def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
+    """Fetch 10 requested KOSIS OpenAPI tables across 17 sidos:
+    DT_1B26001_A04, DT_1B26B23, DT_KAB_11672_S16, DT_KAB_11672_S26,
+    DT_15407_NN003, DT_HIRA47, DT_1YL21171, DT_1DA7004S, DT_1YL21281, DT_1YL20341.
+    """
+    session = _build_session()
+    url = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
+    out: Dict[str, Dict[str, Any]] = {}
+
+    def _query(org: str, tbl: str, prd_se: str, start: str, end: str, objs: Dict[str, str]) -> List[Dict[str, Any]]:
+        params = {
+            "method": "getList",
+            "apiKey": api_key,
+            "itmId": "ALL",
+            "format": "json",
+            "jsonVD": "Y",
+            "prdSe": prd_se,
+            "startPrdDe": start,
+            "endPrdDe": end,
+            "orgId": org,
+            "tblId": tbl,
+        }
+        params.update(objs)
+        try:
+            r = session.get(url, params=params, timeout=20)
+            data = r.json() if r.status_code == 200 else []
+            return data if isinstance(data, list) else []
+        except Exception as exc:
+            logger.warning("[KOSIS-10] %s/%s failed: %s", org, tbl, exc)
+            return []
+
+    def _f(val: Any) -> Optional[float]:
+        try:
+            return float(str(val).replace(",", ""))
+        except Exception:
+            return None
+
+    # 1. DT_1B26001_A04: 시도/성/연령(5세)별 이동자수 (20~34세 청년층 순이동, 2025)
+    youth_ages = {"20 - 24세", "25 - 29세", "30 - 34세"}
+    for row in _query("101", "DT_1B26001_A04", "Y", "2025", "2025", {"objL1": "ALL", "objL2": "ALL", "objL3": "ALL"}):
+        if (row.get("C2_NM") or "").strip() != "계":
+            continue
+        if (row.get("C3_NM") or "").strip() not in youth_ages:
+            continue
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        if not code:
+            continue
+        val = _f(row.get("DT"))
+        if val is None:
+            continue
+        itm = (row.get("ITM_NM") or "").strip()
+        rec = out.setdefault(code, {})
+        if itm == "순이동":
+            rec["youth_20_34_net_migration"] = (rec.get("youth_20_34_net_migration") or 0.0) + val
+        elif itm == "총전입":
+            rec["youth_20_34_inflow"] = (rec.get("youth_20_34_inflow") or 0.0) + val
+        elif itm == "총전출":
+            rec["youth_20_34_outflow"] = (rec.get("youth_20_34_outflow") or 0.0) + val
+
+    # 2. DT_1B26B23: 시도/전입사유별 이동건수 (2025)
+    reason_map = {
+        "계": "migration_reason_total",
+        "직업": "migration_reason_job",
+        "주택": "migration_reason_housing",
+        "가족": "migration_reason_family",
+        "교육": "migration_reason_edu",
+        "주거환경": "migration_reason_living",
+    }
+    for row in _query("101", "DT_1B26B23", "Y", "2025", "2025", {"objL1": "ALL", "objL2": "ALL"}):
+        if (row.get("ITM_NM") or "").strip() != "총전입(건)":
+            continue
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        c2 = (row.get("C2_NM") or "").strip()
+        if not code or c2 not in reason_map:
+            continue
+        val = _f(row.get("DT"))
+        if val is not None:
+            out.setdefault(code, {})[reason_map[c2]] = val
+    for code, rec in out.items():
+        tot = rec.get("migration_reason_total")
+        if tot and tot > 0:
+            for k in ("job", "housing", "family", "edu", "living"):
+                v = rec.get(f"migration_reason_{k}")
+                if v is not None:
+                    rec[f"migration_reason_{k}_pct"] = round(v / tot * 100.0, 2)
+
+    # 3 & 4. DT_KAB_11672_S16 (매매), DT_KAB_11672_S26 (전세) 아파트 실거래 중위가격 (만원/㎡ -> 84㎡ 환산)
+    for tbl, prefix in [("DT_KAB_11672_S16", "apt_sale_median"), ("DT_KAB_11672_S26", "apt_jeonse_median")]:
+        best: Dict[str, Tuple[str, float]] = {}
+        for row in _query("408", tbl, "M", "202607", "202610", {"objL1": "ALL", "objL2": ""}):
+            code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+            val = _f(row.get("DT"))
+            prd = str(row.get("PRD_DE") or "")
+            if code and val is not None and (code not in best or prd > best[code][0]):
+                best[code] = (prd, val)
+        for code, (prd, val) in best.items():
+            rec = out.setdefault(code, {})
+            rec[f"{prefix}_per_m2"] = round(val, 2)
+            rec[f"{prefix}_84_man"] = round(val * 84.0, 1)
+            rec[f"{prefix}_period"] = prd
+
+    # 5. DT_15407_NN003: 어린이집 현황(시·도) (2025)
+    for row in _query("112", "DT_15407_NN003", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        val = _f(row.get("DT"))
+        if code and val is not None:
+            out.setdefault(code, {})["daycare_count_kosis_2025"] = int(val)
+
+    # 6. DT_HIRA47: 시도별 표시과목별 의원 현황 (2026.2Q 최신)
+    best_hira: Dict[Tuple[str, str], Tuple[str, float]] = {}
+    for row in _query("354", "DT_HIRA47", "Q", "202601", "202603", {"objL1": "ALL", "objL2": "ALL"}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C2_NM") or "").strip())
+        subj = (row.get("C1_NM") or "").strip()
+        val = _f(row.get("DT"))
+        prd = str(row.get("PRD_DE") or "")
+        if not code or subj not in ("계", "소아청소년과") or val is None:
+            continue
+        key_pair = (code, subj)
+        if key_pair not in best_hira or prd > best_hira[key_pair][0]:
+            best_hira[key_pair] = (prd, val)
+    for (code, subj), (prd, val) in best_hira.items():
+        rec = out.setdefault(code, {})
+        if subj == "소아청소년과":
+            rec["pediatrics_clinic_count_2026"] = int(val)
+        elif subj == "계":
+            rec["total_clinic_count_2026"] = int(val)
+        rec["clinics_period"] = prd
+
+    # 7 & 9. DT_1YL21171 (교원1인당 학생수), DT_1YL21281 (인구천명당 도시공원조성면적)
+    for tbl, field, itm_kw in [
+        ("DT_1YL21171", "students_per_teacher", "교원1인당 학생수"),
+        ("DT_1YL21281", "park_area_per_1k", "인구천명당 도시공원조성면적"),
+    ]:
+        best_y: Dict[str, Tuple[str, float]] = {}
+        for row in _query("101", tbl, "Y", "2024", "2025", {"objL1": "ALL", "objL2": ""}):
+            code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+            itm = row.get("ITM_NM") or ""
+            val = _f(row.get("DT"))
+            prd = str(row.get("PRD_DE") or "")
+            if code and itm_kw in itm and val is not None and (code not in best_y or prd > best_y[code][0]):
+                best_y[code] = (prd, val)
+        for code, (prd, val) in best_y.items():
+            out.setdefault(code, {})[field] = round(val, 2)
+            out[code][f"{field}_year"] = prd
+
+    # 8. DT_1DA7004S: 시도별 경제활동인구 (2025)
+    emp_map = {
+        "15-64세 고용률": "employment_rate_15_64",
+        "고용률": "employment_rate_15plus",
+        "실업률": "unemployment_rate",
+        "경제활동참가율": "labor_participation_rate",
+    }
+    for row in _query("101", "DT_1DA7004S", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = (row.get("ITM_NM") or "").strip()
+        val = _f(row.get("DT"))
+        if code and itm in emp_map and val is not None:
+            out.setdefault(code, {})[emp_map[itm]] = round(val, 2)
+
+    # 10. DT_1YL20341: 지역안전등급현황 (6개 분야 평균 등급, 2024)
+    safety_grades: Dict[str, Dict[str, float]] = {}
+    for row in _query("101", "DT_1YL20341", "Y", "2023", "2024", {"objL1": "ALL", "objL2": "ALL"}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        c2 = (row.get("C2_NM") or "").strip()
+        val = _f(row.get("DT"))
+        prd = str(row.get("PRD_DE") or "")
+        if not code or not c2 or val is None:
+            continue
+        # Prefer 2024 over 2023
+        if prd == "2024" or c2 not in safety_grades.get(code, {}):
+            safety_grades.setdefault(code, {})[c2] = val
+    for code, grades in safety_grades.items():
+        if grades:
+            rec = out.setdefault(code, {})
+            rec["safety_grades"] = grades
+            rec["safety_grade_avg"] = round(sum(grades.values()) / len(grades), 2)
+
     return out
 
 
@@ -443,6 +627,12 @@ def run_all() -> Dict[str, Any]:
             json.dump(kosis_dom, f, ensure_ascii=False, indent=2)
         summary["kosis_domain_regions"] = len(kosis_dom)
         logger.info("[API] Saved KOSIS education/living/safety data for %d sidos", len(kosis_dom))
+
+        kosis_10 = fetch_kosis_10_tables(env["KOSIS_API_KEY"])
+        with open(os.path.join(CACHE_DIR, "kosis_extra_tables.json"), "w", encoding="utf-8") as f:
+            json.dump(kosis_10, f, ensure_ascii=False, indent=2)
+        summary["kosis_extra_regions"] = len(kosis_10)
+        logger.info("[API] Saved KOSIS 10 extra tables for %d sidos", len(kosis_10))
 
     if env.get("NEIS_API_KEY"):
         neis = fetch_neis_schools(env["NEIS_API_KEY"])
