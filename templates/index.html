@@ -172,8 +172,14 @@
 
       <div class="two-col-grid">
         <div class="card">
-          <div class="card-header"><h3>7개 분야별 상대점수 레이더 차트 (0~100점)</h3></div>
+          <div class="card-header">
+            <h3>7개 분야별 상대점수 레이더 차트 (15~90점 T-점수)</h3>
+            <span class="badge-note">전국 평균 50점 기준</span>
+          </div>
           <div class="chart-wrap"><canvas id="chartCompareRadar"></canvas></div>
+          <div id="radarReasonSummary" class="detail-strip">
+            지역을 비교하면 각 분야 점수가 왜 나왔는지(실제 관측값·강점/약점 지표 근거)가 여기에 자동 요약됩니다.
+          </div>
         </div>
         <div class="card">
           <div class="card-header"><h3>신혼부부 주택 소유율 · 3억원 이하 비중 (%)</h3></div>
