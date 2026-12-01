@@ -304,6 +304,12 @@ async function loadMigrationView() {
   const totalYouth = regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
   document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
 
+  const ageLabel = ageGroup === "youth" ? "청년층(20~34세)" : (ageGroup === "infant" ? "영유아(0~4세)" : "전체 연령");
+  const inLbl = document.getElementById("kpiTopInflowLabel");
+  const outLbl = document.getElementById("kpiTopOutflowLabel");
+  if (inLbl) inLbl.textContent = `${ageLabel} 순유입 최상위`;
+  if (outLbl) outLbl.textContent = `${ageLabel} 순유출 최상위`;
+
   const validNet = yearRows.filter((r) => r.net_migration !== null && r.net_migration !== undefined);
   if (validNet.length) {
     const sorted = [...validNet].sort((a, b) => b.net_migration - a.net_migration);
