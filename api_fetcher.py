@@ -608,6 +608,67 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
     return out
 
 
+def fetch_kosis_migration_multiyear(api_key: str) -> Dict[str, Dict[str, Dict[str, Dict[str, float]]]]:
+    """Fetch 2016~2025 migration by sido, year, and age group (youth 20-34, infant 0-4) from 101/DT_1B26001_A04."""
+    session = _build_session()
+    url = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
+    out: Dict[str, Dict[str, Dict[str, Dict[str, float]]]] = {}
+    youth_ages = {"20 - 24세", "25 - 29세", "30 - 34세"}
+    infant_ages = {"0 - 4세"}
+    chunks = [("2016", "2017"), ("2018", "2019"), ("2020", "2021"), ("2022", "2023"), ("2024", "2025")]
+
+    for s_yr, e_yr in chunks:
+        try:
+            r = session.get(
+                url,
+                params={
+                    "method": "getList",
+                    "apiKey": api_key,
+                    "itmId": "ALL",
+                    "objL1": "ALL",
+                    "objL2": "ALL",
+                    "objL3": "ALL",
+                    "format": "json",
+                    "jsonVD": "Y",
+                    "prdSe": "Y",
+                    "startPrdDe": s_yr,
+                    "endPrdDe": e_yr,
+                    "orgId": "101",
+                    "tblId": "DT_1B26001_A04",
+                },
+                timeout=25,
+            )
+            rows = r.json() if r.status_code == 200 else []
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if (row.get("C2_NM") or "").strip() != "계":
+                    continue
+                age_nm = (row.get("C3_NM") or "").strip()
+                grp = "youth" if age_nm in youth_ages else ("infant" if age_nm in infant_ages else None)
+                if not grp:
+                    continue
+                code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+                yr = str(row.get("PRD_DE") or "").strip()
+                itm = (row.get("ITM_NM") or "").strip()
+                if not code or not yr:
+                    continue
+                try:
+                    val = float(str(row.get("DT")).replace(",", ""))
+                except Exception:
+                    continue
+                rec = out.setdefault(yr, {}).setdefault(grp, {}).setdefault(code, {"inflow": 0.0, "outflow": 0.0, "net_migration": 0.0})
+                if itm == "총전입":
+                    rec["inflow"] += val
+                elif itm == "총전출":
+                    rec["outflow"] += val
+                elif itm == "순이동":
+                    rec["net_migration"] += val
+        except Exception as exc:
+            logger.warning("[KOSIS-MIG] chunk %s-%s failed: %s", s_yr, e_yr, exc)
+    return out
+
+
 # 17개 시도교육청 코드 -> KOSIS 시도코드
 NEIS_SIDO_CODES: List[Tuple[str, str, str]] = [
     ("11", "B10", "서울특별시"), ("21", "C10", "부산광역시"), ("22", "D10", "대구광역시"),
@@ -703,6 +764,12 @@ def run_all() -> Dict[str, Any]:
             json.dump(kosis_10, f, ensure_ascii=False, indent=2)
         summary["kosis_extra_regions"] = len(kosis_10)
         logger.info("[API] Saved KOSIS 10 extra tables for %d sidos", len(kosis_10))
+
+        kosis_mig = fetch_kosis_migration_multiyear(env["KOSIS_API_KEY"])
+        with open(os.path.join(CACHE_DIR, "kosis_migration_by_age_year.json"), "w", encoding="utf-8") as f:
+            json.dump(kosis_mig, f, ensure_ascii=False, indent=2)
+        summary["kosis_mig_years"] = len(kosis_mig)
+        logger.info("[API] Saved KOSIS multi-year age migration (%d years)", len(kosis_mig))
 
     if env.get("NEIS_API_KEY"):
         neis = fetch_neis_schools(env["NEIS_API_KEY"])

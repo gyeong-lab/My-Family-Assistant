@@ -223,32 +223,32 @@ def api_migration():
 
     mig = dict(APP_STATE["migration"])
     mig["income_births_trend"] = APP_STATE.get("housing", {}).get("national", {}).get("income_births_trend", {})
-    if age_group == "youth" and year == "2025":
-        import copy
-        by_year = copy.deepcopy(mig.get("by_year", {}))
-        reg_map = {r["region_code"]: r for r in APP_STATE.get("regions", [])}
-        youth_rows = []
-        for row in by_year.get("2025", []):
-            rinfo = reg_map.get(row.get("region_code"), {})
-            yn = rinfo.get("youth_20_34_net_migration")
-            yr = rinfo.get("youth_20_34_net_migration_rate")
-            new_row = dict(row)
-            if yn is not None:
-                new_row["net_migration"] = yn
-                new_row["net_migration_rate"] = yr
-                # Also load inflow/outflow from kosis_extra_tables if cached
-            youth_rows.append(new_row)
-        # Enrich inflow/outflow from kosis_extra_tables.json when available
-        ext_path = os.path.join(data_processor.DATA_RAW_DIR, "api_cache", "kosis_extra_tables.json")
-        if os.path.exists(ext_path):
-            ext = json.load(open(ext_path, encoding="utf-8"))
-            for row in youth_rows:
-                e = ext.get(row.get("region_code"), {})
-                if e.get("youth_20_34_inflow") is not None:
-                    row["inflow"] = e["youth_20_34_inflow"]
-                    row["outflow"] = e["youth_20_34_outflow"]
-        by_year["2025"] = youth_rows
-        mig["by_year"] = by_year
+    if age_group in ("youth", "infant"):
+        mig_age_path = os.path.join(data_processor.DATA_RAW_DIR, "api_cache", "kosis_migration_by_age_year.json")
+        if os.path.exists(mig_age_path):
+            import copy
+            age_cache = json.load(open(mig_age_path, encoding="utf-8"))
+            yr_age = age_cache.get(year, {}).get(age_group, {})
+            if yr_age:
+                by_year = copy.deepcopy(mig.get("by_year", {}))
+                reg_map = {r["region_code"]: r for r in APP_STATE.get("regions", [])}
+                updated_rows = []
+                for row in by_year.get(year, []):
+                    code = row.get("region_code")
+                    rinfo = reg_map.get(code, {})
+                    ad = yr_age.get(code)
+                    new_row = dict(row)
+                    if ad:
+                        new_row["inflow"] = ad["inflow"]
+                        new_row["outflow"] = ad["outflow"]
+                        new_row["net_migration"] = ad["net_migration"]
+                        pop_ser = rinfo.get("population_series", {}).get(year, {})
+                        denom = (pop_ser.get("youth_19_34") if age_group == "youth" else pop_ser.get("infant_0_5")) or rinfo.get("total_population")
+                        if denom and denom > 0:
+                            new_row["net_migration_rate"] = round(ad["net_migration"] / denom * 1000.0, 2)
+                    updated_rows.append(new_row)
+                by_year[year] = updated_rows
+                mig["by_year"] = by_year
     return api_response(True, {"migration": mig, "selected_year": year, "selected_region": region_code, "age_group": age_group})
 
 

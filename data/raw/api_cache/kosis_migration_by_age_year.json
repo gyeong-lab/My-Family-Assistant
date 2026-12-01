@@ -1,0 +1,1762 @@
+{
+  "2016": {
+    "infant": {
+      "11": {
+        "inflow": 67137.0,
+        "outflow": 84184.0,
+        "net_migration": -17047.0
+      },
+      "21": {
+        "inflow": 23435.0,
+        "outflow": 23815.0,
+        "net_migration": -380.0
+      },
+      "22": {
+        "inflow": 20262.0,
+        "outflow": 19420.0,
+        "net_migration": 842.0
+      },
+      "23": {
+        "inflow": 26152.0,
+        "outflow": 26201.0,
+        "net_migration": -49.0
+      },
+      "24": {
+        "inflow": 12676.0,
+        "outflow": 12339.0,
+        "net_migration": 337.0
+      },
+      "25": {
+        "inflow": 13129.0,
+        "outflow": 13480.0,
+        "net_migration": -351.0
+      },
+      "26": {
+        "inflow": 9524.0,
+        "outflow": 9926.0,
+        "net_migration": -402.0
+      },
+      "29": {
+        "inflow": 5026.0,
+        "outflow": 2634.0,
+        "net_migration": 2392.0
+      },
+      "31": {
+        "inflow": 121359.0,
+        "outflow": 109378.0,
+        "net_migration": 11981.0
+      },
+      "33": {
+        "inflow": 11399.0,
+        "outflow": 11355.0,
+        "net_migration": 44.0
+      },
+      "34": {
+        "inflow": 18291.0,
+        "outflow": 17236.0,
+        "net_migration": 1055.0
+      },
+      "36": {
+        "inflow": 13273.0,
+        "outflow": 13632.0,
+        "net_migration": -359.0
+      },
+      "37": {
+        "inflow": 18029.0,
+        "outflow": 18727.0,
+        "net_migration": -698.0
+      },
+      "38": {
+        "inflow": 24804.0,
+        "outflow": 24147.0,
+        "net_migration": 657.0
+      },
+      "39": {
+        "inflow": 7040.0,
+        "outflow": 5932.0,
+        "net_migration": 1108.0
+      },
+      "32": {
+        "inflow": 11691.0,
+        "outflow": 11376.0,
+        "net_migration": 315.0
+      },
+      "35": {
+        "inflow": 14303.0,
+        "outflow": 13748.0,
+        "net_migration": 555.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 534652.0,
+        "outflow": 535893.0,
+        "net_migration": -1241.0
+      },
+      "21": {
+        "inflow": 144098.0,
+        "outflow": 152618.0,
+        "net_migration": -8520.0
+      },
+      "22": {
+        "inflow": 99096.0,
+        "outflow": 104357.0,
+        "net_migration": -5261.0
+      },
+      "23": {
+        "inflow": 133943.0,
+        "outflow": 130838.0,
+        "net_migration": 3105.0
+      },
+      "24": {
+        "inflow": 67280.0,
+        "outflow": 71590.0,
+        "net_migration": -4310.0
+      },
+      "25": {
+        "inflow": 77646.0,
+        "outflow": 79290.0,
+        "net_migration": -1644.0
+      },
+      "26": {
+        "inflow": 50580.0,
+        "outflow": 53391.0,
+        "net_migration": -2811.0
+      },
+      "29": {
+        "inflow": 19141.0,
+        "outflow": 11180.0,
+        "net_migration": 7961.0
+      },
+      "31": {
+        "inflow": 586764.0,
+        "outflow": 539435.0,
+        "net_migration": 47329.0
+      },
+      "33": {
+        "inflow": 65272.0,
+        "outflow": 67104.0,
+        "net_migration": -1832.0
+      },
+      "34": {
+        "inflow": 94324.0,
+        "outflow": 92983.0,
+        "net_migration": 1341.0
+      },
+      "36": {
+        "inflow": 65304.0,
+        "outflow": 73033.0,
+        "net_migration": -7729.0
+      },
+      "37": {
+        "inflow": 99001.0,
+        "outflow": 108568.0,
+        "net_migration": -9567.0
+      },
+      "38": {
+        "inflow": 127501.0,
+        "outflow": 133926.0,
+        "net_migration": -6425.0
+      },
+      "39": {
+        "inflow": 28050.0,
+        "outflow": 25569.0,
+        "net_migration": 2481.0
+      },
+      "32": {
+        "inflow": 64824.0,
+        "outflow": 70055.0,
+        "net_migration": -5231.0
+      },
+      "35": {
+        "inflow": 69313.0,
+        "outflow": 76959.0,
+        "net_migration": -7646.0
+      }
+    }
+  },
+  "2017": {
+    "infant": {
+      "11": {
+        "inflow": 61690.0,
+        "outflow": 75348.0,
+        "net_migration": -13658.0
+      },
+      "21": {
+        "inflow": 21080.0,
+        "outflow": 22524.0,
+        "net_migration": -1444.0
+      },
+      "22": {
+        "inflow": 18297.0,
+        "outflow": 17701.0,
+        "net_migration": 596.0
+      },
+      "23": {
+        "inflow": 22293.0,
+        "outflow": 22919.0,
+        "net_migration": -626.0
+      },
+      "24": {
+        "inflow": 12319.0,
+        "outflow": 11438.0,
+        "net_migration": 881.0
+      },
+      "25": {
+        "inflow": 11944.0,
+        "outflow": 13045.0,
+        "net_migration": -1101.0
+      },
+      "26": {
+        "inflow": 8866.0,
+        "outflow": 9494.0,
+        "net_migration": -628.0
+      },
+      "29": {
+        "inflow": 6458.0,
+        "outflow": 3724.0,
+        "net_migration": 2734.0
+      },
+      "31": {
+        "inflow": 112279.0,
+        "outflow": 100973.0,
+        "net_migration": 11306.0
+      },
+      "33": {
+        "inflow": 10623.0,
+        "outflow": 10873.0,
+        "net_migration": -250.0
+      },
+      "34": {
+        "inflow": 17592.0,
+        "outflow": 16200.0,
+        "net_migration": 1392.0
+      },
+      "36": {
+        "inflow": 11917.0,
+        "outflow": 12717.0,
+        "net_migration": -800.0
+      },
+      "37": {
+        "inflow": 17696.0,
+        "outflow": 18877.0,
+        "net_migration": -1181.0
+      },
+      "38": {
+        "inflow": 25433.0,
+        "outflow": 23840.0,
+        "net_migration": 1593.0
+      },
+      "39": {
+        "inflow": 6242.0,
+        "outflow": 5236.0,
+        "net_migration": 1006.0
+      },
+      "32": {
+        "inflow": 10522.0,
+        "outflow": 10306.0,
+        "net_migration": 216.0
+      },
+      "35": {
+        "inflow": 11867.0,
+        "outflow": 11903.0,
+        "net_migration": -36.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 530931.0,
+        "outflow": 515498.0,
+        "net_migration": 15433.0
+      },
+      "21": {
+        "inflow": 140754.0,
+        "outflow": 150259.0,
+        "net_migration": -9505.0
+      },
+      "22": {
+        "inflow": 97786.0,
+        "outflow": 103457.0,
+        "net_migration": -5671.0
+      },
+      "23": {
+        "inflow": 125409.0,
+        "outflow": 124158.0,
+        "net_migration": 1251.0
+      },
+      "24": {
+        "inflow": 65121.0,
+        "outflow": 69936.0,
+        "net_migration": -4815.0
+      },
+      "25": {
+        "inflow": 75392.0,
+        "outflow": 78720.0,
+        "net_migration": -3328.0
+      },
+      "26": {
+        "inflow": 44852.0,
+        "outflow": 50113.0,
+        "net_migration": -5261.0
+      },
+      "29": {
+        "inflow": 22865.0,
+        "outflow": 14218.0,
+        "net_migration": 8647.0
+      },
+      "31": {
+        "inflow": 568992.0,
+        "outflow": 530291.0,
+        "net_migration": 38701.0
+      },
+      "33": {
+        "inflow": 63178.0,
+        "outflow": 65551.0,
+        "net_migration": -2373.0
+      },
+      "34": {
+        "inflow": 92020.0,
+        "outflow": 89471.0,
+        "net_migration": 2549.0
+      },
+      "36": {
+        "inflow": 63080.0,
+        "outflow": 70296.0,
+        "net_migration": -7216.0
+      },
+      "37": {
+        "inflow": 95049.0,
+        "outflow": 105092.0,
+        "net_migration": -10043.0
+      },
+      "38": {
+        "inflow": 123326.0,
+        "outflow": 131456.0,
+        "net_migration": -8130.0
+      },
+      "39": {
+        "inflow": 28398.0,
+        "outflow": 25793.0,
+        "net_migration": 2605.0
+      },
+      "32": {
+        "inflow": 62507.0,
+        "outflow": 67044.0,
+        "net_migration": -4537.0
+      },
+      "35": {
+        "inflow": 65381.0,
+        "outflow": 73688.0,
+        "net_migration": -8307.0
+      }
+    }
+  },
+  "2018": {
+    "infant": {
+      "11": {
+        "inflow": 55070.0,
+        "outflow": 70812.0,
+        "net_migration": -15742.0
+      },
+      "21": {
+        "inflow": 19640.0,
+        "outflow": 20345.0,
+        "net_migration": -705.0
+      },
+      "22": {
+        "inflow": 16353.0,
+        "outflow": 15816.0,
+        "net_migration": 537.0
+      },
+      "23": {
+        "inflow": 23429.0,
+        "outflow": 24526.0,
+        "net_migration": -1097.0
+      },
+      "24": {
+        "inflow": 11176.0,
+        "outflow": 10285.0,
+        "net_migration": 891.0
+      },
+      "25": {
+        "inflow": 11158.0,
+        "outflow": 11872.0,
+        "net_migration": -714.0
+      },
+      "26": {
+        "inflow": 7665.0,
+        "outflow": 8220.0,
+        "net_migration": -555.0
+      },
+      "29": {
+        "inflow": 6454.0,
+        "outflow": 4140.0,
+        "net_migration": 2314.0
+      },
+      "31": {
+        "inflow": 122730.0,
+        "outflow": 106596.0,
+        "net_migration": 16134.0
+      },
+      "33": {
+        "inflow": 12480.0,
+        "outflow": 12488.0,
+        "net_migration": -8.0
+      },
+      "34": {
+        "inflow": 16408.0,
+        "outflow": 15980.0,
+        "net_migration": 428.0
+      },
+      "36": {
+        "inflow": 10430.0,
+        "outflow": 11556.0,
+        "net_migration": -1126.0
+      },
+      "37": {
+        "inflow": 15881.0,
+        "outflow": 17356.0,
+        "net_migration": -1475.0
+      },
+      "38": {
+        "inflow": 21801.0,
+        "outflow": 21541.0,
+        "net_migration": 260.0
+      },
+      "39": {
+        "inflow": 6015.0,
+        "outflow": 5265.0,
+        "net_migration": 750.0
+      },
+      "32": {
+        "inflow": 10728.0,
+        "outflow": 10523.0,
+        "net_migration": 205.0
+      },
+      "35": {
+        "inflow": 12508.0,
+        "outflow": 12605.0,
+        "net_migration": -97.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 540130.0,
+        "outflow": 517838.0,
+        "net_migration": 22292.0
+      },
+      "21": {
+        "inflow": 133275.0,
+        "outflow": 144181.0,
+        "net_migration": -10906.0
+      },
+      "22": {
+        "inflow": 98136.0,
+        "outflow": 104590.0,
+        "net_migration": -6454.0
+      },
+      "23": {
+        "inflow": 132696.0,
+        "outflow": 130969.0,
+        "net_migration": 1727.0
+      },
+      "24": {
+        "inflow": 68709.0,
+        "outflow": 72442.0,
+        "net_migration": -3733.0
+      },
+      "25": {
+        "inflow": 76980.0,
+        "outflow": 80557.0,
+        "net_migration": -3577.0
+      },
+      "26": {
+        "inflow": 42314.0,
+        "outflow": 48400.0,
+        "net_migration": -6086.0
+      },
+      "29": {
+        "inflow": 24240.0,
+        "outflow": 15643.0,
+        "net_migration": 8597.0
+      },
+      "31": {
+        "inflow": 610910.0,
+        "outflow": 561150.0,
+        "net_migration": 49760.0
+      },
+      "33": {
+        "inflow": 69954.0,
+        "outflow": 71184.0,
+        "net_migration": -1230.0
+      },
+      "34": {
+        "inflow": 95008.0,
+        "outflow": 95571.0,
+        "net_migration": -563.0
+      },
+      "36": {
+        "inflow": 62472.0,
+        "outflow": 71460.0,
+        "net_migration": -8988.0
+      },
+      "37": {
+        "inflow": 93790.0,
+        "outflow": 105559.0,
+        "net_migration": -11769.0
+      },
+      "38": {
+        "inflow": 116424.0,
+        "outflow": 127541.0,
+        "net_migration": -11117.0
+      },
+      "39": {
+        "inflow": 28277.0,
+        "outflow": 26969.0,
+        "net_migration": 1308.0
+      },
+      "32": {
+        "inflow": 62043.0,
+        "outflow": 70020.0,
+        "net_migration": -7977.0
+      },
+      "35": {
+        "inflow": 67124.0,
+        "outflow": 78408.0,
+        "net_migration": -11284.0
+      }
+    }
+  },
+  "2019": {
+    "infant": {
+      "11": {
+        "inflow": 52361.0,
+        "outflow": 62350.0,
+        "net_migration": -9989.0
+      },
+      "21": {
+        "inflow": 17784.0,
+        "outflow": 18408.0,
+        "net_migration": -624.0
+      },
+      "22": {
+        "inflow": 14192.0,
+        "outflow": 13977.0,
+        "net_migration": 215.0
+      },
+      "23": {
+        "inflow": 20491.0,
+        "outflow": 21674.0,
+        "net_migration": -1183.0
+      },
+      "24": {
+        "inflow": 10758.0,
+        "outflow": 9797.0,
+        "net_migration": 961.0
+      },
+      "25": {
+        "inflow": 9957.0,
+        "outflow": 10868.0,
+        "net_migration": -911.0
+      },
+      "26": {
+        "inflow": 8356.0,
+        "outflow": 8702.0,
+        "net_migration": -346.0
+      },
+      "29": {
+        "inflow": 5946.0,
+        "outflow": 4214.0,
+        "net_migration": 1732.0
+      },
+      "31": {
+        "inflow": 104523.0,
+        "outflow": 93553.0,
+        "net_migration": 10970.0
+      },
+      "33": {
+        "inflow": 10424.0,
+        "outflow": 10307.0,
+        "net_migration": 117.0
+      },
+      "34": {
+        "inflow": 12060.0,
+        "outflow": 12537.0,
+        "net_migration": -477.0
+      },
+      "36": {
+        "inflow": 9585.0,
+        "outflow": 10583.0,
+        "net_migration": -998.0
+      },
+      "37": {
+        "inflow": 14463.0,
+        "outflow": 15191.0,
+        "net_migration": -728.0
+      },
+      "38": {
+        "inflow": 20934.0,
+        "outflow": 20619.0,
+        "net_migration": 315.0
+      },
+      "39": {
+        "inflow": 4751.0,
+        "outflow": 4347.0,
+        "net_migration": 404.0
+      },
+      "32": {
+        "inflow": 10310.0,
+        "outflow": 9749.0,
+        "net_migration": 561.0
+      },
+      "35": {
+        "inflow": 10566.0,
+        "outflow": 10585.0,
+        "net_migration": -19.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 553590.0,
+        "outflow": 516887.0,
+        "net_migration": 36703.0
+      },
+      "21": {
+        "inflow": 137377.0,
+        "outflow": 147016.0,
+        "net_migration": -9639.0
+      },
+      "22": {
+        "inflow": 96790.0,
+        "outflow": 107949.0,
+        "net_migration": -11159.0
+      },
+      "23": {
+        "inflow": 133112.0,
+        "outflow": 132627.0,
+        "net_migration": 485.0
+      },
+      "24": {
+        "inflow": 71090.0,
+        "outflow": 73910.0,
+        "net_migration": -2820.0
+      },
+      "25": {
+        "inflow": 79814.0,
+        "outflow": 83997.0,
+        "net_migration": -4183.0
+      },
+      "26": {
+        "inflow": 46541.0,
+        "outflow": 51775.0,
+        "net_migration": -5234.0
+      },
+      "29": {
+        "inflow": 24279.0,
+        "outflow": 17697.0,
+        "net_migration": 6582.0
+      },
+      "31": {
+        "inflow": 606646.0,
+        "outflow": 559857.0,
+        "net_migration": 46789.0
+      },
+      "33": {
+        "inflow": 68892.0,
+        "outflow": 71656.0,
+        "net_migration": -2764.0
+      },
+      "34": {
+        "inflow": 86447.0,
+        "outflow": 90354.0,
+        "net_migration": -3907.0
+      },
+      "36": {
+        "inflow": 64947.0,
+        "outflow": 74112.0,
+        "net_migration": -9165.0
+      },
+      "37": {
+        "inflow": 95240.0,
+        "outflow": 106635.0,
+        "net_migration": -11395.0
+      },
+      "38": {
+        "inflow": 118756.0,
+        "outflow": 131812.0,
+        "net_migration": -13056.0
+      },
+      "39": {
+        "inflow": 26851.0,
+        "outflow": 27359.0,
+        "net_migration": -508.0
+      },
+      "32": {
+        "inflow": 63979.0,
+        "outflow": 69554.0,
+        "net_migration": -5575.0
+      },
+      "35": {
+        "inflow": 64992.0,
+        "outflow": 76146.0,
+        "net_migration": -11154.0
+      }
+    }
+  },
+  "2020": {
+    "infant": {
+      "11": {
+        "inflow": 56557.0,
+        "outflow": 65555.0,
+        "net_migration": -8998.0
+      },
+      "21": {
+        "inflow": 21059.0,
+        "outflow": 20390.0,
+        "net_migration": 669.0
+      },
+      "22": {
+        "inflow": 14809.0,
+        "outflow": 14641.0,
+        "net_migration": 168.0
+      },
+      "23": {
+        "inflow": 20102.0,
+        "outflow": 21875.0,
+        "net_migration": -1773.0
+      },
+      "24": {
+        "inflow": 10334.0,
+        "outflow": 9488.0,
+        "net_migration": 846.0
+      },
+      "25": {
+        "inflow": 9764.0,
+        "outflow": 10071.0,
+        "net_migration": -307.0
+      },
+      "26": {
+        "inflow": 6291.0,
+        "outflow": 6910.0,
+        "net_migration": -619.0
+      },
+      "29": {
+        "inflow": 5012.0,
+        "outflow": 4435.0,
+        "net_migration": 577.0
+      },
+      "31": {
+        "inflow": 105000.0,
+        "outflow": 94266.0,
+        "net_migration": 10734.0
+      },
+      "33": {
+        "inflow": 10249.0,
+        "outflow": 10138.0,
+        "net_migration": 111.0
+      },
+      "34": {
+        "inflow": 12475.0,
+        "outflow": 12829.0,
+        "net_migration": -354.0
+      },
+      "36": {
+        "inflow": 9570.0,
+        "outflow": 10370.0,
+        "net_migration": -800.0
+      },
+      "37": {
+        "inflow": 13235.0,
+        "outflow": 14176.0,
+        "net_migration": -941.0
+      },
+      "38": {
+        "inflow": 17968.0,
+        "outflow": 18400.0,
+        "net_migration": -432.0
+      },
+      "39": {
+        "inflow": 4520.0,
+        "outflow": 4173.0,
+        "net_migration": 347.0
+      },
+      "32": {
+        "inflow": 10026.0,
+        "outflow": 9299.0,
+        "net_migration": 727.0
+      },
+      "35": {
+        "inflow": 10262.0,
+        "outflow": 10217.0,
+        "net_migration": 45.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 614152.0,
+        "outflow": 580123.0,
+        "net_migration": 34029.0
+      },
+      "21": {
+        "inflow": 161537.0,
+        "outflow": 167176.0,
+        "net_migration": -5639.0
+      },
+      "22": {
+        "inflow": 111806.0,
+        "outflow": 118692.0,
+        "net_migration": -6886.0
+      },
+      "23": {
+        "inflow": 142325.0,
+        "outflow": 147269.0,
+        "net_migration": -4944.0
+      },
+      "24": {
+        "inflow": 77372.0,
+        "outflow": 80401.0,
+        "net_migration": -3029.0
+      },
+      "25": {
+        "inflow": 88260.0,
+        "outflow": 90034.0,
+        "net_migration": -1774.0
+      },
+      "26": {
+        "inflow": 46532.0,
+        "outflow": 52897.0,
+        "net_migration": -6365.0
+      },
+      "29": {
+        "inflow": 23394.0,
+        "outflow": 19636.0,
+        "net_migration": 3758.0
+      },
+      "31": {
+        "inflow": 678024.0,
+        "outflow": 616390.0,
+        "net_migration": 61634.0
+      },
+      "33": {
+        "inflow": 77806.0,
+        "outflow": 80537.0,
+        "net_migration": -2731.0
+      },
+      "34": {
+        "inflow": 96776.0,
+        "outflow": 101678.0,
+        "net_migration": -4902.0
+      },
+      "36": {
+        "inflow": 67937.0,
+        "outflow": 79996.0,
+        "net_migration": -12059.0
+      },
+      "37": {
+        "inflow": 98835.0,
+        "outflow": 116975.0,
+        "net_migration": -18140.0
+      },
+      "38": {
+        "inflow": 122578.0,
+        "outflow": 140512.0,
+        "net_migration": -17934.0
+      },
+      "39": {
+        "inflow": 28486.0,
+        "outflow": 29044.0,
+        "net_migration": -558.0
+      },
+      "32": {
+        "inflow": 67231.0,
+        "outflow": 71677.0,
+        "net_migration": -4446.0
+      },
+      "35": {
+        "inflow": 72185.0,
+        "outflow": 82199.0,
+        "net_migration": -10014.0
+      }
+    }
+  },
+  "2021": {
+    "infant": {
+      "11": {
+        "inflow": 42939.0,
+        "outflow": 52210.0,
+        "net_migration": -9271.0
+      },
+      "21": {
+        "inflow": 15037.0,
+        "outflow": 14778.0,
+        "net_migration": 259.0
+      },
+      "22": {
+        "inflow": 11760.0,
+        "outflow": 11528.0,
+        "net_migration": 232.0
+      },
+      "23": {
+        "inflow": 17376.0,
+        "outflow": 16616.0,
+        "net_migration": 760.0
+      },
+      "24": {
+        "inflow": 8947.0,
+        "outflow": 7949.0,
+        "net_migration": 998.0
+      },
+      "25": {
+        "inflow": 8203.0,
+        "outflow": 8077.0,
+        "net_migration": 126.0
+      },
+      "26": {
+        "inflow": 5246.0,
+        "outflow": 5856.0,
+        "net_migration": -610.0
+      },
+      "29": {
+        "inflow": 4281.0,
+        "outflow": 3658.0,
+        "net_migration": 623.0
+      },
+      "31": {
+        "inflow": 87919.0,
+        "outflow": 80340.0,
+        "net_migration": 7579.0
+      },
+      "33": {
+        "inflow": 7609.0,
+        "outflow": 7662.0,
+        "net_migration": -53.0
+      },
+      "34": {
+        "inflow": 10684.0,
+        "outflow": 10774.0,
+        "net_migration": -90.0
+      },
+      "36": {
+        "inflow": 7892.0,
+        "outflow": 8691.0,
+        "net_migration": -799.0
+      },
+      "37": {
+        "inflow": 11657.0,
+        "outflow": 12032.0,
+        "net_migration": -375.0
+      },
+      "38": {
+        "inflow": 14056.0,
+        "outflow": 14325.0,
+        "net_migration": -269.0
+      },
+      "39": {
+        "inflow": 4034.0,
+        "outflow": 3612.0,
+        "net_migration": 422.0
+      },
+      "32": {
+        "inflow": 8063.0,
+        "outflow": 7664.0,
+        "net_migration": 399.0
+      },
+      "35": {
+        "inflow": 7691.0,
+        "outflow": 7622.0,
+        "net_migration": 69.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 572560.0,
+        "outflow": 557139.0,
+        "net_migration": 15421.0
+      },
+      "21": {
+        "inflow": 157032.0,
+        "outflow": 163696.0,
+        "net_migration": -6664.0
+      },
+      "22": {
+        "inflow": 103243.0,
+        "outflow": 114060.0,
+        "net_migration": -10817.0
+      },
+      "23": {
+        "inflow": 143686.0,
+        "outflow": 140811.0,
+        "net_migration": 2875.0
+      },
+      "24": {
+        "inflow": 75694.0,
+        "outflow": 78286.0,
+        "net_migration": -2592.0
+      },
+      "25": {
+        "inflow": 86398.0,
+        "outflow": 86590.0,
+        "net_migration": -192.0
+      },
+      "26": {
+        "inflow": 46722.0,
+        "outflow": 52538.0,
+        "net_migration": -5816.0
+      },
+      "29": {
+        "inflow": 24037.0,
+        "outflow": 19331.0,
+        "net_migration": 4706.0
+      },
+      "31": {
+        "inflow": 670018.0,
+        "outflow": 613222.0,
+        "net_migration": 56796.0
+      },
+      "33": {
+        "inflow": 75219.0,
+        "outflow": 77661.0,
+        "net_migration": -2442.0
+      },
+      "34": {
+        "inflow": 95606.0,
+        "outflow": 98398.0,
+        "net_migration": -2792.0
+      },
+      "36": {
+        "inflow": 65766.0,
+        "outflow": 75747.0,
+        "net_migration": -9981.0
+      },
+      "37": {
+        "inflow": 102904.0,
+        "outflow": 111261.0,
+        "net_migration": -8357.0
+      },
+      "38": {
+        "inflow": 119285.0,
+        "outflow": 136421.0,
+        "net_migration": -17136.0
+      },
+      "39": {
+        "inflow": 27339.0,
+        "outflow": 28134.0,
+        "net_migration": -795.0
+      },
+      "32": {
+        "inflow": 67351.0,
+        "outflow": 71664.0,
+        "net_migration": -4313.0
+      },
+      "35": {
+        "inflow": 70359.0,
+        "outflow": 78260.0,
+        "net_migration": -7901.0
+      }
+    }
+  },
+  "2022": {
+    "infant": {
+      "11": {
+        "inflow": 31351.0,
+        "outflow": 38353.0,
+        "net_migration": -7002.0
+      },
+      "21": {
+        "inflow": 13461.0,
+        "outflow": 13216.0,
+        "net_migration": 245.0
+      },
+      "22": {
+        "inflow": 10170.0,
+        "outflow": 9277.0,
+        "net_migration": 893.0
+      },
+      "23": {
+        "inflow": 16087.0,
+        "outflow": 13418.0,
+        "net_migration": 2669.0
+      },
+      "24": {
+        "inflow": 7415.0,
+        "outflow": 6990.0,
+        "net_migration": 425.0
+      },
+      "25": {
+        "inflow": 7981.0,
+        "outflow": 7254.0,
+        "net_migration": 727.0
+      },
+      "26": {
+        "inflow": 4015.0,
+        "outflow": 4284.0,
+        "net_migration": -269.0
+      },
+      "29": {
+        "inflow": 3747.0,
+        "outflow": 3281.0,
+        "net_migration": 466.0
+      },
+      "31": {
+        "inflow": 65893.0,
+        "outflow": 63090.0,
+        "net_migration": 2803.0
+      },
+      "33": {
+        "inflow": 6029.0,
+        "outflow": 6180.0,
+        "net_migration": -151.0
+      },
+      "34": {
+        "inflow": 9358.0,
+        "outflow": 9174.0,
+        "net_migration": 184.0
+      },
+      "36": {
+        "inflow": 6202.0,
+        "outflow": 6597.0,
+        "net_migration": -395.0
+      },
+      "37": {
+        "inflow": 7964.0,
+        "outflow": 8903.0,
+        "net_migration": -939.0
+      },
+      "38": {
+        "inflow": 10599.0,
+        "outflow": 11181.0,
+        "net_migration": -582.0
+      },
+      "39": {
+        "inflow": 3307.0,
+        "outflow": 2899.0,
+        "net_migration": 408.0
+      },
+      "32": {
+        "inflow": 7173.0,
+        "outflow": 6737.0,
+        "net_migration": 436.0
+      },
+      "35": {
+        "inflow": 6366.0,
+        "outflow": 6284.0,
+        "net_migration": 82.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 518388.0,
+        "outflow": 477382.0,
+        "net_migration": 41006.0
+      },
+      "21": {
+        "inflow": 141421.0,
+        "outflow": 147395.0,
+        "net_migration": -5974.0
+      },
+      "22": {
+        "inflow": 94401.0,
+        "outflow": 101770.0,
+        "net_migration": -7369.0
+      },
+      "23": {
+        "inflow": 130445.0,
+        "outflow": 123365.0,
+        "net_migration": 7080.0
+      },
+      "24": {
+        "inflow": 66933.0,
+        "outflow": 71190.0,
+        "net_migration": -4257.0
+      },
+      "25": {
+        "inflow": 82824.0,
+        "outflow": 82333.0,
+        "net_migration": 491.0
+      },
+      "26": {
+        "inflow": 41331.0,
+        "outflow": 45867.0,
+        "net_migration": -4536.0
+      },
+      "29": {
+        "inflow": 20994.0,
+        "outflow": 17796.0,
+        "net_migration": 3198.0
+      },
+      "31": {
+        "inflow": 566187.0,
+        "outflow": 547471.0,
+        "net_migration": 18716.0
+      },
+      "33": {
+        "inflow": 69084.0,
+        "outflow": 69635.0,
+        "net_migration": -551.0
+      },
+      "34": {
+        "inflow": 89698.0,
+        "outflow": 90003.0,
+        "net_migration": -305.0
+      },
+      "36": {
+        "inflow": 58156.0,
+        "outflow": 65215.0,
+        "net_migration": -7059.0
+      },
+      "37": {
+        "inflow": 88752.0,
+        "outflow": 99815.0,
+        "net_migration": -11063.0
+      },
+      "38": {
+        "inflow": 107049.0,
+        "outflow": 125031.0,
+        "net_migration": -17982.0
+      },
+      "39": {
+        "inflow": 25627.0,
+        "outflow": 26682.0,
+        "net_migration": -1055.0
+      },
+      "32": {
+        "inflow": 61870.0,
+        "outflow": 63981.0,
+        "net_migration": -2111.0
+      },
+      "35": {
+        "inflow": 63714.0,
+        "outflow": 71943.0,
+        "net_migration": -8229.0
+      }
+    }
+  },
+  "2023": {
+    "infant": {
+      "11": {
+        "inflow": 34745.0,
+        "outflow": 41055.0,
+        "net_migration": -6310.0
+      },
+      "21": {
+        "inflow": 12688.0,
+        "outflow": 12550.0,
+        "net_migration": 138.0
+      },
+      "22": {
+        "inflow": 12507.0,
+        "outflow": 11167.0,
+        "net_migration": 1340.0
+      },
+      "23": {
+        "inflow": 19770.0,
+        "outflow": 16668.0,
+        "net_migration": 3102.0
+      },
+      "24": {
+        "inflow": 5889.0,
+        "outflow": 5790.0,
+        "net_migration": 99.0
+      },
+      "25": {
+        "inflow": 7369.0,
+        "outflow": 7296.0,
+        "net_migration": 73.0
+      },
+      "26": {
+        "inflow": 5337.0,
+        "outflow": 5504.0,
+        "net_migration": -167.0
+      },
+      "29": {
+        "inflow": 2677.0,
+        "outflow": 2731.0,
+        "net_migration": -54.0
+      },
+      "31": {
+        "inflow": 74762.0,
+        "outflow": 72002.0,
+        "net_migration": 2760.0
+      },
+      "33": {
+        "inflow": 6590.0,
+        "outflow": 6524.0,
+        "net_migration": 66.0
+      },
+      "34": {
+        "inflow": 10649.0,
+        "outflow": 10110.0,
+        "net_migration": 539.0
+      },
+      "36": {
+        "inflow": 6007.0,
+        "outflow": 6236.0,
+        "net_migration": -229.0
+      },
+      "37": {
+        "inflow": 7930.0,
+        "outflow": 9000.0,
+        "net_migration": -1070.0
+      },
+      "38": {
+        "inflow": 9606.0,
+        "outflow": 10021.0,
+        "net_migration": -415.0
+      },
+      "39": {
+        "inflow": 3085.0,
+        "outflow": 2888.0,
+        "net_migration": 197.0
+      },
+      "32": {
+        "inflow": 6017.0,
+        "outflow": 6249.0,
+        "net_migration": -232.0
+      },
+      "35": {
+        "inflow": 6100.0,
+        "outflow": 5937.0,
+        "net_migration": 163.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 514841.0,
+        "outflow": 479780.0,
+        "net_migration": 35061.0
+      },
+      "21": {
+        "inflow": 135148.0,
+        "outflow": 141224.0,
+        "net_migration": -6076.0
+      },
+      "22": {
+        "inflow": 100240.0,
+        "outflow": 107360.0,
+        "net_migration": -7120.0
+      },
+      "23": {
+        "inflow": 137802.0,
+        "outflow": 129912.0,
+        "net_migration": 7890.0
+      },
+      "24": {
+        "inflow": 61036.0,
+        "outflow": 66758.0,
+        "net_migration": -5722.0
+      },
+      "25": {
+        "inflow": 77595.0,
+        "outflow": 76899.0,
+        "net_migration": 696.0
+      },
+      "26": {
+        "inflow": 42702.0,
+        "outflow": 45638.0,
+        "net_migration": -2936.0
+      },
+      "29": {
+        "inflow": 18871.0,
+        "outflow": 17596.0,
+        "net_migration": 1275.0
+      },
+      "31": {
+        "inflow": 571380.0,
+        "outflow": 554154.0,
+        "net_migration": 17226.0
+      },
+      "33": {
+        "inflow": 69366.0,
+        "outflow": 69639.0,
+        "net_migration": -273.0
+      },
+      "34": {
+        "inflow": 91248.0,
+        "outflow": 89823.0,
+        "net_migration": 1425.0
+      },
+      "36": {
+        "inflow": 56010.0,
+        "outflow": 61876.0,
+        "net_migration": -5866.0
+      },
+      "37": {
+        "inflow": 88279.0,
+        "outflow": 96988.0,
+        "net_migration": -8709.0
+      },
+      "38": {
+        "inflow": 101718.0,
+        "outflow": 115865.0,
+        "net_migration": -14147.0
+      },
+      "39": {
+        "inflow": 24427.0,
+        "outflow": 26396.0,
+        "net_migration": -1969.0
+      },
+      "32": {
+        "inflow": 58390.0,
+        "outflow": 62091.0,
+        "net_migration": -3701.0
+      },
+      "35": {
+        "inflow": 61125.0,
+        "outflow": 68179.0,
+        "net_migration": -7054.0
+      }
+    }
+  },
+  "2024": {
+    "infant": {
+      "11": {
+        "inflow": 33939.0,
+        "outflow": 40649.0,
+        "net_migration": -6710.0
+      },
+      "21": {
+        "inflow": 13447.0,
+        "outflow": 13565.0,
+        "net_migration": -118.0
+      },
+      "22": {
+        "inflow": 12518.0,
+        "outflow": 11387.0,
+        "net_migration": 1131.0
+      },
+      "23": {
+        "inflow": 16753.0,
+        "outflow": 14529.0,
+        "net_migration": 2224.0
+      },
+      "24": {
+        "inflow": 6161.0,
+        "outflow": 5937.0,
+        "net_migration": 224.0
+      },
+      "25": {
+        "inflow": 7479.0,
+        "outflow": 7675.0,
+        "net_migration": -196.0
+      },
+      "26": {
+        "inflow": 4440.0,
+        "outflow": 4641.0,
+        "net_migration": -201.0
+      },
+      "29": {
+        "inflow": 3250.0,
+        "outflow": 3010.0,
+        "net_migration": 240.0
+      },
+      "31": {
+        "inflow": 73922.0,
+        "outflow": 69391.0,
+        "net_migration": 4531.0
+      },
+      "33": {
+        "inflow": 6344.0,
+        "outflow": 6169.0,
+        "net_migration": 175.0
+      },
+      "34": {
+        "inflow": 9255.0,
+        "outflow": 8998.0,
+        "net_migration": 257.0
+      },
+      "36": {
+        "inflow": 6312.0,
+        "outflow": 6686.0,
+        "net_migration": -374.0
+      },
+      "37": {
+        "inflow": 9144.0,
+        "outflow": 10212.0,
+        "net_migration": -1068.0
+      },
+      "38": {
+        "inflow": 11588.0,
+        "outflow": 11522.0,
+        "net_migration": 66.0
+      },
+      "39": {
+        "inflow": 2973.0,
+        "outflow": 2916.0,
+        "net_migration": 57.0
+      },
+      "32": {
+        "inflow": 6503.0,
+        "outflow": 6882.0,
+        "net_migration": -379.0
+      },
+      "35": {
+        "inflow": 6811.0,
+        "outflow": 6670.0,
+        "net_migration": 141.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 516289.0,
+        "outflow": 493362.0,
+        "net_migration": 22927.0
+      },
+      "21": {
+        "inflow": 138286.0,
+        "outflow": 145635.0,
+        "net_migration": -7349.0
+      },
+      "22": {
+        "inflow": 104063.0,
+        "outflow": 110445.0,
+        "net_migration": -6382.0
+      },
+      "23": {
+        "inflow": 134647.0,
+        "outflow": 127068.0,
+        "net_migration": 7579.0
+      },
+      "24": {
+        "inflow": 64156.0,
+        "outflow": 69336.0,
+        "net_migration": -5180.0
+      },
+      "25": {
+        "inflow": 82715.0,
+        "outflow": 82312.0,
+        "net_migration": 403.0
+      },
+      "26": {
+        "inflow": 44210.0,
+        "outflow": 45201.0,
+        "net_migration": -991.0
+      },
+      "29": {
+        "inflow": 19776.0,
+        "outflow": 18296.0,
+        "net_migration": 1480.0
+      },
+      "31": {
+        "inflow": 589845.0,
+        "outflow": 562340.0,
+        "net_migration": 27505.0
+      },
+      "33": {
+        "inflow": 70215.0,
+        "outflow": 71860.0,
+        "net_migration": -1645.0
+      },
+      "34": {
+        "inflow": 94214.0,
+        "outflow": 92541.0,
+        "net_migration": 1673.0
+      },
+      "36": {
+        "inflow": 58291.0,
+        "outflow": 64690.0,
+        "net_migration": -6399.0
+      },
+      "37": {
+        "inflow": 96786.0,
+        "outflow": 105079.0,
+        "net_migration": -8293.0
+      },
+      "38": {
+        "inflow": 110937.0,
+        "outflow": 121780.0,
+        "net_migration": -10843.0
+      },
+      "39": {
+        "inflow": 24872.0,
+        "outflow": 27163.0,
+        "net_migration": -2291.0
+      },
+      "32": {
+        "inflow": 60898.0,
+        "outflow": 65598.0,
+        "net_migration": -4700.0
+      },
+      "35": {
+        "inflow": 65132.0,
+        "outflow": 72626.0,
+        "net_migration": -7494.0
+      }
+    }
+  },
+  "2025": {
+    "infant": {
+      "11": {
+        "inflow": 35375.0,
+        "outflow": 40359.0,
+        "net_migration": -4984.0
+      },
+      "21": {
+        "inflow": 12412.0,
+        "outflow": 12147.0,
+        "net_migration": 265.0
+      },
+      "22": {
+        "inflow": 8901.0,
+        "outflow": 7902.0,
+        "net_migration": 999.0
+      },
+      "23": {
+        "inflow": 15730.0,
+        "outflow": 13299.0,
+        "net_migration": 2431.0
+      },
+      "24": {
+        "inflow": 5351.0,
+        "outflow": 5212.0,
+        "net_migration": 139.0
+      },
+      "25": {
+        "inflow": 7913.0,
+        "outflow": 7957.0,
+        "net_migration": -44.0
+      },
+      "26": {
+        "inflow": 3695.0,
+        "outflow": 3861.0,
+        "net_migration": -166.0
+      },
+      "29": {
+        "inflow": 2572.0,
+        "outflow": 2429.0,
+        "net_migration": 143.0
+      },
+      "31": {
+        "inflow": 59815.0,
+        "outflow": 57642.0,
+        "net_migration": 2173.0
+      },
+      "33": {
+        "inflow": 6506.0,
+        "outflow": 6176.0,
+        "net_migration": 330.0
+      },
+      "34": {
+        "inflow": 7526.0,
+        "outflow": 7533.0,
+        "net_migration": -7.0
+      },
+      "36": {
+        "inflow": 5629.0,
+        "outflow": 5889.0,
+        "net_migration": -260.0
+      },
+      "37": {
+        "inflow": 7003.0,
+        "outflow": 7899.0,
+        "net_migration": -896.0
+      },
+      "38": {
+        "inflow": 9789.0,
+        "outflow": 9734.0,
+        "net_migration": 55.0
+      },
+      "39": {
+        "inflow": 2493.0,
+        "outflow": 2462.0,
+        "net_migration": 31.0
+      },
+      "32": {
+        "inflow": 5822.0,
+        "outflow": 6096.0,
+        "net_migration": -274.0
+      },
+      "35": {
+        "inflow": 5493.0,
+        "outflow": 5428.0,
+        "net_migration": 65.0
+      }
+    },
+    "youth": {
+      "11": {
+        "inflow": 514124.0,
+        "outflow": 489048.0,
+        "net_migration": 25076.0
+      },
+      "21": {
+        "inflow": 135267.0,
+        "outflow": 142013.0,
+        "net_migration": -6746.0
+      },
+      "22": {
+        "inflow": 95587.0,
+        "outflow": 100915.0,
+        "net_migration": -5328.0
+      },
+      "23": {
+        "inflow": 134463.0,
+        "outflow": 125629.0,
+        "net_migration": 8834.0
+      },
+      "24": {
+        "inflow": 62373.0,
+        "outflow": 69344.0,
+        "net_migration": -6971.0
+      },
+      "25": {
+        "inflow": 86834.0,
+        "outflow": 84266.0,
+        "net_migration": 2568.0
+      },
+      "26": {
+        "inflow": 44174.0,
+        "outflow": 45083.0,
+        "net_migration": -909.0
+      },
+      "29": {
+        "inflow": 19154.0,
+        "outflow": 18013.0,
+        "net_migration": 1141.0
+      },
+      "31": {
+        "inflow": 565775.0,
+        "outflow": 548620.0,
+        "net_migration": 17155.0
+      },
+      "33": {
+        "inflow": 73260.0,
+        "outflow": 71685.0,
+        "net_migration": 1575.0
+      },
+      "34": {
+        "inflow": 90061.0,
+        "outflow": 90341.0,
+        "net_migration": -280.0
+      },
+      "36": {
+        "inflow": 57414.0,
+        "outflow": 62169.0,
+        "net_migration": -4755.0
+      },
+      "37": {
+        "inflow": 91574.0,
+        "outflow": 101638.0,
+        "net_migration": -10064.0
+      },
+      "38": {
+        "inflow": 111697.0,
+        "outflow": 120560.0,
+        "net_migration": -8863.0
+      },
+      "39": {
+        "inflow": 24089.0,
+        "outflow": 26454.0,
+        "net_migration": -2365.0
+      },
+      "32": {
+        "inflow": 61086.0,
+        "outflow": 65118.0,
+        "net_migration": -4032.0
+      },
+      "35": {
+        "inflow": 64003.0,
+        "outflow": 70039.0,
+        "net_migration": -6036.0
+      }
+    }
+  }
+}
