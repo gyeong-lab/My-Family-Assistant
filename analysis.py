@@ -39,6 +39,7 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("schools_per_1k_students", "학령인구 1,000명당 초·중·고 학교 수(개)", True),
         ("elementary_schools_per_1k_students", "[초] 학령인구 1,000명당 초등학교 수(개)", True),
         ("students_per_class", "학급당 학생 수(명)", False),
+        ("academies_per_1k", "인구 천명당 사설학원 수(개)", True),
     ],
     "medical": [
         ("beds_per_1k", "인구 천명당 의료기관 병상수(병상)", True),
@@ -71,6 +72,7 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
     "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
+    "academies_per_1k": {"raw_name": "인구 천명당 사설학원수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21191)", "year": "2025", "unit": "개/천명"},
     "beds_per_1k": {"raw_name": "인구 천명당 의료기관병상수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20971)", "year": "2025", "unit": "병상/천명"},
     "clinics_per_10k": {"raw_name": "시도별 전체 의원 수 ÷ 총인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
     "pediatrics_per_10k_children": {"raw_name": "시도별 표시과목별 의원(소아청소년과) ÷ 0~17세 인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
@@ -593,9 +595,15 @@ def recommend_regions(
 
     raw_w = dict(user_input.get("weights") or {})
     child_count = int(safe_float(user_input.get("child_count")) or 0)
+    child_age_group = str(user_input.get("child_age_group") or "infant")
     if child_count >= 2 and raw_w:
         raw_w["childcare"] = (safe_float(raw_w.get("childcare")) or 0.0) * (1.0 + 0.15 * min(child_count - 1, 4))
         raw_w["medical"] = (safe_float(raw_w.get("medical")) or 0.0) * (1.0 + 0.10 * min(child_count - 1, 4))
+    if child_count >= 1 and raw_w:
+        if child_age_group == "elementary":
+            raw_w["education"] = (safe_float(raw_w.get("education")) or 0.0) * 1.15
+        elif child_age_group == "teen":
+            raw_w["education"] = (safe_float(raw_w.get("education")) or 0.0) * 1.25
     norm_weights, err = normalize_user_weights(raw_w)
     if err:
         return {"error": err}

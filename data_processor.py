@@ -902,6 +902,8 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "special_schools_per_10k_students": safe_div(sp25.get("schools"), school_pop, 10000.0),
             "special_students_per_teacher": safe_div(sp25.get("students"), sp25.get("teachers"), 1.0),
             "students_per_class": kosis_red_map.get("students_per_class", {}).get(code, {}).get("val"),
+            "academies_per_1k": kosis_ext_map.get(code, {}).get("academies_per_1k"),
+            "academy_count": kosis_ext_map.get(code, {}).get("academy_count"),
             "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 1000.0),
             # Medical (KOSIS 354/DT_HIRA47 소아청소년과 의원 + 411/DT_41104_411 응급의료기관)
             "public_hospitals_count": hira_map.get(code, {}).get("total_general_hospitals") or med25.get("public_hospitals"),

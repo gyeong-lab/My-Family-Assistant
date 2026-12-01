@@ -592,6 +592,19 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and "인구십만명당" in itm and val is not None:
             out.setdefault(code, {})["culture_facilities_per_100k"] = round(val, 2)
 
+    # 17. DT_1YL21191: 인구 천명당 사설학원수 (2025)
+    for row in _query("101", "DT_1YL21191", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        itm = row.get("ITM_NM") or ""
+        val = _f(row.get("DT"))
+        if not code or val is None:
+            continue
+        rec = out.setdefault(code, {})
+        if "천명당" in itm:
+            rec["academies_per_1k"] = round(val, 2)
+        elif "사설학원수" in itm:
+            rec["academy_count"] = int(val)
+
     return out
 
 

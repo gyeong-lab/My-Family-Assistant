@@ -710,6 +710,7 @@ function renderCompareTable(compared) {
     ["[육아] 영유아 천명당 어린이집 수", (c) => fmtNum(c.raw.daycare_per_1k_infants, "개")],
     ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],
     ["[교육] 학급당 학생 수", (c) => fmtNum(c.raw.students_per_class, "명")],
+    ["[교육] 인구 천명당 사설학원 수(2025)", (c) => fmtNum(c.raw.academies_per_1k, "개")],
     ["[의료] 인구 천명당 의료기관 병상수(2025)", (c) => fmtNum(c.raw.beds_per_1k, "병상")],
     ["[의료] 인구 만명당 전체 의원 수(2026)", (c) => fmtNum(c.raw.clinics_per_10k, "개")],
     ["[의료] 아동 만명당 소아청소년과(2026)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
@@ -825,6 +826,7 @@ function collectRecommendInput() {
     annual_rate_pct: optNum("recRate") ?? 3.8,
     max_burden_ratio_pct: optNum("recBurdenLimit"),
     child_count: Number(document.getElementById("recChildCount")?.value || 0),
+    child_age_group: document.getElementById("recChildAge")?.value || "infant",
     weights,
   };
 }

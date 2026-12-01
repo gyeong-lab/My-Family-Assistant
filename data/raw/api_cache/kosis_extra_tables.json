@@ -48,7 +48,9 @@
     "transit_within_10m_pct": 68.82,
     "restaurant_count": 91467,
     "large_retail_sales_m": 2349243.0,
-    "culture_facilities_per_100k": 5.1
+    "culture_facilities_per_100k": 5.1,
+    "academy_count": 15886,
+    "academies_per_1k": 1.7
   },
   "21": {
     "youth_20_34_inflow": 135267.0,
@@ -99,7 +101,9 @@
     "transit_within_10m_pct": 65.06,
     "restaurant_count": 35973,
     "large_retail_sales_m": 605346.0,
-    "culture_facilities_per_100k": 4.5
+    "culture_facilities_per_100k": 4.5,
+    "academy_count": 6246,
+    "academies_per_1k": 1.9
   },
   "22": {
     "youth_20_34_inflow": 95587.0,
@@ -150,7 +154,9 @@
     "transit_within_10m_pct": 68.59,
     "restaurant_count": 25646,
     "large_retail_sales_m": 398901.0,
-    "culture_facilities_per_100k": 4.5
+    "culture_facilities_per_100k": 4.5,
+    "academy_count": 4661,
+    "academies_per_1k": 2.0
   },
   "23": {
     "youth_20_34_inflow": 134463.0,
@@ -201,7 +207,9 @@
     "transit_within_10m_pct": 67.83,
     "restaurant_count": 27939,
     "large_retail_sales_m": 285603.0,
-    "culture_facilities_per_100k": 4.2
+    "culture_facilities_per_100k": 4.2,
+    "academy_count": 4820,
+    "academies_per_1k": 1.6
   },
   "24": {
     "youth_20_34_inflow": 62373.0,
@@ -252,7 +260,9 @@
     "transit_within_10m_pct": 69.57,
     "restaurant_count": 13964,
     "large_retail_sales_m": 157652.0,
-    "culture_facilities_per_100k": 6.4
+    "culture_facilities_per_100k": 6.4,
+    "academy_count": 3527,
+    "academies_per_1k": 2.5
   },
   "25": {
     "youth_20_34_inflow": 86834.0,
@@ -303,7 +313,9 @@
     "transit_within_10m_pct": 66.96,
     "restaurant_count": 15968,
     "large_retail_sales_m": 256274.0,
-    "culture_facilities_per_100k": 4.4
+    "culture_facilities_per_100k": 4.4,
+    "academy_count": 2494,
+    "academies_per_1k": 1.7
   },
   "26": {
     "youth_20_34_inflow": 44174.0,
@@ -354,7 +366,9 @@
     "transit_within_10m_pct": 67.95,
     "restaurant_count": 13325,
     "large_retail_sales_m": 148047.0,
-    "culture_facilities_per_100k": 4.5
+    "culture_facilities_per_100k": 4.5,
+    "academy_count": 2602,
+    "academies_per_1k": 2.4
   },
   "29": {
     "youth_20_34_inflow": 19154.0,
@@ -405,7 +419,9 @@
     "transit_within_10m_pct": 66.55,
     "restaurant_count": 3474,
     "large_retail_sales_m": 57201.0,
-    "culture_facilities_per_100k": 7.4
+    "culture_facilities_per_100k": 7.4,
+    "academy_count": 1071,
+    "academies_per_1k": 2.7
   },
   "31": {
     "youth_20_34_inflow": 565775.0,
@@ -456,7 +472,9 @@
     "transit_within_10m_pct": 67.72,
     "restaurant_count": 125656,
     "large_retail_sales_m": 1717944.0,
-    "culture_facilities_per_100k": 4.6
+    "culture_facilities_per_100k": 4.6,
+    "academy_count": 26901,
+    "academies_per_1k": 2.0
   },
   "33": {
     "youth_20_34_inflow": 73260.0,
@@ -507,7 +525,9 @@
     "transit_within_10m_pct": 64.45,
     "restaurant_count": 21580,
     "large_retail_sales_m": 99882.0,
-    "culture_facilities_per_100k": 9.2
+    "culture_facilities_per_100k": 9.2,
+    "academy_count": 2576,
+    "academies_per_1k": 1.6
   },
   "34": {
     "youth_20_34_inflow": 90061.0,
@@ -558,7 +578,9 @@
     "transit_within_10m_pct": 63.71,
     "restaurant_count": 27849,
     "large_retail_sales_m": 156979.0,
-    "culture_facilities_per_100k": 9.5
+    "culture_facilities_per_100k": 9.5,
+    "academy_count": 3307,
+    "academies_per_1k": 1.5
   },
   "36": {
     "youth_20_34_inflow": 57414.0,
@@ -609,7 +631,9 @@
     "transit_within_10m_pct": 62.59,
     "restaurant_count": 22464,
     "large_retail_sales_m": 59068.0,
-    "culture_facilities_per_100k": 13.6
+    "culture_facilities_per_100k": 13.6,
+    "academy_count": 2853,
+    "academies_per_1k": 1.6
   },
   "37": {
     "youth_20_34_inflow": 91574.0,
@@ -660,7 +684,9 @@
     "transit_within_10m_pct": 64.41,
     "restaurant_count": 35665,
     "large_retail_sales_m": 96233.0,
-    "culture_facilities_per_100k": 9.0
+    "culture_facilities_per_100k": 9.0,
+    "academy_count": 3884,
+    "academies_per_1k": 1.5
   },
   "38": {
     "youth_20_34_inflow": 111697.0,
@@ -711,7 +737,9 @@
     "transit_within_10m_pct": 64.68,
     "restaurant_count": 42611,
     "large_retail_sales_m": 250873.0,
-    "culture_facilities_per_100k": 7.2
+    "culture_facilities_per_100k": 7.2,
+    "academy_count": 6464,
+    "academies_per_1k": 2.0
   },
   "39": {
     "youth_20_34_inflow": 24089.0,
@@ -762,7 +790,9 @@
     "transit_within_10m_pct": 62.65,
     "restaurant_count": 11960,
     "large_retail_sales_m": 46555.0,
-    "culture_facilities_per_100k": 18.9
+    "culture_facilities_per_100k": 18.9,
+    "academy_count": 1298,
+    "academies_per_1k": 2.0
   },
   "32": {
     "youth_20_34_inflow": 61086.0,
@@ -813,7 +843,9 @@
     "transit_within_10m_pct": 60.66,
     "restaurant_count": 25858,
     "large_retail_sales_m": 81150.0,
-    "culture_facilities_per_100k": 16.5
+    "culture_facilities_per_100k": 16.5,
+    "academy_count": 2341,
+    "academies_per_1k": 1.6
   },
   "35": {
     "youth_20_34_inflow": 64003.0,
@@ -864,6 +896,8 @@
     "transit_within_10m_pct": 62.44,
     "restaurant_count": 20238,
     "large_retail_sales_m": 94450.0,
-    "culture_facilities_per_100k": 10.9
+    "culture_facilities_per_100k": 10.9,
+    "academy_count": 3935,
+    "academies_per_1k": 2.3
   }
 }
