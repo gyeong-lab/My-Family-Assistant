@@ -42,8 +42,6 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
         ("emergency_per_100k", "인구 10만 명당 응급의료기관 수(개)", True),
     ],
     "economy": [
-        ("employment_rate", "지역별 고용률(%)", True),
-        ("unemployment_rate", "지역별 실업률(%)", False),
         ("newlywed_income_median_man", "비교 가능 지역별 소득(신혼부부 중앙값, 만원)", True),
     ],
     "living": [
