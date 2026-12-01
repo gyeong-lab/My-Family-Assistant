@@ -407,6 +407,17 @@ body {
 }
 .ai-msg.bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; color: #1e293b; }
 .ai-msg.user { background: var(--sage); color: #fff; align-self: flex-end; }
+.ai-loading { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.ai-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cbd5e1;
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: ai-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes ai-spin { to { transform: rotate(360deg); } }
 .ai-chat-chips {
   padding: 6px 10px;
   display: flex;

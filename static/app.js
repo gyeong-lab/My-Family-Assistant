@@ -1264,10 +1264,16 @@ async function loadDataManagementView() {
 
   async function sendQuestion(q) {
     if (!q.trim()) return;
+    const sendBtn = document.getElementById("aiChatSend");
+    if (sendBtn) sendBtn.disabled = true;
     appendMsg("user", q);
-    const pending = appendMsg("bot", "데이터를 바탕으로 답변을 생성하고 있습니다...");
+    const pending = appendMsg("bot", "");
+    pending.innerHTML = `<span class="ai-loading"><span class="ai-spinner"></span>데이터를 조회·분석 중입니다...</span>`;
     try {
-      const ctx = APP.lastRecommendResult ? { top5: APP.lastRecommendResult.top5?.map((r) => ({ region: r.region_name, score: r.final_score })) } : {};
+      const ctx = APP.lastRecommendResult ? {
+        top5: APP.lastRecommendResult.top5?.map((r) => ({ region: r.region_name, score: r.final_score })),
+        budget_unmet: APP.lastRecommendResult.budget_unmet?.map((r) => ({ region: r.region_name, score: r.final_score, price: r.budget?.expected_price_man })),
+      } : {};
       const res = await fetchJson("/api/chat", {
         method: "POST",
         body: JSON.stringify({ question: q, context: ctx }),
@@ -1278,9 +1284,11 @@ async function loadDataManagementView() {
       } else {
         pending.textContent = `오류: ${res.error || "요청 실패"}`;
       }
-      box.scrollTop = box.scrollHeight;
+      msgs.scrollTop = msgs.scrollHeight;
     } catch (err) {
       pending.textContent = `오류: ${err.message}`;
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
     }
   }
 
