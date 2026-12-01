@@ -456,9 +456,25 @@ async function loadCorrelation() {
     return;
   }
   const d = res.data;
-  const xSel = document.getElementById("corrXSelect");
-  const xLabel = xSel ? xSel.options[xSel.selectedIndex].text : "선택 지표";
+  const ySel = document.getElementById("corrMetricSelect");
+  const yLabel = ySel ? ySel.options[ySel.selectedIndex].text : "선택 지표";
   summaryEl.textContent = `Pearson r = ${d.pearson_r?.toFixed(3)} (p=${d.pearson_p?.toFixed(3)}), Spearman ρ = ${d.spearman_r?.toFixed(3)}, 표본 수 n = ${d.n}. (${d.note})`;
+
+  const metricHints = {
+    newlywed_income_median_man: "초혼 신혼부부 가구의 연간 소득 중앙값(만원, KOSIS 2024)으로, 지역별 가계 소득 수준을 나타냅니다.",
+    newlywed_7yr_income_growth_2019_2024_pct: "2019~2024년 7년 이내 신혼부부 소득 중앙값 증가율(%, KOSIS)로, 최근 5년간 소득 성장세를 나타냅니다.",
+    newlywed_homeownership_pct: "초혼 신혼부부 중 주택을 소유한 가구 비율(%, KOSIS 2024)입니다(집값이 높은 수도권은 낮고 지방은 높은 경향).",
+    newlywed_homeownership_change_2015_2024_pp: "2015~2024년 신혼부부 주택 소유율 변화폭(%p, KOSIS)으로, 장기 내집마련 여건 변화를 보여줍니다.",
+    housing_asset_under_300m_pct: "7년 이내 신혼부부 중 주택자산 가액 3억 원 이하 비중(%, KOSIS 2024)으로, 초기 자금 진입 여지를 나타냅니다.",
+    apt_jeonse_median_man: "시도별 대표 아파트 전세가격(만원, 국토부·한국부동산원)으로, 전세 주거비 부담 수준을 나타냅니다.",
+    pediatrics_per_10k_children: "0~17세 아동 1만 명당 소아청소년과 의원 수(개, 심평원·KOSIS 2026)로, 소아 의료 접근성을 나타냅니다.",
+    students_per_teacher: "교원 1인당 학생 수(명, KOSIS 2025)로, 숫자가 낮을수록 교육 여건이 쾌적함을 뜻합니다.",
+    park_area_per_1k: "인구 1,000명당 도시공원 조성면적(천㎡, KOSIS 2025)으로, 녹지·생활 쾌적성을 나타냅니다.",
+    traffic_accidents_per_1k_cars: "자동차 1,000대당 교통사고 발생건수(건, KOSIS 2025)로, 숫자가 낮을수록 교통 안전성이 높습니다.",
+    newlywed_avg_births: "초혼 신혼부부 평균 출생아 수(명, KOSIS 2024)로, 지역별 출산 수준을 보여줍니다.",
+    newlywed_dual_income_pct: "초혼 신혼부부 중 맞벌이 가구 비율(%, KOSIS 2024)로, 경제활동 참여 및 보육 수요를 보여줍니다.",
+    youth_pop_ratio: "전체 주민등록인구 대비 청년(19~34세) 인구 비중(%, 행안부 2025)으로, 청년층 밀집도를 나타냅니다.",
+  };
 
   const guideEl = document.getElementById("corrDetailGuide");
   if (guideEl) {
@@ -467,14 +483,19 @@ async function loadCorrelation() {
     let meaning = "";
     if (pVal < 0.05) {
       meaning = rVal >= 0
-        ? `통계적으로 유의한 <strong>양(+)의 상관관계</strong>가 나타나, <strong>${xLabel}</strong>이(가) 높을수록 순이동률도 높은 경향을 보입니다.`
-        : `통계적으로 유의한 <strong>음(-)의 상관관계</strong>가 나타나, <strong>${xLabel}</strong>이(가) 높을수록 순이동률은 낮은 경향을 보입니다.`;
+        ? `통계적으로 유의한 <strong>양(+)의 상관관계</strong>가 나타나, 순유입률이 높은 지역일수록 <strong>${yLabel}</strong>도 높은 경향을 보입니다.`
+        : `통계적으로 유의한 <strong>음(-)의 상관관계</strong>가 나타나, 순유입률이 높은 지역일수록 <strong>${yLabel}</strong>는 낮은 경향을 보입니다.`;
     } else {
-      meaning = `유의수준 5%(p &lt; 0.05) 기준으로 <strong>${xLabel}</strong> 단일 지표만으로는 총인구 순이동률과 뚜렷한 직선형 상관관계가 확인되지 않습니다 (여러 정주·고용·주거 요인이 복합 작용).`;
+      meaning = `유의수준 5%(p &lt; 0.05) 기준으로 <strong>${yLabel}</strong> 단일 지표만으로는 총인구 순이동률과 뚜렷한 직선형 상관관계가 확인되지 않습니다 (여러 정주·고용·주거 요인이 복합 작용).`;
     }
+    const pts = (d.points || []).slice().sort((a, b) => b.y - a.y);
+    const extremeNote = pts.length >= 2
+      ? ` (최고: <strong>${pts[0].region_name}</strong> ${pts[0].y}, 최저: <strong>${pts[pts.length - 1].region_name}</strong> ${pts[pts.length - 1].y})`
+      : "";
     guideEl.innerHTML = `
-      <div><strong>이 그래프가 말하는 내용:</strong> 점들이 오른쪽 위로 향하면 양(+)의 관계, 오른쪽 아래로 향하면 음(-)의 관계입니다. 현재 <strong>${xLabel}</strong> 기준 ${meaning}</div>
-      <div style="margin-top:4px;"><strong>가로축(X축 · 열):</strong> ${xLabel} &nbsp;|&nbsp; <strong>세로축(Y축 · 행):</strong> 총인구 순이동률(‰) = (총전입 − 총전출) ÷ 총인구 × 1,000 (0 이상이면 순유입, 0 미만이면 순유출) &nbsp;|&nbsp; <strong>각 점:</strong> 전국 17개 시·도 각각 1개</div>
+      <div><strong>선택 지표 설명:</strong> ${metricHints[yKey] || yLabel}${extremeNote}</div>
+      <div style="margin-top:4px;"><strong>이 그래프가 말하는 내용:</strong> 점들이 오른쪽 위로 향하면 양(+)의 관계, 오른쪽 아래로 향하면 음(-)의 관계입니다. ${meaning}</div>
+      <div style="margin-top:4px;"><strong>가로축(X축 · 열):</strong> 총인구 순이동률(‰) = (총전입 − 총전출) ÷ 총인구 × 1,000 (0 이상 순유입 / 0 미만 순유출) &nbsp;|&nbsp; <strong>세로축(Y축 · 행):</strong> ${yLabel} &nbsp;|&nbsp; <strong>각 점:</strong> 전국 17개 시·도 각각 1개</div>
     `;
   }
 
@@ -492,13 +513,13 @@ async function loadCorrelation() {
       responsive: true,
       maintainAspectRatio: false,
       scales: {
-        x: { title: { display: true, text: `가로축(X): ${xLabel}` } },
-        y: { title: { display: true, text: "세로축(Y): 총인구 순이동률 (‰)" } },
+        x: { title: { display: true, text: "가로축(X): 총인구 순이동률 (‰)" } },
+        y: { title: { display: true, text: `세로축(Y): ${yLabel}` } },
       },
       plugins: {
         tooltip: {
           callbacks: {
-            label: (ctx) => `${ctx.raw.label}: (${ctx.raw.x}, ${ctx.raw.y}‰)`,
+            label: (ctx) => `${ctx.raw.label}: (순이동률 ${ctx.raw.x}‰, ${ctx.raw.y})`,
           },
         },
       },
