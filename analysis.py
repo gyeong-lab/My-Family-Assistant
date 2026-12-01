@@ -34,7 +34,9 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     ],
     "childcare": [
         ("daycare_per_1k_infants", "영유아 1,000명당 어린이집 수(개)", True),
+        ("daycare_per_10km2", "생활권 면적 10㎢당 어린이집 밀집도(개)", True),
         ("kindergartens_per_1k_infants", "영유아 1,000명당 유치원 수(개)", True),
+        ("kindergartens_per_10km2", "생활권 면적 10㎢당 유치원 밀집도(개)", True),
         ("childcare_centers_per_10k_infants", "영유아 1만 명당 육아종합지원센터 수(개)", True),
     ],
     "education": [
@@ -72,7 +74,9 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "apt_jeonse_median_man": {"raw_name": "아파트 전월세 실거래가 / 전세 실거래 중위가격", "source": "국토교통부 OpenAPI · 한국부동산원(408/DT_KAB_11672_S26)", "year": "2025~2026", "unit": "만원"},
     "housing_asset_under_300m_pct": {"raw_name": "7년이내 신혼부부 주택자산 가액별 분포(3억원 이하 비중)", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "%"},
     "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
+    "daycare_per_10km2": {"raw_name": "어린이집 수 ÷ 행정면적(인구÷인구밀도)×10", "source": "보건복지부·국가데이터처 KOSIS (112/DT_15407_NN003 · 101/DT_1B08024)", "year": "2025", "unit": "개/10㎢"},
     "kindergartens_per_1k_infants": {"raw_name": "유치원 수 ÷ 영유아(0~5세) 인구×1,000", "source": "국가데이터처 KOSIS (101/DT_1YL21201)", "year": "2026", "unit": "개/천명"},
+    "kindergartens_per_10km2": {"raw_name": "유치원 수 ÷ 행정면적(인구÷인구밀도)×10", "source": "국가데이터처 KOSIS (101/DT_1YL21201 · 101/DT_1B08024)", "year": "2025~2026", "unit": "개/10㎢"},
     "childcare_centers_per_10k_infants": {"raw_name": "육아종합지원센터(시도+시군구) ÷ 영유아(0~5세)×10,000", "source": "교육부·보건복지부 KOSIS (112/DT_15407_NN010)", "year": "2025", "unit": "개/만명"},
     "schools_per_10km2": {"raw_name": "초·중·고 학교 수 ÷ 시도 면적(㎢)×10", "source": "나이스(NEIS) schoolInfo · KOSIS 인구밀도(101/DT_1B08024)", "year": "2025~2026", "unit": "개/10㎢"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
