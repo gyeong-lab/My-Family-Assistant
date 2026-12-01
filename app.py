@@ -132,6 +132,65 @@ def api_regions():
     return api_response(True, {"regions": APP_STATE["regions"]})
 
 
+@app.route("/api/data/status", methods=["GET"])
+def api_data_status():
+    from api_fetcher import CACHE_DIR, load_env
+
+    env = load_env()
+    key_status = {
+        "KOSIS_API_KEY": bool(env.get("KOSIS_API_KEY")),
+        "HIRA_HOSPITAL_API_KEY": bool(env.get("HIRA_HOSPITAL_API_KEY")),
+        "MOLIT_APT_RENT_API_KEY": bool(env.get("MOLIT_APT_RENT_API_KEY")),
+        "SGIS_OPENAPI": bool(env.get("SGIS_CONSUMER_KEY") and env.get("SGIS_CONSUMER_SECRET")),
+        "NEIS_API_KEY": bool(env.get("NEIS_API_KEY")),
+        "GEMINI_API_KEY": bool(env.get("GEMINI_API_KEY")),
+    }
+    cache_files = []
+    if os.path.exists(CACHE_DIR):
+        for fn in sorted(os.listdir(CACHE_DIR)):
+            if fn.endswith(".json"):
+                cache_files.append({"file": fn, "size_bytes": os.path.getsize(os.path.join(CACHE_DIR, fn))})
+    return api_response(
+        True,
+        {
+            "catalog": APP_STATE.get("catalog", {}),
+            "api_keys": key_status,
+            "cache_files": cache_files,
+            "region_count": len(APP_STATE.get("regions", [])),
+        },
+    )
+
+
+@app.route("/api/data/reprocess", methods=["POST"])
+def api_data_reprocess():
+    logger.info("[REQUEST] POST /api/data/reprocess")
+    data_processor.build_processed_datasets()
+    refresh_app_data()
+    return api_response(
+        True,
+        {"message": f"데이터 재처리 완료 ({len(APP_STATE.get('regions', []))}개 시도 반영)", "region_count": len(APP_STATE.get("regions", []))},
+    )
+
+
+@app.route("/api/data/upload", methods=["POST"])
+def api_data_upload():
+    from werkzeug.utils import secure_filename
+
+    f = request.files.get("file")
+    if not f or not f.filename:
+        return api_response(False, error="업로드할 CSV 파일을 선택해 주세요.", status_code=400)
+    safe_name = secure_filename(f.filename)
+    if not safe_name.lower().endswith(".csv"):
+        return api_response(False, error="CSV(.csv) 파일만 업로드할 수 있습니다.", status_code=400)
+    os.makedirs(data_processor.DATA_RAW_DIR, exist_ok=True)
+    save_path = os.path.join(data_processor.DATA_RAW_DIR, safe_name)
+    f.save(save_path)
+    logger.info("[DATA] CSV 업로드 저장: %s", safe_name)
+    data_processor.build_processed_datasets()
+    refresh_app_data()
+    return api_response(True, {"file": safe_name, "message": f"'{safe_name}' 업로드 및 재처리 완료"})
+
+
 @app.route("/api/map", methods=["GET"])
 def api_map():
     level = request.args.get("level", "sido")

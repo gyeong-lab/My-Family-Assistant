@@ -42,6 +42,7 @@
       <button class="tab-btn active" data-tab="tab-migration">1. 청년 인구이동 현황</button>
       <button class="tab-btn" data-tab="tab-compare">2. 지역별 정주 환경 비교</button>
       <button class="tab-btn" data-tab="tab-recommend">3. 우리 가족 맞춤형 지역 추천</button>
+      <button class="tab-btn" data-tab="tab-data">4. 데이터 관리</button>
     </div>
   </nav>
 
@@ -377,6 +378,42 @@
             <pre id="calcLogOutput" class="detail-strip" style="white-space: pre-wrap; font-family: Consolas, monospace; font-size: 0.82rem; max-height: 220px; overflow-y: auto;">추천 또는 지역 비교를 실행하면 단계별 계산 로그가 여기에 기록됩니다.</pre>
           </div>
         </div>
+      </div>
+    </section>
+    <!-- ==================== TAB 4: 데이터 관리 ==================== -->
+    <section id="tab-data" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>공공데이터 파이프라인 및 작업</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnReprocessData" class="btn btn-primary">원천 데이터 재처리 실행</button>
+            <a href="/api/download" class="btn btn-ghost">정제 데이터 CSV 다운로드</a>
+          </div>
+        </div>
+        <p id="dataMgmtStatusMsg" class="muted-note">원천 CSV 및 OpenAPI 캐시 상태를 불러오는 중입니다...</p>
+        <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input type="file" id="csvUploadInput" accept=".csv" />
+          <button id="btnUploadCsv" class="btn btn-ghost">새 KOSIS CSV 업로드 및 반영</button>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header"><h3>OpenAPI 인증키 연동 상태 (.env)</h3></div>
+          <div id="apiKeyStatusContainer" class="table-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>실시간 OpenAPI 캐시 파일 (api_cache)</h3></div>
+          <div id="apiCacheContainer" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>원천 CSV 데이터셋 목록 (data/raw)</h3>
+          <span class="badge-note" id="csvCountBadge">0종</span>
+        </div>
+        <div id="rawCsvTableContainer" class="table-wrap"></div>
       </div>
     </section>
   </main>

@@ -101,6 +101,33 @@ function setupEventListeners() {
   document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
   document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
+
+  document.getElementById("btnReprocessData")?.addEventListener("click", async () => {
+    const msgEl = document.getElementById("dataMgmtStatusMsg");
+    msgEl.textContent = "원천 데이터를 재처리하고 있습니다...";
+    const res = await fetchJson("/api/data/reprocess", { method: "POST" });
+    msgEl.textContent = res.ok ? res.data.message : `오류: ${res.error}`;
+    if (res.ok) await bootstrapApp();
+  });
+
+  document.getElementById("btnUploadCsv")?.addEventListener("click", async () => {
+    const inp = document.getElementById("csvUploadInput");
+    const msgEl = document.getElementById("dataMgmtStatusMsg");
+    if (!inp?.files?.length) {
+      msgEl.textContent = "업로드할 CSV 파일을 먼저 선택해 주세요.";
+      return;
+    }
+    const fd = new FormData();
+    fd.append("file", inp.files[0]);
+    msgEl.textContent = "CSV 파일을 업로드하고 재처리 중입니다...";
+    const r = await fetch("/api/data/upload", { method: "POST", body: fd });
+    const res = await r.json();
+    msgEl.textContent = res.ok ? res.data.message : `오류: ${res.error}`;
+    if (res.ok) {
+      inp.value = "";
+      await bootstrapApp();
+    }
+  });
 }
 
 async function loadInitialData() {
@@ -127,6 +154,7 @@ async function loadInitialData() {
     if (APP.ready) {
       await Promise.all([loadMigrationView(), loadCorrelation()]);
     }
+    await loadDataManagementView();
   } catch (err) {
     console.error("[ERROR] 초기 데이터 로딩 실패:", err);
   }
@@ -901,6 +929,47 @@ function appendCalcLogs(tag, logs) {
   const el = document.getElementById("calcLogOutput");
   if (el) {
     el.textContent = block + (el.textContent.startsWith("[") ? "\n\n" + el.textContent : "");
+  }
+}
+
+async function loadDataManagementView() {
+  const res = await fetchJson("/api/data/status");
+  if (!res.ok) return;
+  const d = res.data;
+  const cat = d.catalog || {};
+  const msgEl = document.getElementById("dataMgmtStatusMsg");
+  if (msgEl) {
+    msgEl.textContent = `데이터 출처: ${cat.source || "-"} | 분석 지역: ${d.region_count}개 시도 | 생성 시각: ${cat.generated_at ? cat.generated_at.slice(0, 19).replace("T", " ") : "-"}`;
+  }
+  const keyLabels = {
+    KOSIS_API_KEY: "KOSIS 국가통계포털 OpenAPI",
+    HIRA_HOSPITAL_API_KEY: "건강보험심사평가원 병원정보서비스",
+    MOLIT_APT_RENT_API_KEY: "국토교통부 아파트 전월세 실거래",
+    SGIS_OPENAPI: "통계지리정보서비스(SGIS) 행정경계",
+    NEIS_API_KEY: "나이스(NEIS) 학교기본정보",
+    GEMINI_API_KEY: "Google Gemini AI 질문봇",
+  };
+  const apiKeyEl = document.getElementById("apiKeyStatusContainer");
+  if (apiKeyEl) {
+    apiKeyEl.innerHTML = `<table class="data-table"><thead><tr><th>API 서비스</th><th>연동 상태</th></tr></thead><tbody>` +
+      Object.entries(d.api_keys || {}).map(([k, ok]) =>
+        `<tr><td>${keyLabels[k] || k}</td><td><strong>${ok ? "✅ 연동 완료" : "⚠️ 미설정"}</strong></td></tr>`
+      ).join("") + `</tbody></table>`;
+  }
+  const cacheEl = document.getElementById("apiCacheContainer");
+  if (cacheEl) {
+    cacheEl.innerHTML = `<table class="data-table"><thead><tr><th>캐시 파일</th><th>크기</th></tr></thead><tbody>` +
+      (d.cache_files || []).map((f) => `<tr><td>${f.file}</td><td>${(f.size_bytes / 1024).toFixed(1)} KB</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+  const csvs = cat.datasets || [];
+  const badge = document.getElementById("csvCountBadge");
+  if (badge) badge.textContent = `${csvs.length}종`;
+  const csvEl = document.getElementById("rawCsvTableContainer");
+  if (csvEl) {
+    csvEl.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>CSV 파일명</th><th>크기</th><th>상태</th></tr></thead><tbody>` +
+      csvs.map((f, i) => `<tr><td>${i + 1}</td><td>${f.file}</td><td>${(f.size_bytes / 1024).toFixed(1)} KB</td><td>정상 로드</td></tr>`).join("") +
+      `</tbody></table>`;
   }
 }
 
