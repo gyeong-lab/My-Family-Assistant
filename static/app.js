@@ -820,6 +820,8 @@ function renderCompareTable(compared) {
     ["[주거] 아파트 전세 중위가격(참고)", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
     ["[주거] 3억원 이하 주택 비중", (c) => fmtNum(c.raw.housing_asset_under_300m_pct, "%")],
     ["[육아] 영유아 천명당 어린이집 수", (c) => fmtNum(c.raw.daycare_per_1k_infants, "개")],
+    ["[육아] 영유아 천명당 유치원 수(2026)", (c) => fmtNum(c.raw.kindergartens_per_1k_infants, "개")],
+    ["[육아] 영유아 만명당 육아종합지원센터", (c) => fmtNum(c.raw.childcare_centers_per_10k_infants, "개")],
     ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],
     ["[교육] 학급당 학생 수", (c) => fmtNum(c.raw.students_per_class, "명")],
     ["[교육] 인구 천명당 사설학원 수(2025)", (c) => fmtNum(c.raw.academies_per_1k, "개")],

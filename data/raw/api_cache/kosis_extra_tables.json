@@ -50,7 +50,10 @@
     "large_retail_sales_m": 2349243.0,
     "culture_facilities_per_100k": 5.1,
     "academy_count": 15886,
-    "academies_per_1k": 1.7
+    "academies_per_1k": 1.7,
+    "kindergarten_count": 724,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 26
   },
   "21": {
     "youth_20_34_inflow": 135267.0,
@@ -103,7 +106,10 @@
     "large_retail_sales_m": 605346.0,
     "culture_facilities_per_100k": 4.5,
     "academy_count": 6246,
-    "academies_per_1k": 1.9
+    "academies_per_1k": 1.9,
+    "kindergarten_count": 363,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 13
   },
   "22": {
     "youth_20_34_inflow": 95587.0,
@@ -156,7 +162,10 @@
     "large_retail_sales_m": 398901.0,
     "culture_facilities_per_100k": 4.5,
     "academy_count": 4661,
-    "academies_per_1k": 2.0
+    "academies_per_1k": 2.0,
+    "kindergarten_count": 286,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 4
   },
   "23": {
     "youth_20_34_inflow": 134463.0,
@@ -209,7 +218,10 @@
     "large_retail_sales_m": 285603.0,
     "culture_facilities_per_100k": 4.2,
     "academy_count": 4820,
-    "academies_per_1k": 1.6
+    "academies_per_1k": 1.6,
+    "kindergarten_count": 391,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 8
   },
   "24": {
     "youth_20_34_inflow": 62373.0,
@@ -262,7 +274,10 @@
     "large_retail_sales_m": 157652.0,
     "culture_facilities_per_100k": 6.4,
     "academy_count": 3527,
-    "academies_per_1k": 2.5
+    "academies_per_1k": 2.5,
+    "kindergarten_count": 258,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 3
   },
   "25": {
     "youth_20_34_inflow": 86834.0,
@@ -315,7 +330,10 @@
     "large_retail_sales_m": 256274.0,
     "culture_facilities_per_100k": 4.4,
     "academy_count": 2494,
-    "academies_per_1k": 1.7
+    "academies_per_1k": 1.7,
+    "kindergarten_count": 237,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 3
   },
   "26": {
     "youth_20_34_inflow": 44174.0,
@@ -368,7 +386,10 @@
     "large_retail_sales_m": 148047.0,
     "culture_facilities_per_100k": 4.5,
     "academy_count": 2602,
-    "academies_per_1k": 2.4
+    "academies_per_1k": 2.4,
+    "kindergarten_count": 179,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 6
   },
   "29": {
     "youth_20_34_inflow": 19154.0,
@@ -421,7 +442,10 @@
     "large_retail_sales_m": 57201.0,
     "culture_facilities_per_100k": 7.4,
     "academy_count": 1071,
-    "academies_per_1k": 2.7
+    "academies_per_1k": 2.7,
+    "kindergarten_count": 64,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 1
   },
   "31": {
     "youth_20_34_inflow": 565775.0,
@@ -474,7 +498,10 @@
     "large_retail_sales_m": 1717944.0,
     "culture_facilities_per_100k": 4.6,
     "academy_count": 26901,
-    "academies_per_1k": 2.0
+    "academies_per_1k": 2.0,
+    "kindergarten_count": 2043,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 34
   },
   "33": {
     "youth_20_34_inflow": 73260.0,
@@ -527,7 +554,10 @@
     "large_retail_sales_m": 99882.0,
     "culture_facilities_per_100k": 9.2,
     "academy_count": 2576,
-    "academies_per_1k": 1.6
+    "academies_per_1k": 1.6,
+    "kindergarten_count": 307,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 6
   },
   "34": {
     "youth_20_34_inflow": 90061.0,
@@ -580,7 +610,10 @@
     "large_retail_sales_m": 156979.0,
     "culture_facilities_per_100k": 9.5,
     "academy_count": 3307,
-    "academies_per_1k": 1.5
+    "academies_per_1k": 1.5,
+    "kindergarten_count": 479,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 4
   },
   "36": {
     "youth_20_34_inflow": 57414.0,
@@ -633,7 +666,10 @@
     "large_retail_sales_m": 59068.0,
     "culture_facilities_per_100k": 13.6,
     "academy_count": 2853,
-    "academies_per_1k": 1.6
+    "academies_per_1k": 1.6,
+    "kindergarten_count": 490,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 4
   },
   "37": {
     "youth_20_34_inflow": 91574.0,
@@ -686,7 +722,10 @@
     "large_retail_sales_m": 96233.0,
     "culture_facilities_per_100k": 9.0,
     "academy_count": 3884,
-    "academies_per_1k": 1.5
+    "academies_per_1k": 1.5,
+    "kindergarten_count": 612,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 7
   },
   "38": {
     "youth_20_34_inflow": 111697.0,
@@ -739,7 +778,10 @@
     "large_retail_sales_m": 250873.0,
     "culture_facilities_per_100k": 7.2,
     "academy_count": 6464,
-    "academies_per_1k": 2.0
+    "academies_per_1k": 2.0,
+    "kindergarten_count": 621,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 6
   },
   "39": {
     "youth_20_34_inflow": 24089.0,
@@ -792,7 +834,10 @@
     "large_retail_sales_m": 46555.0,
     "culture_facilities_per_100k": 18.9,
     "academy_count": 1298,
-    "academies_per_1k": 2.0
+    "academies_per_1k": 2.0,
+    "kindergarten_count": 120,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 2
   },
   "32": {
     "youth_20_34_inflow": 61086.0,
@@ -845,7 +890,10 @@
     "large_retail_sales_m": 81150.0,
     "culture_facilities_per_100k": 16.5,
     "academy_count": 2341,
-    "academies_per_1k": 1.6
+    "academies_per_1k": 1.6,
+    "kindergarten_count": 346,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 4
   },
   "35": {
     "youth_20_34_inflow": 64003.0,
@@ -898,6 +946,9 @@
     "large_retail_sales_m": 94450.0,
     "culture_facilities_per_100k": 10.9,
     "academy_count": 3935,
-    "academies_per_1k": 2.3
+    "academies_per_1k": 2.3,
+    "kindergarten_count": 453,
+    "kindergarten_year": "2026",
+    "childcare_support_centers": 8
   }
 }

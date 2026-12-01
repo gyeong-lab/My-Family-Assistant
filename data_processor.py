@@ -893,6 +893,10 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             # Childcare (2025 KOSIS e-지방지표 101/DT_1YL20951 + 112/DT_15407_NN003)
             "daycare_count": kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25,
             "daycare_per_1k_infants": kosis_red_map.get("daycare_per_1k_infants", {}).get(code, {}).get("val") or safe_div(kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25, infant_pop, 1000.0),
+            "kindergarten_count": kosis_ext_map.get(code, {}).get("kindergarten_count"),
+            "kindergartens_per_1k_infants": safe_div(kosis_ext_map.get(code, {}).get("kindergarten_count"), infant_pop, 1000.0),
+            "childcare_support_centers": kosis_ext_map.get(code, {}).get("childcare_support_centers"),
+            "childcare_centers_per_10k_infants": safe_div(kosis_ext_map.get(code, {}).get("childcare_support_centers"), infant_pop, 10000.0),
             "daycare_change_2021_2025_pct": safe_div((dc25 - dc21) if (dc25 is not None and dc21) else None, dc21, 100.0),
             # Education (2025 KOSIS 101/DT_1YL15001 + NEIS schoolInfo)
             "special_schools_count": sp25.get("schools"),

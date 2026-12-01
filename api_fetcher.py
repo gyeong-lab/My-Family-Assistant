@@ -605,6 +605,28 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         elif "사설학원수" in itm:
             rec["academy_count"] = int(val)
 
+    # 18. DT_1YL21201: 유치원 수 (2026년 최신 우선)
+    best_kg: Dict[str, Tuple[str, int]] = {}
+    for row in _query("101", "DT_1YL21201", "Y", "2025", "2026", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        val = _f(row.get("DT"))
+        prd = str(row.get("PRD_DE") or "")
+        if code and val is not None and (code not in best_kg or prd > best_kg[code][0]):
+            best_kg[code] = (prd, int(val))
+    for code, (prd, val) in best_kg.items():
+        out.setdefault(code, {})["kindergarten_count"] = val
+        out[code]["kindergarten_year"] = prd
+
+    # 19. DT_15407_NN010: 육아종합지원센터 (시도+시군구 합계, 2025)
+    cc_map = {**KOSIS_NAME_TO_CODE, "경기 남부": "31", "경기 북부": "31"}
+    for row in _query("112", "DT_15407_NN010", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+        c1 = (row.get("C1_NM") or "").strip()
+        code = cc_map.get(c1)
+        val = _f(row.get("DT"))
+        if code and val is not None:
+            rec = out.setdefault(code, {})
+            rec["childcare_support_centers"] = int((rec.get("childcare_support_centers") or 0) + val)
+
     return out
 
 
