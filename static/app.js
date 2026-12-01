@@ -456,14 +456,34 @@ async function loadCorrelation() {
     return;
   }
   const d = res.data;
+  const xSel = document.getElementById("corrXSelect");
+  const xLabel = xSel ? xSel.options[xSel.selectedIndex].text : "선택 지표";
   summaryEl.textContent = `Pearson r = ${d.pearson_r?.toFixed(3)} (p=${d.pearson_p?.toFixed(3)}), Spearman ρ = ${d.spearman_r?.toFixed(3)}, 표본 수 n = ${d.n}. (${d.note})`;
+
+  const guideEl = document.getElementById("corrDetailGuide");
+  if (guideEl) {
+    const rVal = d.pearson_r ?? 0;
+    const pVal = d.pearson_p ?? 1;
+    let meaning = "";
+    if (pVal < 0.05) {
+      meaning = rVal >= 0
+        ? `통계적으로 유의한 <strong>양(+)의 상관관계</strong>가 나타나, <strong>${xLabel}</strong>이(가) 높을수록 순이동률도 높은 경향을 보입니다.`
+        : `통계적으로 유의한 <strong>음(-)의 상관관계</strong>가 나타나, <strong>${xLabel}</strong>이(가) 높을수록 순이동률은 낮은 경향을 보입니다.`;
+    } else {
+      meaning = `유의수준 5%(p &lt; 0.05) 기준으로 <strong>${xLabel}</strong> 단일 지표만으로는 총인구 순이동률과 뚜렷한 직선형 상관관계가 확인되지 않습니다 (여러 정주·고용·주거 요인이 복합 작용).`;
+    }
+    guideEl.innerHTML = `
+      <div><strong>이 그래프가 말하는 내용:</strong> 점들이 오른쪽 위로 향하면 양(+)의 관계, 오른쪽 아래로 향하면 음(-)의 관계입니다. 현재 <strong>${xLabel}</strong> 기준 ${meaning}</div>
+      <div style="margin-top:4px;"><strong>가로축(X축 · 열):</strong> ${xLabel} &nbsp;|&nbsp; <strong>세로축(Y축 · 행):</strong> 총인구 순이동률(‰) = (총전입 − 총전출) ÷ 총인구 × 1,000 (0 이상이면 순유입, 0 미만이면 순유출) &nbsp;|&nbsp; <strong>각 점:</strong> 전국 17개 시·도 각각 1개</div>
+    `;
+  }
 
   destroyChart("correlation");
   APP.charts.correlation = new Chart(document.getElementById("chartCorrelation"), {
     type: "scatter",
     data: {
       datasets: [{
-        label: "지역별 분포",
+        label: "지역별 분포 (17개 시도)",
         data: d.points.map((p) => ({ x: p.x, y: p.y, label: p.region_name })),
         backgroundColor: "#1b365d",
       }],
@@ -471,10 +491,14 @@ async function loadCorrelation() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      scales: {
+        x: { title: { display: true, text: `가로축(X): ${xLabel}` } },
+        y: { title: { display: true, text: "세로축(Y): 총인구 순이동률 (‰)" } },
+      },
       plugins: {
         tooltip: {
           callbacks: {
-            label: (ctx) => `${ctx.raw.label}: (${ctx.raw.x}, ${ctx.raw.y})`,
+            label: (ctx) => `${ctx.raw.label}: (${ctx.raw.x}, ${ctx.raw.y}‰)`,
           },
         },
       },
