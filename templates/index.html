@@ -192,6 +192,31 @@
       </div>
 
       <div id="compareCardsGrid" class="cards-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>7개 분야별 상대점수 계산 방법 (T-점수 표준화)</h3>
+          <span class="badge-note">전국 평균 = 50점 · 표준편차 = 15점</span>
+        </div>
+        <p class="muted-note">
+          극단값(이상치)이 나머지 지역 점수를 왜곡하는 단순 Min-Max 대신, 경영통계 표준점수(<strong>Z-점수</strong>) 기반 <strong>T-점수 = 50 + 15 × Z</strong> (10~95점 범위 제한)를 사용합니다.
+          긍정 지표(+)는 평균보다 높을수록, 부정 지표(-)는 평균보다 낮을수록 높은 점수를 받으며, 각 분야 점수는 소속 지표들의 산술평균입니다.
+        </p>
+        <div class="table-wrap" style="margin-top: 10px;">
+          <table class="data-table">
+            <thead><tr><th>분야</th><th>반영 지표 및 방향성 (+ 높을수록 유리 / - 낮을수록 유리)</th><th>원천 데이터</th></tr></thead>
+            <tbody>
+              <tr><td><strong>주거</strong></td><td>신혼부부 주택 소유율(+), 3억 이하 주택 비중(+), 1.5억 이하 비중(+), 15~24년 소유율 변화(+), 대표 아파트 전세 중위가격(-)</td><td>KOSIS · 국토교통부 · 한국부동산원</td></tr>
+              <tr><td><strong>육아</strong></td><td>신혼부부 평균 출생아 수(+), 3인 이상 가구 비율(+), 초기(1~3년차) 신혼부부 비중(+)</td><td>KOSIS</td></tr>
+              <tr><td><strong>교육</strong></td><td>교원 1인당 학생 수(-), 초·중·고 학교 총수(+), 학령인구 1만명당 학교 수(+)</td><td>KOSIS · 나이스(NEIS)</td></tr>
+              <tr><td><strong>의료</strong></td><td>아동 1만명당 소아과(+), 인구 10만명당 산부인과(+), 10만명당 종합병원(+), 상급종합병원 수(+), 소아과 총수(+)</td><td>건강보험심사평가원(HIRA)</td></tr>
+              <tr><td><strong>경제</strong></td><td>신혼부부 소득 중앙값(+), 소득 평균(+), 맞벌이 비율(+), 19~24년 소득증가율(+), 청년 인구 비중(+)</td><td>KOSIS</td></tr>
+              <tr><td><strong>생활</strong></td><td>인구 천명당 도시공원 조성면적(+)</td><td>KOSIS</td></tr>
+              <tr><td><strong>안전</strong></td><td>아동 1만명당 어린이 교통사고(-), 자동차 천대당 교통사고(-)</td><td>KOSIS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 3: 맞춤형 지역 추천 ==================== -->

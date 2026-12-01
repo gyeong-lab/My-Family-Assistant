@@ -718,7 +718,12 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     raw_molit = json.load(open(molit_cache_path, encoding="utf-8")) if os.path.exists(molit_cache_path) else {}
     kosis_dom_map = json.load(open(kosis_dom_path, encoding="utf-8")) if os.path.exists(kosis_dom_path) else {}
     neis_map = json.load(open(neis_path, encoding="utf-8")) if os.path.exists(neis_path) else {}
-    hira_map = {API_TO_KOSIS.get(k, k): v for k, v in raw_hira.items()}
+    hira_map = {
+        API_TO_KOSIS.get(k, k): (
+            {} if (v.get("pediatrics_count") == 0 and v.get("obgyn_count") == 0 and v.get("general_hosp_count") == 0) else v
+        )
+        for k, v in raw_hira.items()
+    }
     molit_map = {API_TO_KOSIS.get(k, k): v for k, v in raw_molit.items()}
 
     regions: List[Dict[str, Any]] = []

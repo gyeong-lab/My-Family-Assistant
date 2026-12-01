@@ -342,12 +342,14 @@ def normalize_metrics_across_regions(
     all_regions: List[Dict[str, Any]]
 ) -> Tuple[Dict[str, Dict[str, Optional[float]]], Dict[str, Dict[str, Any]]]:
     """
-    고정된 전체 지역 집합(all_regions)을 기준으로 모든 지표의 최소-최대 정규화 점수(0~100)를 계산합니다.
-    - 긍정 지표: (x - min) / (max - min) * 100
-    - 부정 지표: (max - x) / (max - min) * 100
-    - max == min 인 경우 중립 점수 50.0 부여 및 discriminative=False 표시
+    고정된 전체 지역 집합(all_regions)을 기준으로 Z-점수 기반 T-점수 표준화(평균 50, 표준편차 15, 10~95점 클리핑)를 수행합니다.
+    - 극단값(이상치)이 나머지 지역 점수를 0~10점으로 짓누르는 단순 Min-Max 왜곡을 방지합니다.
+    - 긍정 지표: Z = (x - mean) / std
+    - 부정 지표: Z = (mean - x) / std
+    - T = clip(50 + 15 * Z, 10, 95)
+    - max == min (std == 0) 인 경우 중립 점수 50.0 부여 및 discriminative=False 표시
     """
-    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 최소-최대 정규화 수행")
+    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 T-점수(50+15Z) 표준화 수행")
     metric_bounds: Dict[str, Dict[str, Any]] = {}
     normalized_by_region: Dict[str, Dict[str, Optional[float]]] = {
         r["region_code"]: {} for r in all_regions
@@ -358,16 +360,20 @@ def normalize_metrics_across_regions(
             vals = [safe_float(r.get(key)) for r in all_regions]
             valid = [v for v in vals if v is not None]
             if not valid:
-                metric_bounds[key] = {"min": None, "max": None, "count": 0, "discriminative": False, "label": label}
+                metric_bounds[key] = {"min": None, "max": None, "mean": None, "std": None, "count": 0, "discriminative": False, "label": label}
                 for r in all_regions:
                     normalized_by_region[r["region_code"]][key] = None
                 continue
 
             vmin, vmax = min(valid), max(valid)
-            discriminative = (vmax > vmin)
+            mean_v = float(np.mean(valid))
+            std_v = float(np.std(valid, ddof=1)) if len(valid) > 1 else 0.0
+            discriminative = (vmax > vmin) and (std_v > 1e-12)
             metric_bounds[key] = {
                 "min": vmin,
                 "max": vmax,
+                "mean": round(mean_v, 3),
+                "std": round(std_v, 3),
                 "count": len(valid),
                 "discriminative": discriminative,
                 "is_positive": is_positive,
@@ -381,11 +387,9 @@ def normalize_metrics_across_regions(
                 elif not discriminative:
                     normalized_by_region[r["region_code"]][key] = 50.0
                 else:
-                    if is_positive:
-                        score = (v - vmin) / (vmax - vmin) * 100.0
-                    else:
-                        score = (vmax - v) / (vmax - vmin) * 100.0
-                    normalized_by_region[r["region_code"]][key] = max(0.0, min(100.0, score))
+                    z = (v - mean_v) / std_v if is_positive else (mean_v - v) / std_v
+                    score = max(10.0, min(95.0, 50.0 + 15.0 * z))
+                    normalized_by_region[r["region_code"]][key] = round(score, 2)
 
     return normalized_by_region, metric_bounds
 
