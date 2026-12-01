@@ -202,8 +202,19 @@ def api_region_compare():
             "weaknesses": weaknesses,
         })
 
+    calc_logs = [
+        f"[1. 표준화] 전국 {len(APP_STATE['regions'])}개 시도 고정 기준 T-점수(50+12Z, 15~90점) 산출 완료",
+    ]
+    for item in compared:
+        ds_str = ", ".join(
+            f"{analysis.DOMAIN_LABELS[d]}={round(item['domain_scores'][d],1)}"
+            for d in analysis.DOMAIN_METRICS.keys()
+            if item["domain_scores"].get(d) is not None
+        )
+        calc_logs.append(f"[2. {item['region_name']}] 충족률 {item['data_coverage_pct']}% | {ds_str}")
+
     logger.info(f"[RESPONSE] 지역 비교 완료: {len(compared)}개 지역")
-    return api_response(True, {"compared": compared, "metric_bounds": bounds})
+    return api_response(True, {"compared": compared, "metric_bounds": bounds, "calc_logs": calc_logs})
 
 
 @app.route("/api/region/recommend", methods=["POST"])

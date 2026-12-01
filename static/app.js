@@ -501,6 +501,7 @@ async function runRegionCompare() {
   renderScoreAudit(compared);
   renderCompareTable(compared);
   renderCompareCards(compared);
+  appendCalcLogs("지역 비교", res.data.calc_logs || []);
 }
 
 function renderScoreAudit(compared) {
@@ -739,6 +740,7 @@ async function runRecommendation() {
   const data = res.data;
   APP.lastRecommendResult = data;
   renderRecommendResults(data);
+  appendCalcLogs("맞춤형 추천", data.calc_logs || []);
 
   if (APP.previousRecommendInput) {
     const sensRes = await fetchJson("/api/sensitivity", {
@@ -889,6 +891,17 @@ function showBanner(id, msg) {
 
 function hideBanner(id) {
   document.getElementById(id).classList.add("hidden");
+}
+
+function appendCalcLogs(tag, logs) {
+  if (!logs || !logs.length) return;
+  const ts = new Date().toLocaleTimeString();
+  const block = `[${ts}] === ${tag} ===\n` + logs.join("\n");
+  console.log(block);
+  const el = document.getElementById("calcLogOutput");
+  if (el) {
+    el.textContent = block + (el.textContent.startsWith("[") ? "\n\n" + el.textContent : "");
+  }
 }
 
 // ==================== AI 질문봇 ====================

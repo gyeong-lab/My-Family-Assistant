@@ -668,6 +668,20 @@ def recommend_regions(
         f"예산미충족={len(results_unmet)}개, 데이터부족={len(results_insufficient)}개"
     )
 
+    calc_logs = [
+        f"[1. 가중치 정규화] 자녀수={child_count}명 반영 -> "
+        + ", ".join(f"{DOMAIN_LABELS[k]} {round(v*100,1)}%" for k, v in norm_weights.items()),
+        f"[2. 표준화] 전국 {len(all_regions)}개 시도 고정 기준 T-점수(50+12Z, 15~90점) 산출 완료",
+        f"[3. 예산·부담률 필터] 주거형태={housing_mode}, 예산충족={len(results_met)}개, 예산초과={len(results_unmet)}개, 데이터부족={len(results_insufficient)}개",
+    ]
+    for item in results_met[:5]:
+        contribs = ", ".join(
+            f"{DOMAIN_LABELS[d]}={item['weighted_contributions'][d]}"
+            for d in DOMAIN_METRICS.keys()
+            if item["weighted_contributions"].get(d) is not None
+        )
+        calc_logs.append(f"[4. TOP {item['rank']} {item['region_name']}] 최종 {item['final_score']}점 ({contribs})")
+
     return sanitize_for_json({
         "normalized_weights": {k: round(v * 100, 1) for k, v in norm_weights.items()},
         "recommended": results_met,
@@ -675,6 +689,7 @@ def recommend_regions(
         "budget_unmet": results_unmet,
         "insufficient_data": results_insufficient,
         "metric_bounds": bounds,
+        "calc_logs": calc_logs,
         "disclaimer": (
             "추천 점수는 사용자의 가중치와 확보된 공식 공공데이터를 기반으로 산출한 상대적 비교 지표이며, "
             "실제 삶의 만족도나 이주 성공 확률을 의미하지 않습니다."
