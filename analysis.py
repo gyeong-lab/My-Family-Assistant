@@ -320,9 +320,6 @@ def analyze_housing_budget(
             if max_wolse_deposit_man is not None or max_wolse_monthly_man is not None:
                 budget_met = dep_ok and mon_ok
 
-    if max_loan_man is not None and needed_loan_man > max_loan_man:
-        budget_met = False
-
     burden_ratio_pct = None
     if expected_monthly_cost_man is not None and monthly_income_man > 0:
         burden_ratio_pct = (expected_monthly_cost_man / monthly_income_man) * 100.0
