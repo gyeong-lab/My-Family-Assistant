@@ -421,48 +421,79 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     if not isinstance(sr, list) or not sr:
         return {"used": True, "keyword": keyword, "found": False, "rows": []}
 
-    # 3. Try top 3 candidate tables for 17-sido or national rows
-    for cand in sr[:3]:
+    # 3. Rank candidate tables by recency & sido-level relevance, skip unrelated foreign/North Korea tables
+    def _score_cand(c: Dict[str, Any]) -> Tuple[int, str]:
+        nm = str(c.get("TBL_NM") or "")
+        end_p = str(c.get("END_PRD_DE") or "")
+        if any(bad in nm for bad in ("북한", "세계", "OECD", "아시아", "유럽", "미국", "일본", "중국")):
+            return (-100, end_p)
+        sc = 0
+        if keyword in nm:
+            sc += 5
+        if any(k in nm for k in ("시도", "지역별", "시·도")):
+            sc += 4
+        if end_p >= "2024":
+            sc += 3
+        elif end_p >= "2022":
+            sc += 1
+        return (sc, end_p)
+
+    ranked_cands = sorted(sr[:12], key=_score_cand, reverse=True)
+    mentioned_regions = [name for name in api_fetcher.KOSIS_NAME_TO_CODE.keys() if name in question or (len(name) >= 2 and name[:2] in question)]
+
+    for cand in ranked_cands[:4]:
+        if _score_cand(cand)[0] < 0:
+            continue
         org_id = cand.get("ORG_ID")
         tbl_id = cand.get("TBL_ID")
         tbl_nm = cand.get("TBL_NM")
         end_prd = str(cand.get("END_PRD_DE") or "2025")
         if not org_id or not tbl_id:
             continue
-        for objs in ({"objL1": "ALL", "objL2": ""}, {"objL1": "ALL", "objL2": "ALL"}):
-            try:
-                pr = http_requests.get(
-                    "https://kosis.kr/openapi/Param/statisticsParameterData.do",
-                    params={
-                        "method": "getList",
-                        "apiKey": kosis_key,
-                        "itmId": "ALL",
-                        "format": "json",
-                        "jsonVD": "Y",
-                        "prdSe": "Y",
-                        "startPrdDe": end_prd,
-                        "endPrdDe": end_prd,
-                        "orgId": org_id,
-                        "tblId": tbl_id,
-                        **objs,
-                    },
-                    timeout=12,
-                ).json()
-            except Exception:
-                continue
-            if isinstance(pr, list) and pr:
+        for prd_se in ("Y", "M", "Q"):
+            got_list = None
+            for objs in ({"objL1": "ALL", "objL2": ""}, {"objL1": "ALL", "objL2": "ALL"}):
+                try:
+                    pr = http_requests.get(
+                        "https://kosis.kr/openapi/Param/statisticsParameterData.do",
+                        params={
+                            "method": "getList",
+                            "apiKey": kosis_key,
+                            "itmId": "ALL",
+                            "format": "json",
+                            "jsonVD": "Y",
+                            "prdSe": prd_se,
+                            "startPrdDe": end_prd,
+                            "endPrdDe": end_prd,
+                            "orgId": org_id,
+                            "tblId": tbl_id,
+                            **objs,
+                        },
+                        timeout=12,
+                    ).json()
+                except Exception:
+                    continue
+                if isinstance(pr, list) and pr:
+                    got_list = pr
+                    break
+            if got_list:
                 compact = []
-                for row in pr:
+                for row in got_list:
                     c1 = (row.get("C1_NM") or "").strip()
-                    if c1 in api_fetcher.KOSIS_NAME_TO_CODE or c1 in ("전국", "전체", "계"):
+                    c2 = (row.get("C2_NM") or "").strip()
+                    if c1 in api_fetcher.KOSIS_NAME_TO_CODE or c1 in ("전국", "전체", "계") or c2 in api_fetcher.KOSIS_NAME_TO_CODE:
                         compact.append({
-                            "지역": c1,
-                            "구분": (row.get("C2_NM") or "").strip(),
+                            "지역": c1 if c1 in api_fetcher.KOSIS_NAME_TO_CODE or c1 in ("전국", "전체", "계") else c2,
+                            "구분": c2 if c1 in api_fetcher.KOSIS_NAME_TO_CODE or c1 in ("전국", "전체", "계") else c1,
                             "항목": (row.get("ITM_NM") or "").strip(),
                             "단위": (row.get("UNIT_NM") or "").strip(),
                             "시점": row.get("PRD_DE"),
                             "값": row.get("DT"),
                         })
+                if mentioned_regions and compact:
+                    prioritized = [r for r in compact if any(m in r["지역"] for m in mentioned_regions) or r["지역"] in ("전국", "전체")]
+                    if prioritized:
+                        compact = prioritized
                 if not compact:
                     compact = [
                         {
@@ -473,14 +504,14 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
                             "시점": row.get("PRD_DE"),
                             "값": row.get("DT"),
                         }
-                        for row in pr[:30]
+                        for row in got_list[:35]
                     ]
                 return {
                     "used": True,
                     "keyword": keyword,
                     "found": True,
                     "source": f"KOSIS {org_id}/{tbl_id} ({tbl_nm}, {end_prd})",
-                    "rows": compact[:45],
+                    "rows": compact[:50],
                 }
     return {"used": True, "keyword": keyword, "found": False, "rows": []}
 
