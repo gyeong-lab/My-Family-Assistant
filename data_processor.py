@@ -907,6 +907,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "special_students_per_teacher": safe_div(sp25.get("students"), sp25.get("teachers"), 1.0),
             "students_per_class": kosis_red_map.get("students_per_class", {}).get(code, {}).get("val"),
             "academies_per_1k": kosis_ext_map.get(code, {}).get("academies_per_1k"),
+            "academies_per_1k_students": safe_div(kosis_ext_map.get(code, {}).get("academy_count"), school_pop, 1000.0),
             "academy_count": kosis_ext_map.get(code, {}).get("academy_count"),
             "private_edu_participation_pct": kosis_ext_map.get(code, {}).get("private_edu_participation_pct"),
             "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 1000.0),

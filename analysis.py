@@ -39,9 +39,8 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     ],
     "education": [
         ("schools_per_1k_students", "학령인구 1,000명당 초·중·고 학교 수(개)", True),
-        ("elementary_schools_per_1k_students", "[초] 학령인구 1,000명당 초등학교 수(개)", True),
         ("students_per_class", "학급당 학생 수(명)", False),
-        ("academies_per_1k", "인구 천명당 사설학원 수(개)", True),
+        ("academies_per_1k_students", "학령인구 1,000명당 사설학원 수(개)", True),
         ("private_edu_participation_pct", "초·중·고 사교육 참여율(%)", True),
     ],
     "medical": [
@@ -77,7 +76,7 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "childcare_centers_per_10k_infants": {"raw_name": "육아종합지원센터(시도+시군구) ÷ 영유아(0~5세)×10,000", "source": "교육부·보건복지부 KOSIS (112/DT_15407_NN010)", "year": "2025", "unit": "개/만명"},
     "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
     "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
-    "academies_per_1k": {"raw_name": "인구 천명당 사설학원수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21191)", "year": "2025", "unit": "개/천명"},
+    "academies_per_1k_students": {"raw_name": "사설학원 수 ÷ 학령인구(6~17세)×1,000", "source": "국가데이터처 KOSIS (101/DT_1YL21191)", "year": "2025", "unit": "개/천명"},
     "private_edu_participation_pct": {"raw_name": "학교급 및 시도별 사교육 참여율(평균)", "source": "국가데이터처 KOSIS (101/DT_1PE107)", "year": "2025", "unit": "%"},
     "beds_per_1k": {"raw_name": "인구 천명당 의료기관병상수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20971)", "year": "2025", "unit": "병상/천명"},
     "clinics_per_10k": {"raw_name": "시도별 전체 의원 수 ÷ 총인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
