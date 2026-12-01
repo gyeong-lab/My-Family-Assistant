@@ -20,6 +20,8 @@ SAMPLE_TEST_REGIONS = [
         "region_name": "테스트지역A",
         "apt_sale_median_man": 40000,
         "apt_jeonse_median_man": 25000,
+        "reb_total_jeonse_man": 20000,
+        "reb_total_wolse_man": 70,
         "apt_monthly_rent_man": 90,
         "apt_wolse_deposit_man": 3000,
         "newlywed_homeownership_pct": 45.0,
@@ -42,6 +44,8 @@ SAMPLE_TEST_REGIONS = [
         "region_name": "테스트지역B",
         "apt_sale_median_man": 70000,
         "apt_jeonse_median_man": 45000,
+        "reb_total_jeonse_man": 40000,
+        "reb_total_wolse_man": 120,
         "apt_monthly_rent_man": 140,
         "apt_wolse_deposit_man": 5000,
         "newlywed_homeownership_pct": 35.0,
@@ -126,8 +130,8 @@ def test_budget_filtering_and_max_eq_min():
     # max == min 인 경우 중립점수 50점 처리 확인
     same_regions = [dict(SAMPLE_TEST_REGIONS[0], region_code="S1"), dict(SAMPLE_TEST_REGIONS[0], region_code="S2")]
     norm_map, bounds = analysis.normalize_metrics_across_regions(same_regions)
-    assert bounds["apt_jeonse_median_man"]["discriminative"] is False
-    assert norm_map["S1"]["apt_jeonse_median_man"] == 50.0
+    assert bounds["reb_total_jeonse_man"]["discriminative"] is False
+    assert norm_map["S1"]["reb_total_jeonse_man"] == 50.0
 
     # 예산 30,000만원 전세 시 R2(45,000만원)는 budget_unmet으로 분리되어야 함
     res = analysis.recommend_regions(

@@ -637,7 +637,9 @@ function renderCompareTable(compared) {
   const head = `<tr><th>비교 지표</th>${compared.map((c) => `<th>${c.region_name}</th>`).join("")}</tr>`;
   const rowsSpec = [
     ["데이터 충족률(%)", (c) => fmtNum(c.data_coverage_pct, "%")],
-    ["[주거] 아파트 전세 중위가격", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
+    ["[주거] 주택종합 평균 전세가격", (c) => fmtNum(c.raw.reb_total_jeonse_man, "만원")],
+    ["[주거] 주택종합 평균 월세가격", (c) => fmtNum(c.raw.reb_total_wolse_man, "만원")],
+    ["[주거] 아파트 전세 중위가격(참고)", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
     ["[주거] 3억원 이하 주택 비중", (c) => fmtNum(c.raw.housing_asset_under_300m_pct, "%")],
     ["[육아] 영유아 천명당 어린이집 수", (c) => fmtNum(c.raw.daycare_per_1k_infants, "개")],
     ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],

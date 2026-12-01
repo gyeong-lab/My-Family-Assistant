@@ -27,7 +27,8 @@ logger = logging.getLogger("my_family_assistant.analysis")
 # - 17개 시도 공통 데이터가 확보된 지표만 포함 (결측치 임의 대체 금지)
 DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     "housing": [
-        ("apt_jeonse_median_man", "아파트 전세보증금 중위가격(만원)", False),
+        ("reb_total_jeonse_man", "주택종합 평균 전세가격(만원)", False),
+        ("reb_total_wolse_man", "주택종합 평균 월세가격(만원)", False),
         ("housing_asset_under_300m_pct", "예산(3억원 이하) 충족 가능 주택 비중(%)", True),
     ],
     "childcare": [
@@ -56,6 +57,8 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
 }
 
 METRIC_METADATA: Dict[str, Dict[str, str]] = {
+    "reb_total_jeonse_man": {"raw_name": "주택종합 월평균 전세가격(시도)", "source": "한국부동산원 R-ONE", "year": "2026.10", "unit": "만원"},
+    "reb_total_wolse_man": {"raw_name": "주택종합 월평균 월세가격(시도)", "source": "한국부동산원 R-ONE", "year": "2026.10", "unit": "만원"},
     "apt_jeonse_median_man": {"raw_name": "아파트 전월세 실거래가 / 전세 실거래 중위가격", "source": "국토교통부 OpenAPI · 한국부동산원(408/DT_KAB_11672_S26)", "year": "2025~2026", "unit": "만원"},
     "housing_asset_under_300m_pct": {"raw_name": "7년이내 신혼부부 주택자산 가액별 분포(3억원 이하 비중)", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "%"},
     "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951 · 112/DT_15407_NN003)", "year": "2025", "unit": "개/천명"},
