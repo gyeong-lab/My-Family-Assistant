@@ -293,7 +293,7 @@ function renderTab1SummaryTable(regions) {
     <table class="data-table">
       <thead>
         <tr>
-          <th>시도</th><th>총인구</th><th>청년비중</th><th>순이동(2025)</th><th>순이동률</th>
+          <th>시도</th><th>총인구</th><th>청년비중</th><th>총전입(2025)</th><th>총전출(2025)</th><th>순이동(2025)</th><th>순이동률</th>
           <th>신혼부부수</th><th>소득중앙값</th><th>주택소유율</th><th>대표전세중앙값</th>
           <th>소아과수</th><th>교원1인당학생</th><th>도시공원(천명당)</th><th>어린이사고(만명당)</th>
         </tr>
@@ -304,6 +304,8 @@ function renderTab1SummaryTable(regions) {
             <td><strong>${r.region_name}</strong></td>
             <td>${fmtNum(r.total_population, "명")}</td>
             <td>${fmtNum(r.youth_pop_ratio, "%")}</td>
+            <td>${fmtNum(r.total_inflow, "명")}</td>
+            <td>${fmtNum(r.total_outflow, "명")}</td>
             <td>${fmtNum(r.total_net_migration, "명")}</td>
             <td>${fmtNum(r.total_net_migration_rate, "‰")}</td>
             <td>${fmtNum(r.newlywed_couples, "쌍")}</td>
