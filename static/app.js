@@ -535,19 +535,89 @@ async function loadCorrelation() {
     `;
   }
 
+  const shortRegionName = (nm) => {
+    const map = {
+      "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천",
+      "광주광역시": "광주", "대전광역시": "대전", "울산광역시": "울산", "세종특별자치시": "세종",
+      "경기도": "경기", "강원특별자치도": "강원", "충청북도": "충북", "충청남도": "충남",
+      "전북특별자치도": "전북", "전라남도": "전남", "경상북도": "경북", "경상남도": "경남",
+      "제주특별자치도": "제주",
+    };
+    return map[nm] || nm;
+  };
+  const inflowPts = d.points.filter((p) => p.x >= 0).map((p) => ({ x: p.x, y: p.y, label: p.region_name, shortLabel: shortRegionName(p.region_name) }));
+  const outflowPts = d.points.filter((p) => p.x < 0).map((p) => ({ x: p.x, y: p.y, label: p.region_name, shortLabel: shortRegionName(p.region_name) }));
+
+  const scatterRegionLabelsPlugin = {
+    id: "scatterRegionLabels",
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea, scales } = chart;
+      ctx.save();
+      // 0 기준선 (순유입/순유출 경계)
+      if (scales.x && scales.x.min <= 0 && scales.x.max >= 0) {
+        const x0 = scales.x.getPixelForValue(0);
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(100, 116, 139, 0.5)";
+        ctx.lineWidth = 1.2;
+        ctx.moveTo(x0, chartArea.top);
+        ctx.lineTo(x0, chartArea.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      // 각 점 위에 지역명 라벨 표기
+      ctx.font = "600 11px 'Noto Sans KR', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      chart.data.datasets.forEach((ds, dsIdx) => {
+        const meta = chart.getDatasetMeta(dsIdx);
+        meta.data.forEach((pt, i) => {
+          const raw = ds.data[i];
+          if (!raw) return;
+          const lbl = raw.shortLabel || raw.label;
+          const x = pt.x;
+          const y = pt.y - 8;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+          const w = ctx.measureText(lbl).width + 4;
+          ctx.fillRect(x - w / 2, Math.max(chartArea.top + 1, y - 12), w, 13);
+          ctx.fillStyle = dsIdx === 0 ? "#1D4ED8" : "#BE123C";
+          ctx.fillText(lbl, x, Math.max(chartArea.top + 13, y));
+        });
+      });
+      ctx.restore();
+    },
+  };
+
   destroyChart("correlation");
   APP.charts.correlation = new Chart(document.getElementById("chartCorrelation"), {
     type: "scatter",
     data: {
-      datasets: [{
-        label: "지역별 분포 (17개 시도)",
-        data: d.points.map((p) => ({ x: p.x, y: p.y, label: p.region_name })),
-        backgroundColor: "#1b365d",
-      }],
+      datasets: [
+        {
+          label: "순유입 지역 (+)",
+          data: inflowPts,
+          backgroundColor: "#2563EB",
+          borderColor: "#ffffff",
+          borderWidth: 1.5,
+          pointRadius: 6.5,
+          pointHoverRadius: 8.5,
+        },
+        {
+          label: "순유출 지역 (-)",
+          data: outflowPts,
+          backgroundColor: "#E11D48",
+          borderColor: "#ffffff",
+          borderWidth: 1.5,
+          pointRadius: 6.5,
+          pointHoverRadius: 8.5,
+        },
+      ],
     },
+    plugins: [scatterRegionLabelsPlugin],
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: { padding: { top: 18, right: 14 } },
       scales: {
         x: { title: { display: true, text: "가로축(X): 총인구 순이동률 (‰)" } },
         y: { title: { display: true, text: `세로축(Y): ${yLabel}` } },
