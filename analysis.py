@@ -703,7 +703,7 @@ def recommend_regions(
     )
 
     calc_logs = [
-        f"[1. 가중치 정규화] 자녀수={child_count}명 반영 -> "
+        f"[1. 가중치 정규화] 자녀수={child_count}명(연령대={child_age_group}) 보정 반영 -> "
         + ", ".join(f"{DOMAIN_LABELS[k]} {round(v*100,1)}%" for k, v in norm_weights.items()),
         f"[2. 표준화] 전국 {len(all_regions)}개 시도 고정 기준 T-점수(50+12Z, 15~90점) 산출 완료",
         f"[3. 예산·부담률 필터] 주거형태={housing_mode}, 예산충족={len(results_met)}개, 예산초과={len(results_unmet)}개, 데이터부족={len(results_insufficient)}개",
