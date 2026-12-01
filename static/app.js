@@ -173,8 +173,10 @@ async function loadMapGeoJSON() {
 
     const regions = res.data?.regions || APP.regions || [];
     const regionMap = {};
+    const regionByCode = {};
     regions.forEach((r) => {
       regionMap[r.region_name] = r;
+      regionByCode[r.region_code] = r;
     });
 
     if (APP.geoLayer) APP.map.removeLayer(APP.geoLayer);
@@ -182,8 +184,9 @@ async function loadMapGeoJSON() {
     if (res.data?.geojson) {
       APP.geoLayer = L.geoJSON(res.data.geojson, {
         style: (feat) => {
-          const name = feat.properties?.name || "";
-          const reg = regionMap[name];
+          const code = feat.properties?.region_code || feat.properties?.adm_cd || "";
+          const name = feat.properties?.adm_nm || feat.properties?.name || "";
+          const reg = regionByCode[code] || regionMap[name];
           const net = reg?.total_net_migration;
           let fillColor = "#cbd5e1";
           if (net !== null && net !== undefined) {
@@ -192,12 +195,16 @@ async function loadMapGeoJSON() {
           return { color: "#ffffff", weight: 1.5, fillColor, fillOpacity: 0.65 };
         },
         onEachFeature: (feat, layer) => {
-          const name = feat.properties?.name || "지역";
-          const reg = regionMap[name];
+          const code = feat.properties?.region_code || feat.properties?.adm_cd || "";
+          const name = feat.properties?.adm_nm || feat.properties?.name || "지역";
+          const reg = regionByCode[code] || regionMap[name];
+          if (reg) {
+            layer.bindTooltip(`${reg.region_name}: 순이동 ${fmtNum(reg.total_net_migration, "명")} (${fmtNum(reg.total_net_migration_rate, "‰")})`, { sticky: true });
+          }
           layer.on("click", () => showMapDetail(reg, name));
         },
       }).addTo(APP.map);
-      console.log("[MAP] 행정구역 GeoJSON 지도 렌더링 완료");
+      console.log("[MAP] SGIS 행정구역 GeoJSON 지도 렌더링 완료");
       return;
     }
 
@@ -229,7 +236,16 @@ async function loadMapGeoJSON() {
 function showMapDetail(reg, fallbackName) {
   const detail = document.getElementById("mapSelectedDetail");
   if (reg) {
-    detail.innerHTML = `<strong>${reg.region_name}</strong> | 총 순이동: ${fmtNum(reg.total_net_migration, "명")} | 순이동률: ${fmtNum(reg.total_net_migration_rate, "‰")} | 청년(19~34세) 비중: ${fmtNum(reg.youth_pop_ratio, "%")} | 신혼부부 소득 중앙값: ${fmtNum(reg.newlywed_income_median_man, "만원")}`;
+    detail.innerHTML = `
+      <strong>${reg.region_name}</strong> |
+      순이동: ${fmtNum(reg.total_net_migration, "명")} (${fmtNum(reg.total_net_migration_rate, "‰")}) |
+      청년 비중: ${fmtNum(reg.youth_pop_ratio, "%")} |
+      신혼 소득 중앙값: ${fmtNum(reg.newlywed_income_median_man, "만원")} |
+      주택 소유율: ${fmtNum(reg.newlywed_homeownership_pct, "%")} |
+      소아과: ${fmtNum(reg.pediatrics_count, "개")} |
+      교원1인당 학생: ${fmtNum(reg.students_per_teacher, "명")} |
+      도시공원: ${fmtNum(reg.park_area_per_1k, "천㎡")}
+    `;
   } else {
     detail.textContent = `${fallbackName} (세부 통계 데이터 대기 중)`;
   }
@@ -266,6 +282,43 @@ async function loadMigrationView() {
   }
 
   renderMigrationCharts(mig, filteredRows, yearRows);
+  renderTab1SummaryTable(APP.regions);
+}
+
+function renderTab1SummaryTable(regions) {
+  const el = document.getElementById("tab1SummaryTable");
+  if (!el || !regions?.length) return;
+  const sorted = [...regions].sort((a, b) => (b.total_net_migration ?? -9e9) - (a.total_net_migration ?? -9e9));
+  el.innerHTML = `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>시도</th><th>총인구</th><th>청년비중</th><th>순이동(2025)</th><th>순이동률</th>
+          <th>신혼부부수</th><th>소득중앙값</th><th>주택소유율</th><th>대표전세중앙값</th>
+          <th>소아과수</th><th>교원1인당학생</th><th>도시공원(천명당)</th><th>어린이사고(만명당)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map((r) => `
+          <tr>
+            <td><strong>${r.region_name}</strong></td>
+            <td>${fmtNum(r.total_population, "명")}</td>
+            <td>${fmtNum(r.youth_pop_ratio, "%")}</td>
+            <td>${fmtNum(r.total_net_migration, "명")}</td>
+            <td>${fmtNum(r.total_net_migration_rate, "‰")}</td>
+            <td>${fmtNum(r.newlywed_couples, "쌍")}</td>
+            <td>${fmtNum(r.newlywed_income_median_man, "만")}</td>
+            <td>${fmtNum(r.newlywed_homeownership_pct, "%")}</td>
+            <td>${fmtNum(r.apt_jeonse_median_man, "만")}</td>
+            <td>${fmtNum(r.pediatrics_count, "개")}</td>
+            <td>${fmtNum(r.students_per_teacher, "명")}</td>
+            <td>${fmtNum(r.park_area_per_1k, "천㎡")}</td>
+            <td>${fmtNum(r.child_traffic_accidents_per_10k, "건")}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
 }
 
 function renderMigrationCharts(mig, filteredRows, allYearRows) {
