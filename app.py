@@ -336,7 +336,7 @@ def api_chat():
         f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False)}"
     )
 
-    models = ["gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash", "gemma-4-26b-a4b-it"]
+    models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-pro-latest"]
     last_err = ""
     for model_name in models:
         try:

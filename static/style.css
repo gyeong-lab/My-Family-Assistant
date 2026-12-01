@@ -386,7 +386,7 @@ body {
   white-space: pre-wrap;
 }
 .ai-msg.bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; color: #1e293b; }
-.ai-msg.user { background: var(--teal); color: #fff; align-self: flex-end; }
+.ai-msg.user { background: var(--sage); color: #fff; align-self: flex-end; }
 .ai-chat-chips {
   padding: 6px 10px;
   display: flex;
