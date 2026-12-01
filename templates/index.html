@@ -332,6 +332,28 @@
 
           <button id="btnRunRecommend" class="btn btn-primary btn-block">맞춤형 지역 추천 실행</button>
           <div id="recommendError" class="error-banner hidden"></div>
+
+          <div class="detail-strip" style="margin-top: 14px; font-size: 0.8rem; line-height: 1.5;">
+            <strong style="display:block; color: var(--navy); margin-bottom: 4px;">7개 분야별 상대점수 계산 방법 (고정 17개 시도 극단값 완화 T-점수)</strong>
+            <p class="muted-note" style="margin: 0 0 8px;">
+              단순 Min-Max(0~100) 극단값 쏠림을 완화하기 위해 전국 17개 시도 고정 기준 <strong>T-점수 = clip(50 + 12 × Z, 15, 90)</strong>를 적용합니다.
+              긍정(+)은 <code>(관측값-평균)/표준편차</code>, 부정(-)은 <code>(평균-관측값)/표준편차</code>로 산출하며 결측치는 임의 대체하지 않습니다.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table" style="font-size: 0.76rem;">
+                <thead><tr><th>분야</th><th>반영 지표 (+ 유리 / - 낮을수록 유리)</th><th>원천 데이터</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>주거</strong></td><td>주택종합 평균 전세(-), 평균 월세(-), 3억 이하 비중(+), 비노후 주택 비율(+)</td><td>한국부동산원 · KOSIS</td></tr>
+                  <tr><td><strong>육아</strong></td><td>영유아 천명당 어린이집(+), 유치원(+), 만명당 육아종합지원센터(+)</td><td>국가데이터처 KOSIS</td></tr>
+                  <tr><td><strong>교육</strong></td><td>학령인구 천명당 초중고(+), 초등학교(+), 학급당 학생(-), 사설학원(+)</td><td>나이스(NEIS) · KOSIS</td></tr>
+                  <tr><td><strong>의료</strong></td><td>인구 천명당 병상수(+), 만명당 의원(+), 아동 만명당 소아과(+)</td><td>국가데이터처 · 건보공단</td></tr>
+                  <tr><td><strong>경제</strong></td><td>비교 가능 지역별 소득(신혼부부 중앙값, +)</td><td>국가데이터처 KOSIS</td></tr>
+                  <tr><td><strong>생활</strong></td><td>도시공원(+), 도서관(+), 10분 대중교통(+), 대형소매점(+), 문화시설(+), 음식점(+)</td><td>국토교통부 · 국가데이터처</td></tr>
+                  <tr><td><strong>안전</strong></td><td>공식 지역안전등급(-), 어린이 교통사고(-), 자동차 천대당 교통사고(-)</td><td>행안부 · 국가데이터처</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </aside>
 
         <div class="recommend-results">
