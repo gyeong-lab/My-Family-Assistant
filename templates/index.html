@@ -433,7 +433,7 @@
     <div class="container footer-grid">
       <div>
         <h4>데이터 출처 및 방법론</h4>
-        <p>사용자 제공 KOSIS CSV 13종(인구이동·주민등록인구·신혼부부 다년 추이) + KOSIS OpenAPI(교원1인당 학생수·도시공원면적·어린이/자동차 교통사고) + 건강보험심사평가원(병원정보) + 국토교통부(아파트 전월세 실거래) + SGIS(행정경계 GeoJSON) 기반.</p>
+        <p>사용자 제공 KOSIS CSV 8종(인구이동·주민등록인구·신혼부부 다년 추이) + 한국부동산원 R-ONE 주택가격 CSV 12종 + KOSIS OpenAPI(병상수·의원·사설학원·노후주택·대중교통·대형소매점·문화시설·도시공원·안전등급) + 나이스(NEIS) + 국토부·심평원·SGIS 기반.</p>
       </div>
       <div>
         <h4>분석의 한계 및 유의사항</h4>
@@ -456,9 +456,11 @@
       <div class="ai-msg bot">안녕하세요! 현재 로드된 17개 시도 공공데이터와 추천 결과를 바탕으로 궁금한 점을 질문해 주세요. (추천 점수는 AI가 아닌 통계 계산식으로 산출됩니다.)</div>
     </div>
     <div class="ai-chat-chips">
-      <button type="button" class="ai-chip" data-q="전라남도가 균형형 추천 1위인 이유를 데이터 수치로 설명해줘">전남 1위 이유?</button>
-      <button type="button" class="ai-chip" data-q="서울과 경기도의 신혼부부 소득과 주택 소유율 차이는?">서울 vs 경기</button>
-      <button type="button" class="ai-chip" data-q="순이동률과 주택 소유율의 상관관계를 어떻게 해석해야 해?">상관관계 해석</button>
+      <button type="button" class="ai-chip" data-q="현재 화면의 추천 TOP 3 지역이 선정된 핵심 이유를 분야별 점수로 설명해줘">TOP 3 추천 이유?</button>
+      <button type="button" class="ai-chip" data-q="서울특별시의 7개 분야 점수와 주거·의료·경제 지표를 설명해줘">서울 점수 분석</button>
+      <button type="button" class="ai-chip" data-q="희망 주거비 부담률 상한(%)과 은행 대출 가능 금액 기준으로 예산 미충족이 어떻게 결정되나요?">부담률·대출 기준?</button>
+      <button type="button" class="ai-chip" data-q="자녀 수와 자녀 연령대(영유아·초등·청소년)에 따라 가중치가 어떻게 자동 보정되나요?">자녀 가중치 보정?</button>
+      <button type="button" class="ai-chip" data-q="7개 분야별 상대점수(T-점수 15~90점)는 어떤 원자료와 공식으로 계산되나요?">점수 계산 방식?</button>
     </div>
     <form id="aiChatForm" class="ai-chat-form">
       <input type="text" id="aiChatInput" placeholder="예: 세종시 신혼부부 소득과 주거비는 어떤가요?" autocomplete="off" />
