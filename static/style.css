@@ -91,11 +91,14 @@ body {
   top: 0;
   z-index: 1100;
 }
-.tab-nav-inner { display: flex; gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; }
+.tab-nav-inner { display: flex; justify-content: center; gap: 10px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; }
 .tab-btn {
+  flex: 1 1 0;
+  max-width: 260px;
+  text-align: center;
   border: none;
   background: transparent;
-  padding: 10px 18px;
+  padding: 10px 14px;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--muted);
