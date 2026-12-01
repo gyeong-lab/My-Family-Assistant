@@ -317,9 +317,15 @@ def analyze_housing_budget(
         else:
             affordable_tx_ratio = 100.0
 
+    over_budget_man = None
+    if expected_price_man is not None and budget_limit_man is not None and expected_price_man > budget_limit_man:
+        over_budget_man = round(expected_price_man - budget_limit_man, 0)
+
     return sanitize_for_json({
         "housing_mode": housing_mode,
         "expected_price_man": expected_price_man,
+        "budget_limit_man": budget_limit_man,
+        "over_budget_man": over_budget_man,
         "needed_loan_man": needed_loan_man,
         "expected_monthly_cost_man": expected_monthly_cost_man,
         "burden_ratio_pct": burden_ratio_pct,

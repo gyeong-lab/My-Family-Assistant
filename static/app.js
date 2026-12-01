@@ -742,12 +742,34 @@ function renderRecommendResults(data) {
   const insuff = data.insufficient_data || [];
   const unmetEl = document.getElementById("unmetRegionsContainer");
   unmetEl.innerHTML = `
-    <p class="muted-note">예산 미충족: ${unmet.length}개 지역 | 데이터 부족: ${insuff.length}개 지역</p>
+    <p class="muted-note">예산 미충족: ${unmet.length}개 지역 | 데이터 부족: ${insuff.length}개 지역 (※ 대표 시군구 중위가격 기준 초과이며, 하위 가격대 비중이 있는 지역은 세부 시군구·평형 조정 시 진입 가능합니다.)</p>
     <div class="table-wrap"><table class="data-table">
-      <thead><tr><th>지역</th><th>구분</th><th>종합점수</th><th>대표 주거비(만원)</th><th>데이터 충족률</th></tr></thead>
+      <thead><tr><th>지역</th><th>구분</th><th>종합점수</th><th>대표 주거비</th><th>예산 초과분</th><th>예상 월 부담률</th><th>진입 여지(3억이하 등)</th><th>데이터 충족률</th></tr></thead>
       <tbody>
-        ${unmet.map((r) => `<tr><td>${r.region_name}</td><td>예산 초과</td><td>${fmtNum(r.final_score, "점")}</td><td>${fmtNum(r.budget?.expected_price_man, "만원")}</td><td>${r.data_coverage_pct}%</td></tr>`).join("")}
-        ${insuff.map((r) => `<tr><td>${r.region_name}</td><td>데이터 부족</td><td>${fmtNum(r.final_score, "점")}</td><td>${fmtNum(r.budget?.expected_price_man, "만원")}</td><td>${r.data_coverage_pct}%</td></tr>`).join("")}
+        ${unmet.map((r) => `
+          <tr>
+            <td><strong>${r.region_name}</strong></td>
+            <td>예산 초과</td>
+            <td>${fmtNum(r.final_score, "점")}</td>
+            <td>${fmtNum(r.budget?.expected_price_man, "만원")}</td>
+            <td>${r.budget?.over_budget_man != null ? `+${fmtNum(r.budget.over_budget_man, "만원")}` : "부담률 초과"}</td>
+            <td>${fmtNum(r.budget?.burden_ratio_pct, "%")}</td>
+            <td>${fmtNum(r.budget?.affordable_tx_ratio, "%")}</td>
+            <td>${r.data_coverage_pct}%</td>
+          </tr>
+        `).join("")}
+        ${insuff.map((r) => `
+          <tr>
+            <td><strong>${r.region_name}</strong></td>
+            <td>데이터 부족</td>
+            <td>${fmtNum(r.final_score, "점")}</td>
+            <td>${fmtNum(r.budget?.expected_price_man, "만원")}</td>
+            <td>-</td>
+            <td>${fmtNum(r.budget?.burden_ratio_pct, "%")}</td>
+            <td>${fmtNum(r.budget?.affordable_tx_ratio, "%")}</td>
+            <td>${r.data_coverage_pct}%</td>
+          </tr>
+        `).join("")}
       </tbody>
     </table></div>
   `;
