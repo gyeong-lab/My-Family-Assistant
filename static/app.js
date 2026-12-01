@@ -667,7 +667,35 @@ function renderCompareRegionPool() {
       hideBanner("compareError");
       renderCompareRegionPool();
     });
+    if (chip.classList.contains("selected")) {
+      chip.addEventListener("mouseenter", () => highlightCompareRadar(chip.textContent.trim()));
+      chip.addEventListener("mouseleave", () => highlightCompareRadar(null));
+    }
   });
+}
+
+function highlightCompareRadar(targetLabelOrIdx, chart = APP.charts.compareRadar) {
+  if (!chart || !chart.data?.datasets?.length) return;
+  const datasets = chart.data.datasets;
+  datasets.forEach((ds, idx) => {
+    const col = ds._baseColor || PALETTE[idx % PALETTE.length];
+    ds._baseColor = col;
+    if (targetLabelOrIdx === null || targetLabelOrIdx === undefined) {
+      ds.borderColor = col;
+      ds.backgroundColor = col + "1F";
+      ds.borderWidth = 2.8;
+      ds.pointRadius = 4.5;
+      ds.pointBackgroundColor = col;
+    } else {
+      const isMatch = typeof targetLabelOrIdx === "number" ? idx === targetLabelOrIdx : ds.label === targetLabelOrIdx;
+      ds.borderColor = isMatch ? col : col + "33";
+      ds.backgroundColor = isMatch ? col + "4D" : col + "08";
+      ds.borderWidth = isMatch ? 4.5 : 1.2;
+      ds.pointRadius = isMatch ? 6.5 : 2;
+      ds.pointBackgroundColor = isMatch ? col : col + "44";
+    }
+  });
+  chart.update("none");
 }
 
 async function runRegionCompare() {
@@ -769,6 +797,18 @@ function renderCompareCharts(compared) {
           max: 100,
           ticks: { stepSize: 20, backdropColor: "rgba(255,255,255,0.85)" },
           pointLabels: { font: { size: 12, weight: "600" }, color: "#1e293b" },
+        },
+      },
+      plugins: {
+        legend: {
+          onHover: (e, legendItem, legend) => {
+            if (e?.native?.target) e.native.target.style.cursor = "pointer";
+            highlightCompareRadar(legendItem.datasetIndex, legend?.chart);
+          },
+          onLeave: (e, _legendItem, legend) => {
+            if (e?.native?.target) e.native.target.style.cursor = "default";
+            highlightCompareRadar(null, legend?.chart);
+          },
         },
       },
     },
@@ -1048,6 +1088,18 @@ function renderRecommendResults(data) {
           max: 100,
           ticks: { stepSize: 20, backdropColor: "rgba(255,255,255,0.85)" },
           pointLabels: { font: { size: 12, weight: "600" }, color: "#1e293b" },
+        },
+      },
+      plugins: {
+        legend: {
+          onHover: (e, legendItem, legend) => {
+            if (e?.native?.target) e.native.target.style.cursor = "pointer";
+            highlightCompareRadar(legendItem.datasetIndex, legend?.chart);
+          },
+          onLeave: (e, _legendItem, legend) => {
+            if (e?.native?.target) e.native.target.style.cursor = "default";
+            highlightCompareRadar(null, legend?.chart);
+          },
         },
       },
     },
