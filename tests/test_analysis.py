@@ -126,8 +126,8 @@ def test_budget_filtering_and_max_eq_min():
     # max == min 인 경우 중립점수 50점 처리 확인
     same_regions = [dict(SAMPLE_TEST_REGIONS[0], region_code="S1"), dict(SAMPLE_TEST_REGIONS[0], region_code="S2")]
     norm_map, bounds = analysis.normalize_metrics_across_regions(same_regions)
-    assert bounds["newlywed_homeownership_pct"]["discriminative"] is False
-    assert norm_map["S1"]["newlywed_homeownership_pct"] == 50.0
+    assert bounds["apt_jeonse_median_man"]["discriminative"] is False
+    assert norm_map["S1"]["apt_jeonse_median_man"] == 50.0
 
     # 예산 30,000만원 전세 시 R2(45,000만원)는 budget_unmet으로 분리되어야 함
     res = analysis.recommend_regions(

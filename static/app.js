@@ -493,8 +493,57 @@ async function runRegionCompare() {
   hideBanner("compareError");
   const compared = res.data.compared || [];
   renderCompareCharts(compared);
+  renderScoreAudit(compared);
   renderCompareTable(compared);
   renderCompareCards(compared);
+}
+
+function renderScoreAudit(compared) {
+  const el = document.getElementById("scoreAuditContainer");
+  if (!el) return;
+  if (!compared?.length) {
+    el.innerHTML = `<p class="muted-note">비교할 지역이 없습니다.</p>`;
+    return;
+  }
+  const btn = document.getElementById("btnToggleScoreAudit");
+  if (btn && !btn.dataset.bound) {
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", () => el.classList.toggle("hidden"));
+  }
+  el.innerHTML = compared.map((c) => `
+    <div style="margin-bottom: 18px;">
+      <h4 style="margin: 8px 0; color: var(--navy);">${c.region_name} (데이터 충족률: ${c.data_coverage_pct}%)</h4>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>분야</th><th>세부지표(원자료 명칭)</th><th>공식 출처</th><th>기준연도</th>
+            <th>관측값</th><th>방향</th><th>기준지역</th><th>최솟값~최댓값</th>
+            <th>정규화 점수</th><th>세부가중치</th><th>분야 최종점수</th><th>상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(c.score_breakdown || []).map((dom) =>
+            (dom.metrics || []).map((m, idx) => `
+              <tr>
+                ${idx === 0 ? `<td rowspan="${dom.metrics.length}"><strong>${dom.domain_label}</strong></td>` : ""}
+                <td>${m.label}<br><span class="muted-note">${m.raw_name}</span></td>
+                <td>${m.source}</td>
+                <td>${m.year}</td>
+                <td>${m.observed_value != null ? `${m.observed_value.toLocaleString()} ${m.unit}` : "-"}</td>
+                <td>${m.direction_label}</td>
+                <td>${m.baseline_scope}</td>
+                <td>${m.min_val != null ? `${m.min_val.toLocaleString()} ~ ${m.max_val.toLocaleString()}` : "-"}</td>
+                <td><strong>${m.normalized_score != null ? `${m.normalized_score}점` : "-"}</strong></td>
+                <td>${m.sub_weight_pct}%</td>
+                ${idx === 0 ? `<td rowspan="${dom.metrics.length}"><strong>${dom.domain_score != null ? `${dom.domain_score}점` : "평가 불가"}</strong></td>` : ""}
+                <td>${m.missing ? "누락" : "정상"}</td>
+              </tr>
+            `).join("")
+          ).join("")}
+        </tbody>
+      </table>
+    </div>
+  `).join("");
 }
 
 function renderCompareCharts(compared) {
@@ -533,27 +582,24 @@ function renderCompareTable(compared) {
   const head = `<tr><th>비교 지표</th>${compared.map((c) => `<th>${c.region_name}</th>`).join("")}</tr>`;
   const rowsSpec = [
     ["데이터 충족률(%)", (c) => fmtNum(c.data_coverage_pct, "%")],
-    ["총인구 순이동자 수(2025)", (c) => fmtNum(c.raw.total_net_migration, "명")],
-    ["청년(19~34세) 인구 비중", (c) => fmtNum(c.raw.youth_pop_ratio, "%")],
-    ["영유아(0~5세) 인구", (c) => fmtNum(c.raw.infant_population, "명")],
-    ["신혼부부 소득 중앙값(2024)", (c) => fmtNum(c.raw.newlywed_income_median_man, "만원")],
-    ["7년이내 소득증가율(19~24)", (c) => fmtNum(c.raw.newlywed_7yr_income_growth_2019_2024_pct, "%")],
-    ["신혼부부 맞벌이 비율(2024)", (c) => fmtNum(c.raw.newlywed_dual_income_pct, "%")],
-    ["신혼부부 주택 소유율(2024)", (c) => fmtNum(c.raw.newlywed_homeownership_pct, "%")],
-    ["주택소유율 변화(15~24)", (c) => fmtNum(c.raw.newlywed_homeownership_change_2015_2024_pp, "%p")],
-    ["3억원 이하 주택 비중(2024)", (c) => fmtNum(c.raw.housing_asset_under_300m_pct, "%")],
-    ["1.5억원 이하 주택 비중(2024)", (c) => fmtNum(c.raw.housing_asset_under_150m_pct, "%")],
-    ["대표 시군구 아파트 전세 중앙값", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
-    ["아동 만명당 소아청소년과(심평원)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
-    ["인구 10만명당 산부인과(심평원)", (c) => fmtNum(c.raw.obgyn_per_100k, "개")],
-    ["교원 1인당 학생 수(KOSIS)", (c) => fmtNum(c.raw.students_per_teacher, "명")],
-    ["초·중·고 학교 총수(NEIS)", (c) => fmtNum(c.raw.total_schools_count, "개")],
-    ["인구 천명당 도시공원면적", (c) => fmtNum(c.raw.park_area_per_1k, "천㎡")],
-    ["아동 만명당 어린이 교통사고", (c) => fmtNum(c.raw.child_traffic_accidents_per_10k, "건")],
-    ["자동차 천대당 교통사고", (c) => fmtNum(c.raw.traffic_accidents_per_1k_cars, "건")],
-    ["신혼부부 3인 이상 가구 비율", (c) => fmtNum(c.raw.newlywed_3plus_household_pct, "%")],
-    ["초기(1~3년차) 신혼부부 비중", (c) => fmtNum(c.raw.newlywed_early_stage_pct, "%")],
-    ["신혼부부 평균 출생아 수", (c) => fmtNum(c.raw.newlywed_avg_births, "명")],
+    ["[주거] 아파트 전세 중위가격", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
+    ["[주거] 3억원 이하 주택 비중", (c) => fmtNum(c.raw.housing_asset_under_300m_pct, "%")],
+    ["[육아] 영유아 천명당 어린이집 수", (c) => fmtNum(c.raw.daycare_per_1k_infants, "개")],
+    ["[교육] 학령인구 천명당 학교 수", (c) => fmtNum(c.raw.schools_per_1k_students, "개")],
+    ["[교육] 학급당 학생 수", (c) => fmtNum(c.raw.students_per_class, "명")],
+    ["[의료] 아동 만명당 소아청소년과", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
+    ["[의료] 인구 10만명당 응급의료기관", (c) => fmtNum(c.raw.emergency_per_100k, "개")],
+    ["[경제] 지역별 고용률(2025)", (c) => fmtNum(c.raw.employment_rate, "%")],
+    ["[경제] 지역별 실업률(2025)", (c) => fmtNum(c.raw.unemployment_rate, "%")],
+    ["[경제] 신혼부부 소득 중앙값(2024)", (c) => fmtNum(c.raw.newlywed_income_median_man, "만원")],
+    ["[생활] 인구 천명당 도시공원면적", (c) => fmtNum(c.raw.park_area_per_1k, "천㎡")],
+    ["[생활] 인구 만명당 공공도서관 수", (c) => fmtNum(c.raw.libraries_per_10k, "개")],
+    ["[안전] 아동 만명당 어린이 교통사고", (c) => fmtNum(c.raw.child_traffic_accidents_per_10k, "건")],
+    ["[안전] 자동차 천대당 교통사고", (c) => fmtNum(c.raw.traffic_accidents_per_1k_cars, "건")],
+    ["[참고] 신혼부부 주택 소유율(점수 제외)", (c) => fmtNum(c.raw.newlywed_homeownership_pct, "%")],
+    ["[참고] 신혼부부 수(점수 제외)", (c) => fmtNum(c.raw.newlywed_couples, "쌍")],
+    ["[참고] 신혼부부 평균 출생아(점수 제외)", (c) => fmtNum(c.raw.newlywed_avg_births, "명")],
+    ["[참고] 총인구 순이동률(점수 제외)", (c) => fmtNum(c.raw.total_net_migration_rate, "‰")],
   ];
   const body = rowsSpec.map(([lbl, fn]) =>
     `<tr><td><strong>${lbl}</strong></td>${compared.map((c) => `<td>${fn(c)}</td>`).join("")}</tr>`

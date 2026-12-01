@@ -195,6 +195,8 @@ def api_region_compare():
             "region_name": reg.get("region_name"),
             "raw": reg,
             "domain_scores": d_scores,
+            "score_breakdown": analysis.build_score_breakdown(reg, norm_by_region[code], d_scores, bounds, len(APP_STATE["regions"])),
+            "reference_indicators": analysis.build_reference_indicators(reg),
             "data_coverage_pct": round(cov, 1),
             "strengths": strengths,
             "weaknesses": weaknesses,

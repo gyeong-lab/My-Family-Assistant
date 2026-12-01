@@ -21,48 +21,65 @@ from scipy import stats
 
 logger = logging.getLogger("my_family_assistant.analysis")
 
-# 7개 기본 비교 분야 및 지표 방향성 (True=긍정지표, False=부정지표)
-# 13종 KOSIS 공공데이터 + 심평원(HIRA) + 국토부(MOLIT) 실측 지표만 사용하며, 미제공 분야는 빈 목록으로 두어 결측을 정직하게 표기합니다.
+# 7개 기본 정주환경 비교 분야 및 지표 방향성 (True=긍정지표, False=부정지표)
+# - 시설의 절대 개수가 아닌 대상 인구/규모 대비 비율 지표만 사용
+# - 신혼부부 주택소유율·신혼부부 수·출생아 수·청년 순이동률은 별도 참고지표로 분리
+# - 17개 시도 공통 데이터가 확보된 지표만 포함 (결측치 임의 대체 금지)
 DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     "housing": [
-        ("newlywed_homeownership_pct", "신혼부부 주택 소유율(%)", True),
-        ("housing_asset_under_300m_pct", "3억원 이하 주택 비중(%)", True),
-        ("housing_asset_under_150m_pct", "1.5억원 이하 주택 비중(%)", True),
-        ("newlywed_homeownership_change_2015_2024_pp", "주택소유율 변화(2015~2024, %p)", True),
-        ("apt_jeonse_median_man", "대표 시군구 아파트 전세 중앙값(만원, 낮을수록 부담완화)", False),
+        ("apt_jeonse_median_man", "아파트 전세보증금 중위가격(만원)", False),
+        ("housing_asset_under_300m_pct", "예산(3억원 이하) 충족 가능 주택 비중(%)", True),
     ],
     "childcare": [
-        ("newlywed_avg_births", "신혼부부 평균 출생아 수(명)", True),
-        ("newlywed_3plus_household_pct", "신혼부부 3인 이상 가구 비율(%)", True),
-        ("newlywed_early_stage_pct", "초기(1~3년차) 신혼부부 비중(%)", True),
+        ("daycare_per_1k_infants", "영유아 1,000명당 어린이집 수(개)", True),
     ],
     "education": [
-        ("students_per_teacher", "교원 1인당 학생 수(명, 낮을수록 유리)", False),
-        ("total_schools_count", "초·중·고 학교 총수(NEIS)", True),
-        ("schools_per_10k_students", "학령인구 1만명당 초·중·고 학교 수(NEIS)", True),
+        ("schools_per_1k_students", "학령인구 1,000명당 초·중·고 학교 수(개)", True),
+        ("students_per_class", "학급당 학생 수(명)", False),
     ],
     "medical": [
-        ("pediatrics_per_10k_children", "아동 1만명당 소아청소년과 수(심평원)", True),
-        ("obgyn_per_100k", "인구 10만명당 산부인과 수(심평원)", True),
-        ("general_hospitals_per_100k", "인구 10만명당 종합·상급종합병원 수(심평원)", True),
-        ("tertiary_hosp_count", "상급종합병원 수(대형 대학병원, 심평원)", True),
-        ("pediatrics_count", "소아청소년과 진료기관 총수(심평원)", True),
+        ("pediatrics_per_10k_children", "아동 1만 명당 소아청소년과 의원 수(개)", True),
+        ("emergency_per_100k", "인구 10만 명당 응급의료기관 수(개)", True),
     ],
     "economy": [
-        ("newlywed_income_median_man", "신혼부부 소득 중앙값(만원)", True),
-        ("newlywed_income_mean_man", "신혼부부 소득 평균(만원)", True),
-        ("newlywed_dual_income_pct", "신혼부부 맞벌이 비율(%)", True),
-        ("newlywed_7yr_income_growth_2019_2024_pct", "신혼부부 소득증가율(2019~2024, %)", True),
-        ("youth_pop_ratio", "청년(19~34세) 인구 비중(%)", True),
+        ("employment_rate", "지역별 고용률(%)", True),
+        ("unemployment_rate", "지역별 실업률(%)", False),
+        ("newlywed_income_median_man", "비교 가능 지역별 소득(신혼부부 중앙값, 만원)", True),
     ],
     "living": [
         ("park_area_per_1k", "인구 천명당 도시공원 조성면적(천㎡)", True),
+        ("libraries_per_10k", "인구 1만 명당 공공도서관 수(개)", True),
     ],
     "safety": [
-        ("child_traffic_accidents_per_10k", "아동 1만명당 어린이 교통사고(건, 낮을수록 안전)", False),
-        ("traffic_accidents_per_1k_cars", "자동차 천대당 교통사고(건, 낮을수록 안전)", False),
+        ("child_traffic_accidents_per_10k", "아동 1만 명당 어린이 교통사고 발생건수(건)", False),
+        ("traffic_accidents_per_1k_cars", "자동차 천대당 교통사고 발생건수(건)", False),
     ],
 }
+
+METRIC_METADATA: Dict[str, Dict[str, str]] = {
+    "apt_jeonse_median_man": {"raw_name": "아파트 전월세 실거래가 / 전세 실거래 중위가격", "source": "국토교통부 OpenAPI · 한국부동산원(408/DT_KAB_11672_S26)", "year": "2025", "unit": "만원"},
+    "housing_asset_under_300m_pct": {"raw_name": "7년이내 신혼부부 주택자산 가액별 분포(3억원 이하 비중)", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "%"},
+    "daycare_per_1k_infants": {"raw_name": "유아 천명당 보육시설수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL20951)", "year": "2025", "unit": "개/천명"},
+    "schools_per_1k_students": {"raw_name": "초·중·고 학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2025~2026", "unit": "개/천명"},
+    "students_per_class": {"raw_name": "학급당 학생수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL15001)", "year": "2025", "unit": "명"},
+    "pediatrics_per_10k_children": {"raw_name": "시도별 표시과목별 의원(소아청소년과) ÷ 0~17세 인구×10,000", "source": "국민건강보험공단 KOSIS (354/DT_HIRA47)", "year": "2026.2Q", "unit": "개/만명"},
+    "emergency_per_100k": {"raw_name": "응급의료기관 및 응급실 운영기관 수 ÷ 총인구×100,000", "source": "국립중앙의료원 KOSIS (411/DT_41104_411)", "year": "2025", "unit": "개/10만명"},
+    "employment_rate": {"raw_name": "고용률(시도)", "source": "국가데이터처 KOSIS (101/INH_1DA7014S_03)", "year": "2025", "unit": "%"},
+    "unemployment_rate": {"raw_name": "실업률(시도)", "source": "국가데이터처 KOSIS (101/INH_1DA7104S)", "year": "2025", "unit": "%"},
+    "newlywed_income_median_man": {"raw_name": "초혼 신혼부부 소득 중앙값", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "만원"},
+    "park_area_per_1k": {"raw_name": "인구 천명당 도시공원조성면적(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21281)", "year": "2025", "unit": "천㎡/천명"},
+    "libraries_per_10k": {"raw_name": "공공도서관 수 ÷ 총인구×10,000", "source": "행정안전부 KOSIS (110/DT_110001_A033)", "year": "2024", "unit": "개/만명"},
+    "child_traffic_accidents_per_10k": {"raw_name": "어린이 교통사고건수 ÷ 0~17세 인구×10,000", "source": "국가데이터처 KOSIS (101/DT_1YL202107)", "year": "2025", "unit": "건/만명"},
+    "traffic_accidents_per_1k_cars": {"raw_name": "자동차 천대당 교통사고발생건수(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL21051)", "year": "2025", "unit": "건/천대"},
+}
+
+REFERENCE_METRICS: List[Tuple[str, str, str]] = [
+    ("newlywed_homeownership_pct", "신혼부부 주택 소유율", "%"),
+    ("newlywed_couples", "신혼부부 수(초혼 5년이내)", "쌍"),
+    ("newlywed_avg_births", "신혼부부 평균 출생아 수", "명"),
+    ("total_net_migration_rate", "총인구 순이동률(참고)", "‰"),
+    ("youth_pop_ratio", "청년(19~34세) 인구 비중", "%"),
+]
 
 DOMAIN_LABELS: Dict[str, str] = {
     "housing": "주거 환경",
@@ -342,14 +359,13 @@ def normalize_metrics_across_regions(
     all_regions: List[Dict[str, Any]]
 ) -> Tuple[Dict[str, Dict[str, Optional[float]]], Dict[str, Dict[str, Any]]]:
     """
-    고정된 전체 지역 집합(all_regions)을 기준으로 Z-점수 기반 T-점수 표준화(평균 50, 표준편차 15, 10~95점 클리핑)를 수행합니다.
-    - 극단값(이상치)이 나머지 지역 점수를 0~10점으로 짓누르는 단순 Min-Max 왜곡을 방지합니다.
-    - 긍정 지표: Z = (x - mean) / std
-    - 부정 지표: Z = (mean - x) / std
-    - T = clip(50 + 15 * Z, 10, 95)
-    - max == min (std == 0) 인 경우 중립 점수 50.0 부여 및 discriminative=False 표시
+    고정된 전체 지역 집합(all_regions)을 기준으로 최소-최대 정규화(0~100점)를 수행합니다.
+    - 긍정 지표: (x - min) / (max - min) * 100
+    - 부정 지표: (max - x) / (max - min) * 100
+    - 결측치(None)는 0점이나 50점으로 임의 대체하지 않고 None으로 유지합니다.
+    - 모든 지역 값이 동일한 경우(max == min) 변별력 없음(discriminative=False, 50.0) 표기
     """
-    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 T-점수(50+15Z) 표준화 수행")
+    logger.info(f"[NORMALIZE] 고정 기준 지역 {len(all_regions)}개 대상 최소-최대 정규화(0~100) 수행")
     metric_bounds: Dict[str, Dict[str, Any]] = {}
     normalized_by_region: Dict[str, Dict[str, Optional[float]]] = {
         r["region_code"]: {} for r in all_regions
@@ -360,7 +376,7 @@ def normalize_metrics_across_regions(
             vals = [safe_float(r.get(key)) for r in all_regions]
             valid = [v for v in vals if v is not None]
             if not valid:
-                metric_bounds[key] = {"min": None, "max": None, "mean": None, "std": None, "count": 0, "discriminative": False, "label": label}
+                metric_bounds[key] = {"min": None, "max": None, "mean": None, "std": None, "count": 0, "discriminative": False, "is_positive": is_positive, "label": label}
                 for r in all_regions:
                     normalized_by_region[r["region_code"]][key] = None
                 continue
@@ -368,7 +384,7 @@ def normalize_metrics_across_regions(
             vmin, vmax = min(valid), max(valid)
             mean_v = float(np.mean(valid))
             std_v = float(np.std(valid, ddof=1)) if len(valid) > 1 else 0.0
-            discriminative = (vmax > vmin) and (std_v > 1e-12)
+            discriminative = (vmax > vmin)
             metric_bounds[key] = {
                 "min": vmin,
                 "max": vmax,
@@ -387,11 +403,64 @@ def normalize_metrics_across_regions(
                 elif not discriminative:
                     normalized_by_region[r["region_code"]][key] = 50.0
                 else:
-                    z = (v - mean_v) / std_v if is_positive else (mean_v - v) / std_v
-                    score = max(10.0, min(95.0, 50.0 + 15.0 * z))
-                    normalized_by_region[r["region_code"]][key] = round(score, 2)
+                    score = ((v - vmin) / (vmax - vmin) * 100.0) if is_positive else ((vmax - v) / (vmax - vmin) * 100.0)
+                    normalized_by_region[r["region_code"]][key] = round(max(0.0, min(100.0, score)), 2)
 
     return normalized_by_region, metric_bounds
+
+
+def build_score_breakdown(
+    region: Dict[str, Any],
+    norm_metrics: Dict[str, Optional[float]],
+    domain_scores: Dict[str, Optional[float]],
+    metric_bounds: Dict[str, Dict[str, Any]],
+    baseline_count: int,
+) -> List[Dict[str, Any]]:
+    """각 분야별 원자료, 출처, 기준연도, 관측값, Min/Max, 정규화 점수, 세부 가중치 및 누락 여부를 생성합니다."""
+    breakdown: List[Dict[str, Any]] = []
+    for domain, metrics in DOMAIN_METRICS.items():
+        d_score = domain_scores.get(domain)
+        m_list: List[Dict[str, Any]] = []
+        valid_count = sum(1 for k, _, _ in metrics if norm_metrics.get(k) is not None)
+        sub_w = round(100.0 / valid_count, 1) if valid_count > 0 else 0.0
+        for key, label, is_positive in metrics:
+            meta = METRIC_METADATA.get(key, {})
+            obs = safe_float(region.get(key))
+            ns = norm_metrics.get(key)
+            b = metric_bounds.get(key, {})
+            m_list.append({
+                "key": key,
+                "label": label,
+                "raw_name": meta.get("raw_name", label),
+                "source": meta.get("source", "KOSIS"),
+                "year": meta.get("year", "-"),
+                "unit": meta.get("unit", ""),
+                "observed_value": round(obs, 2) if obs is not None else None,
+                "is_positive": is_positive,
+                "direction_label": "긍정(+)" if is_positive else "부정(-)",
+                "baseline_scope": f"전국 {baseline_count}개 시도",
+                "min_val": round(b["min"], 2) if b.get("min") is not None else None,
+                "max_val": round(b["max"], 2) if b.get("max") is not None else None,
+                "normalized_score": round(ns, 2) if ns is not None else None,
+                "sub_weight_pct": sub_w if ns is not None else 0.0,
+                "missing": obs is None or ns is None,
+            })
+        breakdown.append({
+            "domain": domain,
+            "domain_label": DOMAIN_LABELS.get(domain, domain),
+            "domain_score": round(d_score, 2) if d_score is not None else None,
+            "status": "산출 완료" if d_score is not None else "평가 불가",
+            "metrics": m_list,
+        })
+    return breakdown
+
+
+def build_reference_indicators(region: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """정주환경 점수에 포함되지 않는 별도 참고지표(주택소유율, 신혼부부수, 출생아수, 순이동률 등)를 반환합니다."""
+    return [
+        {"key": k, "label": lbl, "value": region.get(k), "unit": unit}
+        for k, lbl, unit in REFERENCE_METRICS
+    ]
 
 
 def compute_domain_scores(
@@ -561,6 +630,8 @@ def recommend_regions(
             "final_score": round(final_score, 2) if final_score is not None else None,
             "data_coverage_pct": round(coverage_pct, 1),
             "domain_scores": d_scores,
+            "score_breakdown": build_score_breakdown(region, norm_by_region[code], d_scores, bounds, len(all_regions)),
+            "reference_indicators": build_reference_indicators(region),
             "weighted_contributions": weighted_contributions,
             "budget": budget_info,
             "strengths": strengths,

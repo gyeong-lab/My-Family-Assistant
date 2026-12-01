@@ -182,6 +182,16 @@
       </div>
 
       <div class="card">
+        <div class="card-header">
+          <h3>점수 산출 근거 공개 (원자료 · 출처 · 기준연도 · Min/Max · 정규화 점수 · 가중치)</h3>
+          <button id="btnToggleScoreAudit" type="button" class="btn btn-ghost btn-sm">산출 근거 접기/펼치기</button>
+        </div>
+        <div id="scoreAuditContainer" class="table-wrap">
+          <p class="muted-note">지역 비교를 실행하면 레이더 차트의 각 분야 점수 산출 근거가 상세 표로 표시됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-header"><h3>지역별 실제 지표 비교표</h3></div>
         <div class="table-wrap">
           <table class="data-table" id="compareTable">
@@ -195,24 +205,25 @@
 
       <div class="card">
         <div class="card-header">
-          <h3>7개 분야별 상대점수 계산 방법 (T-점수 표준화)</h3>
-          <span class="badge-note">전국 평균 = 50점 · 표준편차 = 15점</span>
+          <h3>7개 분야별 상대점수 계산 방법 (고정 17개 시도 최소-최대 정규화)</h3>
+          <span class="badge-note">0~100점 척도 · 결측 임의대체 금지</span>
         </div>
         <p class="muted-note">
-          극단값(이상치)이 나머지 지역 점수를 왜곡하는 단순 Min-Max 대신, 경영통계 표준점수(<strong>Z-점수</strong>) 기반 <strong>T-점수 = 50 + 15 × Z</strong> (10~95점 범위 제한)를 사용합니다.
-          긍정 지표(+)는 평균보다 높을수록, 부정 지표(-)는 평균보다 낮을수록 높은 점수를 받으며, 각 분야 점수는 소속 지표들의 산술평균입니다.
+          전국 17개 시도를 고정 기준으로 <strong>최소-최대 정규화(Min-Max Scaling, 0~100점)</strong>를 적용합니다.
+          긍정 지표(+)는 <code>(관측값 - 최솟값) / (최댓값 - 최솟값) × 100</code>, 부정 지표(-)는 <code>(최댓값 - 관측값) / (최댓값 - 최솟값) × 100</code>으로 계산하며,
+          시설 절대 개수가 아닌 <strong>대상 인구 대비 비율</strong>만 사용합니다. (신혼부부 주택소유율·신혼부부 수·출생아 수·청년 순이동률은 별도 참고지표로 분리)
         </p>
         <div class="table-wrap" style="margin-top: 10px;">
           <table class="data-table">
             <thead><tr><th>분야</th><th>반영 지표 및 방향성 (+ 높을수록 유리 / - 낮을수록 유리)</th><th>원천 데이터</th></tr></thead>
             <tbody>
-              <tr><td><strong>주거</strong></td><td>신혼부부 주택 소유율(+), 3억 이하 주택 비중(+), 1.5억 이하 비중(+), 15~24년 소유율 변화(+), 대표 아파트 전세 중위가격(-)</td><td>KOSIS · 국토교통부 · 한국부동산원</td></tr>
-              <tr><td><strong>육아</strong></td><td>신혼부부 평균 출생아 수(+), 3인 이상 가구 비율(+), 초기(1~3년차) 신혼부부 비중(+)</td><td>KOSIS</td></tr>
-              <tr><td><strong>교육</strong></td><td>교원 1인당 학생 수(-), 초·중·고 학교 총수(+), 학령인구 1만명당 학교 수(+)</td><td>KOSIS · 나이스(NEIS)</td></tr>
-              <tr><td><strong>의료</strong></td><td>아동 1만명당 소아과(+), 인구 10만명당 산부인과(+), 10만명당 종합병원(+), 상급종합병원 수(+), 소아과 총수(+)</td><td>건강보험심사평가원(HIRA)</td></tr>
-              <tr><td><strong>경제</strong></td><td>신혼부부 소득 중앙값(+), 소득 평균(+), 맞벌이 비율(+), 19~24년 소득증가율(+), 청년 인구 비중(+)</td><td>KOSIS</td></tr>
-              <tr><td><strong>생활</strong></td><td>인구 천명당 도시공원 조성면적(+)</td><td>KOSIS</td></tr>
-              <tr><td><strong>안전</strong></td><td>아동 1만명당 어린이 교통사고(-), 자동차 천대당 교통사고(-)</td><td>KOSIS</td></tr>
+              <tr><td><strong>주거</strong></td><td>아파트 전세보증금 중위가격(-), 예산(3억원 이하) 충족 가능 주택 비중(+)</td><td>국토교통부 · 한국부동산원 · KOSIS</td></tr>
+              <tr><td><strong>육아</strong></td><td>영유아 1,000명당 어린이집 수(+)</td><td>국가데이터처 KOSIS (DT_1YL20951)</td></tr>
+              <tr><td><strong>교육</strong></td><td>학령인구 1,000명당 초·중·고 학교 수(+), 학급당 학생 수(-)</td><td>나이스(NEIS) · KOSIS (DT_1YL15001)</td></tr>
+              <tr><td><strong>의료</strong></td><td>아동 1만 명당 소아청소년과 의원 수(+), 인구 10만 명당 응급의료기관 수(+)</td><td>건보공단(DT_HIRA47) · 중앙의료원(DT_41104_411)</td></tr>
+              <tr><td><strong>경제</strong></td><td>지역별 고용률(+), 지역별 실업률(-), 비교 가능 지역별 소득(신혼부부 중앙값, +)</td><td>국가데이터처 KOSIS</td></tr>
+              <tr><td><strong>생활</strong></td><td>인구 천명당 도시공원 조성면적(+), 인구 1만 명당 공공도서관 수(+)</td><td>국가데이터처 · 행정안전부 KOSIS</td></tr>
+              <tr><td><strong>안전</strong></td><td>아동 1만 명당 어린이 교통사고(-), 자동차 천대당 교통사고(-)</td><td>국가데이터처 KOSIS</td></tr>
             </tbody>
           </table>
         </div>
