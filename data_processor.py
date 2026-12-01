@@ -911,6 +911,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "pediatrics_count": kosis_ext_map.get(code, {}).get("pediatrics_clinic_count_2026") or kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val") or hira_map.get(code, {}).get("pediatrics_count"),
             "pediatrics_per_10k_children": safe_div(kosis_ext_map.get(code, {}).get("pediatrics_clinic_count_2026") or kosis_red_map.get("pediatrics_clinic_count", {}).get(code, {}).get("val"), child_pop, 10000.0),
             "total_clinic_count_2026": kosis_ext_map.get(code, {}).get("total_clinic_count_2026"),
+            "clinics_per_10k": safe_div(kosis_ext_map.get(code, {}).get("total_clinic_count_2026"), total_pop, 10000.0),
             "obgyn_count": hira_map.get(code, {}).get("obgyn_count") or med25.get("obgyn"),
             "obgyn_per_100k": safe_div(hira_map.get(code, {}).get("obgyn_count") or med25.get("obgyn"), total_pop, 100000.0),
             "emergency_count": kosis_red_map.get("emergency_count", {}).get(code, {}).get("val") or med25.get("emergency"),

@@ -380,31 +380,37 @@ def api_chat():
         return api_response(False, error=".env 파일에 GEMINI_API_KEY가 설정되어 있지 않습니다.", status_code=400)
 
     # Build grounded statistical context from APP_STATE (no hallucinated numbers)
-    compact_regions = [
-        {
+    norm_map, _ = analysis.normalize_metrics_across_regions(APP_STATE.get("regions", []))
+    compact_regions = []
+    for r in APP_STATE.get("regions", []):
+        c = r.get("region_code")
+        d_scores, _ = analysis.compute_domain_scores(norm_map.get(c, {}))
+        compact_regions.append({
             "시도": r.get("region_name"),
+            "7개분야점수": d_scores,
             "총인구순이동": r.get("total_net_migration"),
             "순이동률(‰)": r.get("total_net_migration_rate"),
             "청년비중(%)": r.get("youth_pop_ratio"),
             "신혼소득중앙값(만)": r.get("newlywed_income_median_man"),
-            "주택소유율(%)": r.get("newlywed_homeownership_pct"),
+            "주택종합평균전세(만)": r.get("reb_total_jeonse_man"),
+            "주택종합평균월세(만)": r.get("reb_total_wolse_man"),
             "3억이하주택(%)": r.get("housing_asset_under_300m_pct"),
-            "평균출생아": r.get("newlywed_avg_births"),
-            "소아청소년과수": r.get("pediatrics_count"),
-            "산부인과수": r.get("obgyn_count"),
-            "대표전세중앙값(만)": r.get("apt_jeonse_median_man"),
-            "교원1인당학생수": r.get("students_per_teacher"),
-            "도시공원면적(천명당)": r.get("park_area_per_1k"),
-            "자동차천대당사고": r.get("traffic_accidents_per_1k_cars"),
-        }
-        for r in APP_STATE.get("regions", [])
-    ]
+            "비노후주택비율(%)": r.get("non_old_housing_pct"),
+            "인구천명당병상수": r.get("beds_per_1k"),
+            "인구만명당의원수": r.get("clinics_per_10k"),
+            "아동만명당소아과": r.get("pediatrics_per_10k_children"),
+            "대중교통10분이내(%)": r.get("transit_within_10m_pct"),
+            "지역안전등급평균": r.get("safety_grade_avg"),
+        })
+    domain_spec = {d: [m[1] for m in ms] for d, ms in analysis.DOMAIN_METRICS.items()}
     user_ctx = body.get("context") or {}
     sys_prompt = (
         "당신은 'My Family Assistant(우리 가족 정착도우미)' 웹앱의 경영통계·공공데이터 해설 AI 질문봇입니다. "
-        "반드시 아래 JSON에 포함된 실제 17개 시도 공공데이터 수치와 현재 추천 결과만을 근거로 한국어로 간결하고 정확하게 답변하세요. "
-        "데이터에 없는 지역 세부 수치나 미래 전망을 지어내지 말고, 상관관계가 인과관계를 의미하지 않음을 유의하세요.\n\n"
-        f"[17개 시도 공공데이터 요약]\n{json.dumps(compact_regions, ensure_ascii=False)}\n\n"
+        "반드시 아래 실제 17개 시도 공공데이터 수치, 분야별 산출 지표 정의, 현재 추천 결과만을 근거로 한국어로 간결하고 정확하게 답변하세요. "
+        "특정 분야 가중치를 100%로 두고 나머지를 0%로 설정하면 해당 분야 점수만 100% 반영됩니다(타 분야가 섞이지 않음). "
+        "데이터에 없는 항목이나 수치를 지어내지 마세요.\n\n"
+        f"[7개 분야별 실제 평가 지표]\n{json.dumps(domain_spec, ensure_ascii=False)}\n\n"
+        f"[17개 시도 공공데이터 및 분야별 점수]\n{json.dumps(compact_regions, ensure_ascii=False)}\n\n"
         f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False)}"
     )
 
