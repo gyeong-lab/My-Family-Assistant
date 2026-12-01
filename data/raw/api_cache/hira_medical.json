@@ -1,0 +1,121 @@
+{
+  "11": {
+    "pediatrics_count": 3169,
+    "obgyn_count": 1152,
+    "general_hosp_count": 45,
+    "tertiary_hosp_count": 14,
+    "total_general_hospitals": 59
+  },
+  "26": {
+    "pediatrics_count": 1047,
+    "obgyn_count": 306,
+    "general_hosp_count": 27,
+    "tertiary_hosp_count": 4,
+    "total_general_hospitals": 31
+  },
+  "27": {
+    "pediatrics_count": 794,
+    "obgyn_count": 209,
+    "general_hosp_count": 15,
+    "tertiary_hosp_count": 5,
+    "total_general_hospitals": 20
+  },
+  "28": {
+    "pediatrics_count": 887,
+    "obgyn_count": 203,
+    "general_hosp_count": 18,
+    "tertiary_hosp_count": 3,
+    "total_general_hospitals": 21
+  },
+  "29": {
+    "pediatrics_count": 0,
+    "obgyn_count": 0,
+    "general_hosp_count": 0,
+    "tertiary_hosp_count": 0,
+    "total_general_hospitals": 0
+  },
+  "30": {
+    "pediatrics_count": 485,
+    "obgyn_count": 112,
+    "general_hosp_count": 8,
+    "tertiary_hosp_count": 2,
+    "total_general_hospitals": 10
+  },
+  "31": {
+    "pediatrics_count": 269,
+    "obgyn_count": 77,
+    "general_hosp_count": 9,
+    "tertiary_hosp_count": null,
+    "total_general_hospitals": 9
+  },
+  "36": {
+    "pediatrics_count": 118,
+    "obgyn_count": 29,
+    "general_hosp_count": 2,
+    "tertiary_hosp_count": 0,
+    "total_general_hospitals": 2
+  },
+  "41": {
+    "pediatrics_count": 3937,
+    "obgyn_count": 909,
+    "general_hosp_count": 67,
+    "tertiary_hosp_count": 6,
+    "total_general_hospitals": 73
+  },
+  "51": {
+    "pediatrics_count": 363,
+    "obgyn_count": 107,
+    "general_hosp_count": 14,
+    "tertiary_hosp_count": 2,
+    "total_general_hospitals": 16
+  },
+  "43": {
+    "pediatrics_count": 437,
+    "obgyn_count": 109,
+    "general_hosp_count": 13,
+    "tertiary_hosp_count": 1,
+    "total_general_hospitals": 14
+  },
+  "44": {
+    "pediatrics_count": 542,
+    "obgyn_count": 143,
+    "general_hosp_count": 12,
+    "tertiary_hosp_count": 1,
+    "total_general_hospitals": 13
+  },
+  "52": {
+    "pediatrics_count": 462,
+    "obgyn_count": 148,
+    "general_hosp_count": 12,
+    "tertiary_hosp_count": 2,
+    "total_general_hospitals": 14
+  },
+  "46": {
+    "pediatrics_count": 1048,
+    "obgyn_count": 322,
+    "general_hosp_count": 47,
+    "tertiary_hosp_count": 3,
+    "total_general_hospitals": 50
+  },
+  "47": {
+    "pediatrics_count": 619,
+    "obgyn_count": 160,
+    "general_hosp_count": 21,
+    "tertiary_hosp_count": 0,
+    "total_general_hospitals": 21
+  },
+  "48": {
+    "pediatrics_count": 980,
+    "obgyn_count": 236,
+    "general_hosp_count": 22,
+    "tertiary_hosp_count": 3,
+    "total_general_hospitals": 25
+  },
+  "50": {
+    "pediatrics_count": 190,
+    "obgyn_count": 49,
+    "general_hosp_count": 6,
+    "tertiary_hosp_count": 0,
+    "total_general_hospitals": 6
+  }
+}

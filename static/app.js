@@ -1,0 +1,794 @@
+/* app.js - My Family Assistant (우리 가족 정착도우미) */
+
+const APP = {
+  ready: false,
+  regions: [],
+  presets: {},
+  domains: {},
+  selectedCompareCodes: [],
+  previousRecommendInput: null,
+  map: null,
+  geoLayer: null,
+  charts: {},
+};
+
+const DOMAIN_ORDER = ["housing", "childcare", "education", "medical", "economy", "living", "safety"];
+const DOMAIN_LABELS = {
+  housing: "주거 환경",
+  childcare: "육아 환경",
+  education: "교육 환경",
+  medical: "의료 환경",
+  economy: "경제 환경",
+  living: "생활 환경",
+  safety: "안전 환경",
+};
+const PALETTE = ["#1b365d", "#3a7d6b", "#2b6cb0", "#d97706", "#805ad5", "#e53e3e", "#319795"];
+
+function fmtNum(v, suffix = "") {
+  if (v === null || v === undefined || Number.isNaN(v)) return "-";
+  return `${Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}${suffix}`;
+}
+
+async function fetchJson(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  return res.json();
+}
+
+function destroyChart(id) {
+  if (APP.charts[id]) {
+    APP.charts[id].destroy();
+    delete APP.charts[id];
+  }
+}
+
+/* ==================== 초기화 ==================== */
+document.addEventListener("DOMContentLoaded", async () => {
+  console.log("[PAGE] My Family Assistant 페이지 로드 시작");
+  setupTabs();
+  setupEventListeners();
+  await loadInitialData();
+});
+
+function setupTabs() {
+  const btns = document.querySelectorAll(".tab-btn");
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.tab;
+      btns.forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(targetId).classList.add("active");
+      console.log(`[TAB] 탭 전환: ${targetId}`);
+      if (targetId === "tab-migration" && APP.map) {
+        setTimeout(() => APP.map.invalidateSize(), 120);
+      }
+    });
+  });
+}
+
+function setupEventListeners() {
+  document.getElementById("btnResetMigrationFilters").addEventListener("click", () => {
+    console.log("[FILTER] 인구이동 필터 초기화");
+    document.getElementById("migRegion").value = "";
+    document.getElementById("migAgeGroup").value = "youth";
+    document.getElementById("migGender").value = "all";
+    loadMigrationView();
+  });
+
+  ["migYear", "migRegion", "migAgeGroup", "migGender"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", () => {
+      console.log(`[FILTER] 분석 조건 변경 (${id})`);
+      loadMigrationView();
+    });
+  });
+
+  document.getElementById("corrMetricSelect").addEventListener("change", () => {
+    console.log("[FILTER] 상관관계 지표 변경");
+    loadCorrelation();
+  });
+
+  document.getElementById("compareSearch").addEventListener("input", renderCompareRegionPool);
+  document.getElementById("btnRunCompare").addEventListener("click", runRegionCompare);
+
+  document.getElementById("recHousingMode").addEventListener("change", toggleHousingInputs);
+  document.getElementById("recPreset").addEventListener("change", applyPresetWeights);
+  document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
+  document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
+  document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
+}
+
+async function loadInitialData() {
+  try {
+    console.log("[DATA] 메타데이터 및 필터 로딩");
+    const [metaRes, filtersRes, regionsRes] = await Promise.all([
+      fetchJson("/api/metadata"),
+      fetchJson("/api/filters"),
+      fetchJson("/api/regions"),
+    ]);
+
+    APP.ready = Boolean(metaRes.data_ready);
+    APP.presets = metaRes.data?.presets || {};
+    APP.domains = metaRes.data?.domains || DOMAIN_LABELS;
+    APP.regions = regionsRes.data?.regions || [];
+
+    updateDataStatusUI();
+    populateMigrationFilters(filtersRes.data || {});
+    renderCompareRegionPool();
+    populateRecommendPresets();
+    buildWeightSliders();
+    initMap();
+
+    if (APP.ready) {
+      await Promise.all([loadMigrationView(), loadCorrelation()]);
+    }
+  } catch (err) {
+    console.error("[ERROR] 초기 데이터 로딩 실패:", err);
+  }
+}
+
+function updateDataStatusUI() {
+  const badge = document.getElementById("dataStatusBadge");
+  const alertBox = document.getElementById("awaitingDataAlert");
+  if (APP.ready) {
+    badge.textContent = `공공데이터 연동 완료 (${APP.regions.length}개 지역)`;
+    badge.className = "status-badge status-ok";
+    alertBox.classList.add("hidden");
+  } else {
+    badge.textContent = "데이터 대기 중 (data/raw 비어 있음)";
+    badge.className = "status-badge status-wait";
+    alertBox.classList.remove("hidden");
+  }
+}
+
+/* ==================== TAB 1: 청년 인구이동 ==================== */
+function populateMigrationFilters(filters) {
+  const yearSel = document.getElementById("migYear");
+  const years = filters.years && filters.years.length ? filters.years : ["2025"];
+  yearSel.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+  if (years.map(String).includes("2025")) yearSel.value = "2025";
+
+  const regSel = document.getElementById("migRegion");
+  regSel.innerHTML = `<option value="">전국 전체</option>` +
+    APP.regions.map((r) => `<option value="${r.region_code}">${r.region_name}</option>`).join("");
+}
+
+function initMap() {
+  const mapEl = document.getElementById("migrationMap");
+  if (!mapEl || APP.map) return;
+  APP.map = L.map("migrationMap", { zoomControl: true }).setView([36.35, 127.85], 6.4);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+    maxZoom: 14,
+  }).addTo(APP.map);
+  loadMapGeoJSON();
+}
+
+async function loadMapGeoJSON() {
+  try {
+    const res = await fetchJson("/api/map?level=sido");
+    if (!res.ok) return;
+
+    const regions = res.data?.regions || APP.regions || [];
+    const regionMap = {};
+    regions.forEach((r) => {
+      regionMap[r.region_name] = r;
+    });
+
+    if (APP.geoLayer) APP.map.removeLayer(APP.geoLayer);
+
+    if (res.data?.geojson) {
+      APP.geoLayer = L.geoJSON(res.data.geojson, {
+        style: (feat) => {
+          const name = feat.properties?.name || "";
+          const reg = regionMap[name];
+          const net = reg?.total_net_migration;
+          let fillColor = "#cbd5e1";
+          if (net !== null && net !== undefined) {
+            fillColor = net >= 0 ? "#2b6cb0" : "#e53e3e";
+          }
+          return { color: "#ffffff", weight: 1.5, fillColor, fillOpacity: 0.65 };
+        },
+        onEachFeature: (feat, layer) => {
+          const name = feat.properties?.name || "지역";
+          const reg = regionMap[name];
+          layer.on("click", () => showMapDetail(reg, name));
+        },
+      }).addTo(APP.map);
+      console.log("[MAP] 행정구역 GeoJSON 지도 렌더링 완료");
+      return;
+    }
+
+    // GeoJSON 미제공 시 17개 시도 좌표 기반 인터랙티브 원형 마커 렌더링
+    const markerGroup = L.layerGroup();
+    regions.forEach((reg) => {
+      if (reg.lat == null || reg.lng == null) return;
+      const net = reg.total_net_migration ?? 0;
+      const color = net >= 0 ? "#2b6cb0" : "#e53e3e";
+      const radius = Math.max(8, Math.min(22, 8 + Math.sqrt(Math.abs(net)) / 25));
+      const marker = L.circleMarker([reg.lat, reg.lng], {
+        radius,
+        color: "#ffffff",
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.78,
+      });
+      marker.bindTooltip(`${reg.region_name}: 순이동 ${fmtNum(reg.total_net_migration, "명")}`, { direction: "top" });
+      marker.on("click", () => showMapDetail(reg, reg.region_name));
+      markerGroup.addLayer(marker);
+    });
+    APP.geoLayer = markerGroup.addTo(APP.map);
+    console.log("[MAP] 17개 시도 좌표 기반 마커 지도 렌더링 완료");
+  } catch (err) {
+    console.error("[ERROR] 지도 렌더링 오류:", err);
+  }
+}
+
+function showMapDetail(reg, fallbackName) {
+  const detail = document.getElementById("mapSelectedDetail");
+  if (reg) {
+    detail.innerHTML = `<strong>${reg.region_name}</strong> | 총 순이동: ${fmtNum(reg.total_net_migration, "명")} | 순이동률: ${fmtNum(reg.total_net_migration_rate, "‰")} | 청년(19~34세) 비중: ${fmtNum(reg.youth_pop_ratio, "%")} | 신혼부부 소득 중앙값: ${fmtNum(reg.newlywed_income_median_man, "만원")}`;
+  } else {
+    detail.textContent = `${fallbackName} (세부 통계 데이터 대기 중)`;
+  }
+}
+
+async function loadMigrationView() {
+  console.log("[MIGRATION] 인구이동 분석 요청");
+  const selectedYear = document.getElementById("migYear").value || "2025";
+  const selectedRegion = document.getElementById("migRegion").value || "";
+  const payload = {
+    year: selectedYear,
+    region_code: selectedRegion,
+    age_group: document.getElementById("migAgeGroup").value,
+    gender: document.getElementById("migGender").value,
+  };
+  const res = await fetchJson("/api/migration", { method: "POST", body: JSON.stringify(payload) });
+  if (!res.ok || !res.data?.migration) return;
+
+  const mig = res.data.migration;
+  const yearRows = (mig.by_year && mig.by_year[selectedYear]) ? mig.by_year[selectedYear] : APP.regions;
+  const filteredRows = selectedRegion ? yearRows.filter((r) => r.region_code === selectedRegion) : yearRows;
+
+  document.getElementById("kpiRegionCount").textContent = `${filteredRows.length}개`;
+
+  const totalYouth = APP.regions.reduce((acc, r) => acc + (r.youth_population || 0), 0);
+  document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
+
+  const validNet = yearRows.filter((r) => r.net_migration !== null && r.net_migration !== undefined);
+  if (validNet.length) {
+    const sorted = [...validNet].sort((a, b) => b.net_migration - a.net_migration);
+    document.getElementById("kpiTopInflow").textContent = `${sorted[0].region_name} (${fmtNum(sorted[0].net_migration, "명")})`;
+    const last = sorted[sorted.length - 1];
+    document.getElementById("kpiTopOutflow").textContent = `${last.region_name} (${fmtNum(last.net_migration, "명")})`;
+  }
+
+  renderMigrationCharts(mig, filteredRows, yearRows);
+}
+
+function renderMigrationCharts(mig, filteredRows, allYearRows) {
+  console.log("[CHART] 인구이동 차트 업데이트");
+  // 1. 순이동률 순위
+  const sortedRate = [...allYearRows]
+    .filter((r) => r.net_migration_rate !== null && r.net_migration_rate !== undefined)
+    .sort((a, b) => b.net_migration_rate - a.net_migration_rate);
+
+  destroyChart("netRate");
+  APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
+    type: "bar",
+    data: {
+      labels: sortedRate.map((r) => r.region_name),
+      datasets: [{
+        label: "총인구 순이동률 (천명당, ‰)",
+        data: sortedRate.map((r) => r.net_migration_rate),
+        backgroundColor: sortedRate.map((r) => (r.net_migration_rate >= 0 ? "#2b6cb0" : "#e53e3e")),
+      }],
+    },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false },
+  });
+
+  // 2. 연도별 전국 청년(19~34세) · 영유아(0~5세) 인구 추이
+  if (mig.national_trend && mig.national_trend.length) {
+    destroyChart("migTrend");
+    APP.charts.migTrend = new Chart(document.getElementById("chartMigTrend"), {
+      type: "line",
+      data: {
+        labels: mig.national_trend.map((t) => t.year),
+        datasets: [
+          {
+            label: "청년 인구(19~34세, 만명)",
+            data: mig.national_trend.map((t) => t.youth_population ? +(t.youth_population / 10000).toFixed(1) : null),
+            borderColor: "#1b365d",
+            tension: 0.25,
+          },
+          {
+            label: "영유아 인구(0~5세, 만명)",
+            data: mig.national_trend.map((t) => t.infant_population ? +(t.infant_population / 10000).toFixed(1) : null),
+            borderColor: "#3a7d6b",
+            tension: 0.25,
+          },
+        ],
+      },
+      options: { responsive: true, maintainAspectRatio: false },
+    });
+  }
+
+  // 3. 전입·전출 막대
+  destroyChart("inOut");
+  APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
+    type: "bar",
+    data: {
+      labels: filteredRows.map((r) => r.region_name),
+      datasets: [
+        { label: "총전입(명)", data: filteredRows.map((r) => r.inflow), backgroundColor: "#3a7d6b" },
+        { label: "총전출(명)", data: filteredRows.map((r) => r.outflow), backgroundColor: "#a0aec0" },
+      ],
+    },
+    options: { responsive: true, maintainAspectRatio: false },
+  });
+
+  // 4. 신혼부부 소득구간별 평균 출생아 수 추이 (2015~2024)
+  const ib = mig.income_births_trend;
+  if (ib && ib["합계"]) {
+    const years = Object.keys(ib["합계"]).sort();
+    const targetBrackets = [
+      "합계",
+      "1,000~3,000만원 미만",
+      "3,000~5,000만원 미만",
+      "5,000~7,000만원 미만",
+      "7,000~10,000만원 미만",
+      "10,000만원이상",
+    ].filter((k) => ib[k]);
+    destroyChart("reason");
+    APP.charts.reason = new Chart(document.getElementById("chartReason"), {
+      type: "line",
+      data: {
+        labels: years,
+        datasets: targetBrackets.map((b, idx) => ({
+          label: b === "합계" ? "전체 평균 출생아 수" : b,
+          data: years.map((y) => ib[b][y]?.avg_births ?? null),
+          borderColor: PALETTE[idx % PALETTE.length],
+          tension: 0.25,
+        })),
+      },
+      options: { responsive: true, maintainAspectRatio: false },
+    });
+  }
+}
+
+async function loadCorrelation() {
+  const yKey = document.getElementById("corrMetricSelect").value;
+  const res = await fetchJson("/api/correlation", {
+    method: "POST",
+    body: JSON.stringify({ x_key: "total_net_migration_rate", y_key: yKey }),
+  });
+  const summaryEl = document.getElementById("corrSummary");
+  if (!res.ok || !res.data?.points) {
+    summaryEl.textContent = res.error || "상관관계 데이터를 불러올 수 없습니다.";
+    return;
+  }
+  const d = res.data;
+  summaryEl.textContent = `Pearson r = ${d.pearson_r?.toFixed(3)} (p=${d.pearson_p?.toFixed(3)}), Spearman ρ = ${d.spearman_r?.toFixed(3)}, 표본 수 n = ${d.n}. (${d.note})`;
+
+  destroyChart("correlation");
+  APP.charts.correlation = new Chart(document.getElementById("chartCorrelation"), {
+    type: "scatter",
+    data: {
+      datasets: [{
+        label: "지역별 분포",
+        data: d.points.map((p) => ({ x: p.x, y: p.y, label: p.region_name })),
+        backgroundColor: "#1b365d",
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.raw.label}: (${ctx.raw.x}, ${ctx.raw.y})`,
+          },
+        },
+      },
+    },
+  });
+}
+
+/* ==================== TAB 2: 지역별 비교 ==================== */
+function renderCompareRegionPool() {
+  const pool = document.getElementById("compareRegionPool");
+  const q = (document.getElementById("compareSearch").value || "").trim();
+  const filtered = APP.regions.filter((r) => !q || r.region_name.includes(q));
+  if (!filtered.length) {
+    pool.innerHTML = `<span class="muted-note">표시할 지역이 없습니다.</span>`;
+    return;
+  }
+  pool.innerHTML = filtered.map((r) => {
+    const sel = APP.selectedCompareCodes.includes(r.region_code) ? "selected" : "";
+    return `<button type="button" class="region-chip ${sel}" data-code="${r.region_code}">${r.region_name}</button>`;
+  }).join("");
+
+  pool.querySelectorAll(".region-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const code = chip.dataset.code;
+      if (APP.selectedCompareCodes.includes(code)) {
+        APP.selectedCompareCodes = APP.selectedCompareCodes.filter((c) => c !== code);
+      } else if (APP.selectedCompareCodes.length < 5) {
+        APP.selectedCompareCodes.push(code);
+      } else {
+        showBanner("compareError", "최대 5개 지역까지 선택할 수 있습니다.");
+        return;
+      }
+      hideBanner("compareError");
+      renderCompareRegionPool();
+    });
+  });
+}
+
+async function runRegionCompare() {
+  console.log("[COMPARE] 지역 비교 요청:", APP.selectedCompareCodes);
+  const res = await fetchJson("/api/region/compare", {
+    method: "POST",
+    body: JSON.stringify({ region_codes: APP.selectedCompareCodes }),
+  });
+  if (!res.ok) {
+    showBanner("compareError", res.error || "지역 비교 중 오류가 발생했습니다.");
+    return;
+  }
+  hideBanner("compareError");
+  const compared = res.data.compared || [];
+  renderCompareCharts(compared);
+  renderCompareTable(compared);
+  renderCompareCards(compared);
+}
+
+function renderCompareCharts(compared) {
+  console.log("[CHART] 지역 비교 차트 업데이트");
+  destroyChart("compareRadar");
+  APP.charts.compareRadar = new Chart(document.getElementById("chartCompareRadar"), {
+    type: "radar",
+    data: {
+      labels: DOMAIN_ORDER.map((d) => DOMAIN_LABELS[d]),
+      datasets: compared.map((c, idx) => ({
+        label: c.region_name,
+        data: DOMAIN_ORDER.map((d) => c.domain_scores[d] ?? 0),
+        borderColor: PALETTE[idx % PALETTE.length],
+        backgroundColor: PALETTE[idx % PALETTE.length] + "22",
+      })),
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } },
+  });
+
+  destroyChart("compareHousing");
+  APP.charts.compareHousing = new Chart(document.getElementById("chartCompareHousing"), {
+    type: "bar",
+    data: {
+      labels: compared.map((c) => c.region_name),
+      datasets: [
+        { label: "신혼부부 주택 소유율(%)", data: compared.map((c) => c.raw.newlywed_homeownership_pct), backgroundColor: "#1b365d" },
+        { label: "3억원 이하 주택 비중(%)", data: compared.map((c) => c.raw.housing_asset_under_300m_pct), backgroundColor: "#3a7d6b" },
+      ],
+    },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false },
+  });
+}
+
+function renderCompareTable(compared) {
+  const table = document.getElementById("compareTable");
+  const head = `<tr><th>비교 지표</th>${compared.map((c) => `<th>${c.region_name}</th>`).join("")}</tr>`;
+  const rowsSpec = [
+    ["데이터 충족률(%)", (c) => fmtNum(c.data_coverage_pct, "%")],
+    ["총인구 순이동자 수(2025)", (c) => fmtNum(c.raw.total_net_migration, "명")],
+    ["청년(19~34세) 인구 비중", (c) => fmtNum(c.raw.youth_pop_ratio, "%")],
+    ["영유아(0~5세) 인구", (c) => fmtNum(c.raw.infant_population, "명")],
+    ["신혼부부 소득 중앙값(2024)", (c) => fmtNum(c.raw.newlywed_income_median_man, "만원")],
+    ["7년이내 소득증가율(19~24)", (c) => fmtNum(c.raw.newlywed_7yr_income_growth_2019_2024_pct, "%")],
+    ["신혼부부 맞벌이 비율(2024)", (c) => fmtNum(c.raw.newlywed_dual_income_pct, "%")],
+    ["신혼부부 주택 소유율(2024)", (c) => fmtNum(c.raw.newlywed_homeownership_pct, "%")],
+    ["주택소유율 변화(15~24)", (c) => fmtNum(c.raw.newlywed_homeownership_change_2015_2024_pp, "%p")],
+    ["3억원 이하 주택 비중(2024)", (c) => fmtNum(c.raw.housing_asset_under_300m_pct, "%")],
+    ["1.5억원 이하 주택 비중(2024)", (c) => fmtNum(c.raw.housing_asset_under_150m_pct, "%")],
+    ["대표 시군구 아파트 전세 중앙값", (c) => fmtNum(c.raw.apt_jeonse_median_man, "만원")],
+    ["아동 만명당 소아청소년과(심평원)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
+    ["인구 10만명당 산부인과(심평원)", (c) => fmtNum(c.raw.obgyn_per_100k, "개")],
+    ["교원 1인당 학생 수(KOSIS)", (c) => fmtNum(c.raw.students_per_teacher, "명")],
+    ["인구 천명당 도시공원면적", (c) => fmtNum(c.raw.park_area_per_1k, "천㎡")],
+    ["아동 만명당 어린이 교통사고", (c) => fmtNum(c.raw.child_traffic_accidents_per_10k, "건")],
+    ["자동차 천대당 교통사고", (c) => fmtNum(c.raw.traffic_accidents_per_1k_cars, "건")],
+    ["신혼부부 3인 이상 가구 비율", (c) => fmtNum(c.raw.newlywed_3plus_household_pct, "%")],
+    ["초기(1~3년차) 신혼부부 비중", (c) => fmtNum(c.raw.newlywed_early_stage_pct, "%")],
+    ["신혼부부 평균 출생아 수", (c) => fmtNum(c.raw.newlywed_avg_births, "명")],
+  ];
+  const body = rowsSpec.map(([lbl, fn]) =>
+    `<tr><td><strong>${lbl}</strong></td>${compared.map((c) => `<td>${fn(c)}</td>`).join("")}</tr>`
+  ).join("");
+  table.querySelector("thead").innerHTML = head;
+  table.querySelector("tbody").innerHTML = body;
+}
+
+function renderCompareCards(compared) {
+  const grid = document.getElementById("compareCardsGrid");
+  grid.innerHTML = compared.map((c) => `
+    <div class="card">
+      <div class="card-header"><h3>${c.region_name}</h3><span class="badge-note">충족률 ${c.data_coverage_pct}%</span></div>
+      <p><strong>강점:</strong> ${(c.strengths || []).join(" / ") || "-"}</p>
+      <p><strong>약점:</strong> ${(c.weaknesses || []).join(" / ") || "-"}</p>
+    </div>
+  `).join("");
+}
+
+/* ==================== TAB 3: 맞춤형 지역 추천 ==================== */
+function populateRecommendPresets() {
+  const sel = document.getElementById("recPreset");
+  sel.innerHTML = Object.entries(APP.presets)
+    .map(([k, v]) => `<option value="${k}">${v.label}</option>`)
+    .join("") + `<option value="custom">직접 설정</option>`;
+}
+
+function buildWeightSliders() {
+  const container = document.getElementById("weightSliders");
+  const defaultWeights = APP.presets.balanced?.weights || {
+    housing: 20, childcare: 15, education: 15, medical: 15, economy: 15, living: 10, safety: 10,
+  };
+  container.innerHTML = DOMAIN_ORDER.map((d) => `
+    <div class="slider-item">
+      <div class="slider-head">
+        <span>${DOMAIN_LABELS[d]}</span>
+        <span id="wVal_${d}">${defaultWeights[d] ?? 15}</span>
+      </div>
+      <input type="range" id="wSlider_${d}" min="0" max="50" value="${defaultWeights[d] ?? 15}" data-domain="${d}" />
+    </div>
+  `).join("");
+
+  container.querySelectorAll("input[type='range']").forEach((sl) => {
+    sl.addEventListener("input", () => {
+      document.getElementById(`wVal_${sl.dataset.domain}`).textContent = sl.value;
+      document.getElementById("recPreset").value = "custom";
+      console.log(`[WEIGHT] 가중치 변경: ${sl.dataset.domain}=${sl.value}`);
+    });
+  });
+}
+
+function applyPresetWeights() {
+  const key = document.getElementById("recPreset").value;
+  const preset = APP.presets[key];
+  if (!preset) return;
+  DOMAIN_ORDER.forEach((d) => {
+    const val = preset.weights[d] ?? 0;
+    document.getElementById(`wSlider_${d}`).value = val;
+    document.getElementById(`wVal_${d}`).textContent = val;
+  });
+  console.log(`[WEIGHT] 프리셋 적용: ${preset.label}`);
+}
+
+function applyChildAgeSuggestion() {
+  const age = document.getElementById("recChildAge").value;
+  if (age === "infant") document.getElementById("recPreset").value = "infant_care";
+  else if (age === "elementary") document.getElementById("recPreset").value = "education_focus";
+  else document.getElementById("recPreset").value = "balanced";
+  applyPresetWeights();
+}
+
+function toggleHousingInputs() {
+  const mode = document.getElementById("recHousingMode").value;
+  document.getElementById("grpMaxJeonse").classList.toggle("hidden", mode !== "jeonse");
+  document.getElementById("grpMaxSale").classList.toggle("hidden", mode !== "sale");
+  document.getElementById("grpMaxWolse").classList.toggle("hidden", mode !== "wolse");
+}
+
+function collectRecommendInput() {
+  const weights = {};
+  DOMAIN_ORDER.forEach((d) => {
+    weights[d] = Number(document.getElementById(`wSlider_${d}`).value);
+  });
+  return {
+    monthly_income_man: Number(document.getElementById("recIncome").value),
+    own_funds_man: Number(document.getElementById("recFunds").value),
+    housing_mode: document.getElementById("recHousingMode").value,
+    max_jeonse_man: Number(document.getElementById("recMaxJeonse").value),
+    max_sale_man: Number(document.getElementById("recMaxSale").value),
+    max_wolse_deposit_man: Number(document.getElementById("recMaxWolseDep").value),
+    max_wolse_monthly_man: Number(document.getElementById("recMaxWolseMon").value),
+    annual_rate_pct: Number(document.getElementById("recRate").value),
+    max_burden_ratio_pct: Number(document.getElementById("recBurdenLimit").value),
+    child_count: Number(document.getElementById("recChildCount")?.value || 0),
+    weights,
+  };
+}
+
+async function runRecommendation() {
+  const input = collectRecommendInput();
+  console.log("[RECOMMEND] 맞춤형 지역 추천 요청");
+  const res = await fetchJson("/api/region/recommend", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    showBanner("recommendError", res.error || "추천 계산 중 오류가 발생했습니다.");
+    return;
+  }
+  hideBanner("recommendError");
+  const data = res.data;
+  APP.lastRecommendResult = data;
+  renderRecommendResults(data);
+
+  if (APP.previousRecommendInput) {
+    const sensRes = await fetchJson("/api/sensitivity", {
+      method: "POST",
+      body: JSON.stringify({ base_input: APP.previousRecommendInput, alt_input: input }),
+    });
+    if (sensRes.ok) renderSensitivityTable(sensRes.data);
+  }
+  APP.previousRecommendInput = input;
+}
+
+function renderRecommendResults(data) {
+  const wStr = Object.entries(data.normalized_weights || {})
+    .map(([k, v]) => `${DOMAIN_LABELS[k]} ${v}%`)
+    .join(" · ");
+  document.getElementById("recWeightSummary").textContent = wStr;
+
+  const top5 = data.top5 || [];
+  const top5El = document.getElementById("top5Container");
+  if (!top5.length) {
+    top5El.innerHTML = `<p class="muted-note">예산 조건을 충족하는 지역이 없습니다. 아래 예산 미충족 지역을 참고하세요.</p>`;
+  } else {
+    top5El.innerHTML = top5.map((item) => `
+      <div class="rank-card rank-${item.rank}">
+        <span class="rank-badge">추천 ${item.rank}위</span>
+        <h4 class="rank-title">${item.region_name}</h4>
+        <div class="rank-score">${fmtNum(item.final_score, "점")}</div>
+        <div class="rank-meta">예상 주거비: ${fmtNum(item.budget?.expected_price_man, "만원")} · 월 부담률: ${fmtNum(item.budget?.burden_ratio_pct, "%")}</div>
+        <div class="rank-meta">데이터 충족률: ${item.data_coverage_pct}%</div>
+        <ul class="sw-list">
+          ${(item.strengths || []).map((s) => `<li>${s}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+  }
+
+  // Stacked bar chart
+  destroyChart("recStacked");
+  APP.charts.recStacked = new Chart(document.getElementById("chartRecStacked"), {
+    type: "bar",
+    data: {
+      labels: top5.map((r) => r.region_name),
+      datasets: DOMAIN_ORDER.map((d, idx) => ({
+        label: DOMAIN_LABELS[d],
+        data: top5.map((r) => r.weighted_contributions[d] ?? 0),
+        backgroundColor: PALETTE[idx % PALETTE.length],
+      })),
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { x: { stacked: true }, y: { stacked: true, max: 100 } },
+    },
+  });
+
+  // Radar TOP 3
+  destroyChart("recRadar");
+  APP.charts.recRadar = new Chart(document.getElementById("chartRecRadar"), {
+    type: "radar",
+    data: {
+      labels: DOMAIN_ORDER.map((d) => DOMAIN_LABELS[d]),
+      datasets: top5.slice(0, 3).map((r, idx) => ({
+        label: r.region_name,
+        data: DOMAIN_ORDER.map((d) => r.domain_scores[d] ?? 0),
+        borderColor: PALETTE[idx % PALETTE.length],
+        backgroundColor: PALETTE[idx % PALETTE.length] + "22",
+      })),
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } },
+  });
+
+  // Unmet / insufficient
+  const unmet = data.budget_unmet || [];
+  const insuff = data.insufficient_data || [];
+  const unmetEl = document.getElementById("unmetRegionsContainer");
+  unmetEl.innerHTML = `
+    <p class="muted-note">예산 미충족: ${unmet.length}개 지역 | 데이터 부족: ${insuff.length}개 지역</p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>지역</th><th>구분</th><th>종합점수</th><th>대표 주거비(만원)</th><th>데이터 충족률</th></tr></thead>
+      <tbody>
+        ${unmet.map((r) => `<tr><td>${r.region_name}</td><td>예산 초과</td><td>${fmtNum(r.final_score, "점")}</td><td>${fmtNum(r.budget?.expected_price_man, "만원")}</td><td>${r.data_coverage_pct}%</td></tr>`).join("")}
+        ${insuff.map((r) => `<tr><td>${r.region_name}</td><td>데이터 부족</td><td>${fmtNum(r.final_score, "점")}</td><td>${fmtNum(r.budget?.expected_price_man, "만원")}</td><td>${r.data_coverage_pct}%</td></tr>`).join("")}
+      </tbody>
+    </table></div>
+  `;
+}
+
+function renderSensitivityTable(sens) {
+  const el = document.getElementById("sensitivityContainer");
+  const rows = sens.comparisons || [];
+  el.innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>지역</th><th>이전 순위</th><th>현재 순위</th><th>순위 변화</th><th>점수 변화</th></tr></thead>
+      <tbody>
+        ${rows.slice(0, 8).map((r) => `
+          <tr>
+            <td>${r.region_name}</td>
+            <td>${r.base_rank ?? "-"}</td>
+            <td>${r.alt_rank ?? "-"}</td>
+            <td>${r.rank_diff > 0 ? `+${r.rank_diff} 상승` : r.rank_diff < 0 ? `${r.rank_diff} 하락` : "변동 없음"}</td>
+            <td>${r.score_diff !== null ? (r.score_diff >= 0 ? `+${r.score_diff}` : r.score_diff) : "-"}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function resetRecommendForm() {
+  document.getElementById("recIncome").value = 550;
+  document.getElementById("recFunds").value = 15000;
+  document.getElementById("recHousingMode").value = "jeonse";
+  document.getElementById("recMaxJeonse").value = 35000;
+  document.getElementById("recPreset").value = "balanced";
+  toggleHousingInputs();
+  applyPresetWeights();
+  APP.previousRecommendInput = null;
+  hideBanner("recommendError");
+}
+
+function showBanner(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function hideBanner(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+// ==================== AI 질문봇 ====================
+(function initAiChat() {
+  const toggle = document.getElementById("aiChatToggle");
+  const panel = document.getElementById("aiChatPanel");
+  const closeBtn = document.getElementById("aiChatClose");
+  const form = document.getElementById("aiChatForm");
+  const input = document.getElementById("aiChatInput");
+  const msgs = document.getElementById("aiChatMessages");
+  if (!toggle || !panel || !form) return;
+
+  toggle.addEventListener("click", () => panel.classList.toggle("hidden"));
+  closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
+
+  const appendMsg = (role, text) => {
+    const div = document.createElement("div");
+    div.className = `ai-msg ${role}`;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  };
+
+  async function sendQuestion(q) {
+    if (!q.trim()) return;
+    appendMsg("user", q);
+    const pending = appendMsg("bot", "데이터를 바탕으로 답변을 생성하고 있습니다...");
+    try {
+      const ctx = APP.lastRecommendResult ? { top5: APP.lastRecommendResult.top5?.map((r) => ({ region: r.region_name, score: r.final_score })) } : {};
+      const res = await fetchJson("/api/chat", {
+        method: "POST",
+        body: JSON.stringify({ question: q, context: ctx }),
+      });
+      pending.textContent = res.ok ? (res.data?.answer || "답변을 생성하지 못했습니다.") : `오류: ${res.error || "요청 실패"}`;
+    } catch (err) {
+      pending.textContent = `오류: ${err.message}`;
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = input.value;
+    input.value = "";
+    sendQuestion(q);
+  });
+
+  document.querySelectorAll(".ai-chip").forEach((btn) => {
+    btn.addEventListener("click", () => sendQuestion(btn.dataset.q || btn.textContent));
+  });
+})();

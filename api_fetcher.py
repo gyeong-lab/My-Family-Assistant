@@ -1,0 +1,398 @@
+"""Fetch live public data from HIRA, MOLIT, and SGIS OpenAPIs using keys in .env."""
+from __future__ import annotations
+
+import json
+import logging
+import math
+import os
+import statistics
+import urllib.parse
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+logger = logging.getLogger(__name__)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ENV_PATH = os.path.join(BASE_DIR, ".env")
+CACHE_DIR = os.path.join(BASE_DIR, "data", "raw", "api_cache")
+GEOJSON_OUT = os.path.join(BASE_DIR, "data", "processed", "sido_boundaries.geojson")
+
+# 17개 시도별 HIRA sidoCd 및 대표 시군구 LAWD_CD (국토부 아파트 전월세 실거래 표본)
+SIDO_API_MAP: List[Dict[str, str]] = [
+    {"code": "11", "name": "서울특별시", "hira": "110000", "lawd": "11680", "lawd_name": "강남구"},
+    {"code": "26", "name": "부산광역시", "hira": "210000", "lawd": "26350", "lawd_name": "해운대구"},
+    {"code": "27", "name": "대구광역시", "hira": "230000", "lawd": "27260", "lawd_name": "수성구"},
+    {"code": "28", "name": "인천광역시", "hira": "220000", "lawd": "28185", "lawd_name": "연수구"},
+    {"code": "29", "name": "광주광역시", "hira": "240000", "lawd": "29200", "lawd_name": "광산구"},
+    {"code": "30", "name": "대전광역시", "hira": "250000", "lawd": "30200", "lawd_name": "유성구"},
+    {"code": "31", "name": "울산광역시", "hira": "260000", "lawd": "31140", "lawd_name": "남구"},
+    {"code": "36", "name": "세종특별자치시", "hira": "410000", "lawd": "36110", "lawd_name": "세종시"},
+    {"code": "41", "name": "경기도", "hira": "310000", "lawd": "41135", "lawd_name": "성남시 분당구"},
+    {"code": "51", "name": "강원특별자치도", "hira": "320000", "lawd": "51110", "lawd_name": "춘천시"},
+    {"code": "43", "name": "충청북도", "hira": "330000", "lawd": "43111", "lawd_name": "청주시 상당구"},
+    {"code": "44", "name": "충청남도", "hira": "340000", "lawd": "44131", "lawd_name": "천안시 동남구"},
+    {"code": "52", "name": "전북특별자치도", "hira": "350000", "lawd": "52111", "lawd_name": "전주시 완산구"},
+    {"code": "46", "name": "전라남도", "hira": "360000", "lawd": "46110", "lawd_name": "목포시"},
+    {"code": "47", "name": "경상북도", "hira": "370000", "lawd": "47111", "lawd_name": "포항시 남구"},
+    {"code": "48", "name": "경상남도", "hira": "380000", "lawd": "48121", "lawd_name": "창원시 의창구"},
+    {"code": "50", "name": "제주특별자치도", "hira": "390000", "lawd": "50110", "lawd_name": "제주시"},
+]
+
+# SGIS adm_cd (2-digit) is already KOSIS standard code (11, 21, 22, 23, 24, 25, 26, 29, 31..39)
+SGIS_TO_STD_CODE = {}
+
+
+def load_env(path: str = ENV_PATH) -> Dict[str, str]:
+    env: Dict[str, str] = {}
+    for k in ("KOSIS_API_KEY", "HIRA_HOSPITAL_API_KEY", "MOLIT_APT_RENT_API_KEY", "SGIS_CONSUMER_KEY", "SGIS_CONSUMER_SECRET", "GEMINI_API_KEY"):
+        v = os.environ.get(k, "").strip()
+        if v:
+            env[k] = v
+    if not os.path.exists(path):
+        return env
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            s = line.strip()
+            if s and not s.startswith("#") and "=" in s:
+                k, v = s.split("=", 1)
+                val = v.strip()
+                if val and not val.startswith("여기에_"):
+                    env[k.strip()] = val
+    return env
+
+
+def _decode_key(key: str) -> str:
+    return urllib.parse.unquote(key) if "%" in key else key
+
+
+def _utmk_to_wgs84(x: float, y: float) -> List[float]:
+    """Convert Korea 2000 UTM-K (EPSG:5179) [x, y] to WGS84 [lon, lat]."""
+    a = 6378137.0
+    f = 1.0 / 298.257222101
+    e2 = 2 * f - f * f
+    ep2 = e2 / (1.0 - e2)
+    k0 = 0.9996
+    lat0 = math.radians(38.0)
+    lon0 = math.radians(127.5)
+    x0, y0 = 1000000.0, 2000000.0
+
+    m0 = a * (
+        (1 - e2 / 4 - 3 * e2**2 / 64 - 5 * e2**3 / 256) * lat0
+        - (3 * e2 / 8 + 3 * e2**2 / 32 + 45 * e2**3 / 1024) * math.sin(2 * lat0)
+        + (15 * e2**2 / 256 + 45 * e2**3 / 1024) * math.sin(4 * lat0)
+        - (35 * e2**3 / 3072) * math.sin(6 * lat0)
+    )
+    m = m0 + (y - y0) / k0
+    mu = m / (a * (1 - e2 / 4 - 3 * e2**2 / 64 - 5 * e2**3 / 256))
+    e1 = (1 - math.sqrt(1 - e2)) / (1 + math.sqrt(1 - e2))
+
+    phi1 = (
+        mu
+        + (3 * e1 / 2 - 27 * e1**3 / 32) * math.sin(2 * mu)
+        + (21 * e1**2 / 16 - 55 * e1**4 / 32) * math.sin(4 * mu)
+        + (151 * e1**3 / 96) * math.sin(6 * mu)
+        + (1097 * e1**4 / 512) * math.sin(8 * mu)
+    )
+    sin_p = math.sin(phi1)
+    cos_p = math.cos(phi1)
+    tan_p = math.tan(phi1)
+
+    n1 = a / math.sqrt(1 - e2 * sin_p**2)
+    t1 = tan_p**2
+    c1 = ep2 * cos_p**2
+    r1 = a * (1 - e2) / ((1 - e2 * sin_p**2) ** 1.5)
+    d = (x - x0) / (n1 * k0)
+
+    lat = phi1 - (n1 * tan_p / r1) * (
+        d**2 / 2
+        - (5 + 3 * t1 + 10 * c1 - 4 * c1**2 - 9 * ep2) * d**4 / 24
+        + (61 + 90 * t1 + 298 * c1 + 45 * t1**2 - 252 * ep2 - 3 * c1**2) * d**6 / 720
+    )
+    lon = lon0 + (
+        d
+        - (1 + 2 * t1 + c1) * d**3 / 6
+        + (5 - 2 * c1 + 28 * t1 - 3 * c1**2 + 8 * ep2 + 24 * t1**2) * d**5 / 120
+    ) / cos_p
+
+    return [round(math.degrees(lon), 6), round(math.degrees(lat), 6)]
+
+
+def _transform_coords(coords: Any, step: int = 3) -> Any:
+    if isinstance(coords, list) and coords and isinstance(coords[0], (int, float)):
+        return _utmk_to_wgs84(float(coords[0]), float(coords[1]))
+    if isinstance(coords, list) and coords and isinstance(coords[0], list) and coords[0] and isinstance(coords[0][0], (int, float)):
+        # Ring of points: thin slightly to keep GeoJSON fast in Leaflet while preserving shape
+        thinned = coords[::step]
+        if thinned[-1] != coords[-1]:
+            thinned.append(coords[-1])
+        return [_utmk_to_wgs84(float(p[0]), float(p[1])) for p in thinned]
+    return [_transform_coords(c, step=step) for c in coords]
+
+
+def _build_session() -> requests.Session:
+    s = requests.Session()
+    retry = Retry(total=2, backoff_factor=0.4, status_forcelist=[429, 500, 502, 503, 504])
+    adapter = HTTPAdapter(max_retries=retry, pool_connections=16, pool_maxsize=16)
+    s.mount("https://", adapter)
+    s.mount("http://", adapter)
+    return s
+
+
+def fetch_hira_medical(api_key: str) -> Dict[str, Dict[str, Any]]:
+    """Fetch 17-sido counts of pediatrics, obgyn, and general hospitals from HIRA."""
+    url = "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList"
+    key = _decode_key(api_key)
+    session = _build_session()
+    queries = [
+        ("pediatrics_count", {"dgsbjtCd": "11"}),
+        ("obgyn_count", {"dgsbjtCd": "10"}),
+        ("general_hosp_count", {"clCd": "11"}),
+        ("tertiary_hosp_count", {"clCd": "01"}),
+    ]
+
+    def _fetch_one(s: Dict[str, str]) -> Tuple[str, Dict[str, Any]]:
+        rec: Dict[str, Any] = {}
+        for field, extra in queries:
+            params = {
+                "serviceKey": key,
+                "sidoCd": s["hira"],
+                "numOfRows": 1,
+                "pageNo": 1,
+                "_type": "json",
+                **extra,
+            }
+            try:
+                r = session.get(url, params=params, timeout=8)
+                if r.status_code == 200:
+                    total = r.json().get("response", {}).get("body", {}).get("totalCount")
+                    rec[field] = int(total) if total is not None else None
+                else:
+                    rec[field] = None
+            except Exception as exc:
+                logger.warning("[HIRA] %s %s failed: %s", s["name"], field, exc)
+                rec[field] = None
+        gen = rec.get("general_hosp_count") or 0
+        ter = rec.get("tertiary_hosp_count") or 0
+        if rec.get("general_hosp_count") is not None or rec.get("tertiary_hosp_count") is not None:
+            rec["total_general_hospitals"] = gen + ter
+        return s["code"], rec
+
+    out: Dict[str, Dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for code, rec in ex.map(_fetch_one, SIDO_API_MAP):
+            out[code] = rec
+    return out
+
+
+def fetch_molit_rent(api_key: str, deal_ymd: str = "202501") -> Dict[str, Dict[str, Any]]:
+    """Fetch sample apartment jeonse/wolse transactions per sido representative sigungu."""
+    url = "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
+    key = _decode_key(api_key)
+    session = _build_session()
+
+    def _fetch_one(s: Dict[str, str]) -> Tuple[str, Dict[str, Any]]:
+        params = {
+            "serviceKey": key,
+            "LAWD_CD": s["lawd"],
+            "DEAL_YMD": deal_ymd,
+            "numOfRows": 200,
+            "pageNo": 1,
+        }
+        jeonse_deps: List[float] = []
+        wolse_deps: List[float] = []
+        wolse_mons: List[float] = []
+        try:
+            r = session.get(url, params=params, timeout=10)
+            if r.status_code == 200:
+                root = ET.fromstring(r.text)
+                for item in root.findall(".//item"):
+                    dep_txt = (item.findtext("deposit") or "").replace(",", "").strip()
+                    mon_txt = (item.findtext("monthlyRent") or "").replace(",", "").strip()
+                    if not dep_txt:
+                        continue
+                    dep = float(dep_txt)
+                    mon = float(mon_txt) if mon_txt else 0.0
+                    if mon == 0:
+                        jeonse_deps.append(dep)
+                    else:
+                        wolse_deps.append(dep)
+                        wolse_mons.append(mon)
+        except Exception as exc:
+            logger.warning("[MOLIT] %s (%s) failed: %s", s["name"], s["lawd_name"], exc)
+
+        return s["code"], {
+            "sample_district": f"{s['name']} {s['lawd_name']} ({deal_ymd})",
+            "apt_jeonse_median_man": round(statistics.median(jeonse_deps), 0) if jeonse_deps else None,
+            "apt_jeonse_tx_count": len(jeonse_deps),
+            "apt_wolse_deposit_median_man": round(statistics.median(wolse_deps), 0) if wolse_deps else None,
+            "apt_wolse_monthly_median_man": round(statistics.median(wolse_mons), 0) if wolse_mons else None,
+            "apt_wolse_tx_count": len(wolse_mons),
+        }
+
+    out: Dict[str, Dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for code, rec in ex.map(_fetch_one, SIDO_API_MAP):
+            out[code] = rec
+    return out
+
+
+def fetch_sgis_geojson(consumer_key: str, consumer_secret: str) -> Optional[Dict[str, Any]]:
+    """Fetch 17-sido administrative boundaries from SGIS and convert UTM-K to WGS84."""
+    auth_r = requests.get(
+        "https://sgisapi.kostat.go.kr/OpenAPI3/auth/authentication.json",
+        params={"consumer_key": consumer_key, "consumer_secret": consumer_secret},
+        timeout=12,
+    )
+    if auth_r.status_code != 200:
+        return None
+    token = auth_r.json().get("result", {}).get("accessToken")
+    if not token:
+        return None
+
+    geo_r = requests.get(
+        "https://sgisapi.kostat.go.kr/OpenAPI3/boundary/hadmarea.geojson",
+        params={"accessToken": token, "year": "2024", "low_search": "1"},
+        timeout=25,
+    )
+    if geo_r.status_code != 200:
+        return None
+    raw_gj = geo_r.json()
+    features = []
+    for feat in raw_gj.get("features", []):
+        props = feat.get("properties", {})
+        adm_cd = str(props.get("adm_cd", "")).strip()
+        std_code = SGIS_TO_STD_CODE.get(adm_cd, adm_cd)
+        geom = feat.get("geometry", {})
+        new_coords = _transform_coords(geom.get("coordinates", []), step=4)
+        features.append({
+            "type": "Feature",
+            "properties": {
+                "region_code": std_code,
+                "adm_cd": adm_cd,
+                "adm_nm": props.get("adm_nm", ""),
+            },
+            "geometry": {
+                "type": geom.get("type"),
+                "coordinates": new_coords,
+            },
+        })
+    return {"type": "FeatureCollection", "features": features}
+
+
+# KOSIS C1_NM -> 2-digit KOSIS sido code
+KOSIS_NAME_TO_CODE = {
+    "서울특별시": "11", "부산광역시": "21", "대구광역시": "22", "인천광역시": "23",
+    "광주광역시": "24", "대전광역시": "25", "울산광역시": "26", "세종특별자치시": "29",
+    "경기도": "31", "강원특별자치도": "32", "강원도": "32", "충청북도": "33",
+    "충청남도": "34", "전북특별자치도": "35", "전라북도": "35", "전라남도": "36",
+    "경상북도": "37", "경상남도": "38", "제주특별자치도": "39",
+}
+
+
+def fetch_kosis_domain_indicators(api_key: str) -> Dict[str, Dict[str, Any]]:
+    """Fetch 17-sido education (DT_1YL21171), living (DT_1YL21281), and safety (DT_1YL202107, DT_1YL21051) from KOSIS."""
+    session = _build_session()
+    url = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
+    specs = [
+        ("DT_1YL21171", "students_per_teacher", lambda itm: "교원1인당 학생수" in itm),
+        ("DT_1YL21281", "park_area_per_1k", lambda itm: "도시공원조성면적" in itm and "인구천명당" in itm),
+        ("DT_1YL202107", "child_traffic_accidents", lambda itm: itm.strip() == "사고건수"),
+        ("DT_1YL21051", "traffic_accidents_per_1k_cars", lambda itm: "자동차 천대당" in itm),
+    ]
+    out: Dict[str, Dict[str, Any]] = {}
+    for tbl_id, field, itm_pred in specs:
+        try:
+            r = session.get(
+                url,
+                params={
+                    "method": "getList",
+                    "apiKey": api_key,
+                    "itmId": "ALL",
+                    "objL1": "ALL",
+                    "objL2": "",
+                    "objL3": "",
+                    "format": "json",
+                    "jsonVD": "Y",
+                    "prdSe": "Y",
+                    "startPrdDe": "2024",
+                    "endPrdDe": "2025",
+                    "orgId": "101",
+                    "tblId": tbl_id,
+                },
+                timeout=15,
+            )
+            rows = r.json() if r.status_code == 200 else []
+            if not isinstance(rows, list):
+                continue
+            # Prefer latest period (2025 if available, else 2024) per sido
+            best: Dict[str, Tuple[str, float]] = {}
+            for row in rows:
+                c1 = (row.get("C1_NM") or "").strip()
+                code = KOSIS_NAME_TO_CODE.get(c1)
+                if not code:
+                    continue
+                itm = row.get("ITM_NM") or ""
+                if not itm_pred(itm):
+                    continue
+                prd = str(row.get("PRD_DE") or "")
+                try:
+                    val = float(str(row.get("DT")).replace(",", ""))
+                except Exception:
+                    continue
+                if code not in best or prd > best[code][0]:
+                    best[code] = (prd, val)
+            for code, (prd, val) in best.items():
+                out.setdefault(code, {})[field] = val
+                out[code][f"{field}_year"] = prd
+        except Exception as exc:
+            logger.warning("[KOSIS] %s failed: %s", tbl_id, exc)
+    return out
+
+
+def run_all() -> Dict[str, Any]:
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    env = load_env()
+    summary: Dict[str, Any] = {}
+
+    if env.get("HIRA_HOSPITAL_API_KEY"):
+        hira = fetch_hira_medical(env["HIRA_HOSPITAL_API_KEY"])
+        with open(os.path.join(CACHE_DIR, "hira_medical.json"), "w", encoding="utf-8") as f:
+            json.dump(hira, f, ensure_ascii=False, indent=2)
+        summary["hira_regions"] = len(hira)
+        logger.info("[API] Saved HIRA medical data for %d sidos", len(hira))
+
+    if env.get("MOLIT_APT_RENT_API_KEY"):
+        molit = fetch_molit_rent(env["MOLIT_APT_RENT_API_KEY"], deal_ymd="202501")
+        with open(os.path.join(CACHE_DIR, "molit_rent.json"), "w", encoding="utf-8") as f:
+            json.dump(molit, f, ensure_ascii=False, indent=2)
+        summary["molit_regions"] = len(molit)
+        logger.info("[API] Saved MOLIT apt rent data for %d sidos", len(molit))
+
+    if env.get("SGIS_CONSUMER_KEY") and env.get("SGIS_CONSUMER_SECRET"):
+        gj = fetch_sgis_geojson(env["SGIS_CONSUMER_KEY"], env["SGIS_CONSUMER_SECRET"])
+        if gj and gj.get("features"):
+            os.makedirs(os.path.dirname(GEOJSON_OUT), exist_ok=True)
+            with open(GEOJSON_OUT, "w", encoding="utf-8") as f:
+                json.dump(gj, f, ensure_ascii=False)
+            summary["sgis_features"] = len(gj["features"])
+            logger.info("[API] Saved SGIS WGS84 GeoJSON (%d features)", len(gj["features"]))
+
+    if env.get("KOSIS_API_KEY"):
+        kosis_dom = fetch_kosis_domain_indicators(env["KOSIS_API_KEY"])
+        with open(os.path.join(CACHE_DIR, "kosis_domains.json"), "w", encoding="utf-8") as f:
+            json.dump(kosis_dom, f, ensure_ascii=False, indent=2)
+        summary["kosis_domain_regions"] = len(kosis_dom)
+        logger.info("[API] Saved KOSIS education/living/safety data for %d sidos", len(kosis_dom))
+
+    return summary
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    res = run_all()
+    print("API fetch summary:", res)

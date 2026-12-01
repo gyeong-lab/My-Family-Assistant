@@ -1,0 +1,4575 @@
+[
+  {
+    "region_code": "11",
+    "region_name": "서울특별시",
+    "short_name": "서울",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "total_population": 9299548.0,
+    "youth_population": 2144676.0,
+    "youth_pop_ratio": 23.06,
+    "infant_population": 245680.0,
+    "child_population": 1022703.0,
+    "school_age_population": 777023.0,
+    "pop_growth_2021_2025_pct": -2.21,
+    "youth_pop_growth_2021_2025_pct": -4.38,
+    "total_inflow": 1244928.0,
+    "total_outflow": 1271697.0,
+    "total_net_migration": -26769.0,
+    "total_net_migration_rate": -2.88,
+    "inter_sido_inflow": 438327.0,
+    "inter_sido_outflow": 465096.0,
+    "inter_sido_net": -26769.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 59,
+    "general_hospitals_per_100k": 0.63,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 3169,
+    "pediatrics_per_10k_children": 30.99,
+    "obgyn_count": 1152,
+    "obgyn_per_100k": 12.39,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "서울특별시 강남구 (202501)",
+    "apt_jeonse_median_man": 81900.0,
+    "apt_jeonse_tx_count": 116,
+    "apt_wolse_deposit_man": 26984.0,
+    "apt_monthly_rent_man": 196.0,
+    "apt_wolse_tx_count": 84,
+    "students_per_teacher": 14.95,
+    "park_area_per_1k": 4.6,
+    "child_traffic_accidents": 1190.0,
+    "child_traffic_accidents_per_10k": 11.64,
+    "traffic_accidents_per_1k_cars": 9.1,
+    "newlywed_couples": 166163.0,
+    "newlywed_7yr_couples": 236051.0,
+    "newlywed_early_stage_pct": 43.45,
+    "newlywed_income_mean_man": 9643.0,
+    "newlywed_income_median_man": 7774.0,
+    "newlywed_7yr_income_median_2024": 7774.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 35.25,
+    "newlywed_dual_income_pct": 62.3,
+    "newlywed_avg_births": 0.58,
+    "newlywed_births_change_2015_2024": -0.19,
+    "newlywed_3plus_household_pct": 47.31,
+    "newlywed_homeownership_pct": 35.4,
+    "newlywed_homeownership_change_2015_2024_pp": -1.3,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 291341.0,
+        "dual_income_pct": 47.4,
+        "homeownership_pct": 36.7,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.77
+      },
+      "2016": {
+        "couples": 278294.0,
+        "dual_income_pct": 49.3,
+        "homeownership_pct": 38.3,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.76
+      },
+      "2017": {
+        "couples": 263148.0,
+        "dual_income_pct": 49.9,
+        "homeownership_pct": 39.2,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.74
+      },
+      "2018": {
+        "couples": 246867.0,
+        "dual_income_pct": 52.5,
+        "homeownership_pct": 39.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.7
+      },
+      "2019": {
+        "couples": 232454.0,
+        "dual_income_pct": 53.9,
+        "homeownership_pct": 37.3,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.67
+      },
+      "2020": {
+        "couples": 219101.0,
+        "dual_income_pct": 56.8,
+        "homeownership_pct": 36.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.63
+      },
+      "2021": {
+        "couples": 200477.0,
+        "dual_income_pct": 59.2,
+        "homeownership_pct": 37.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.62
+      },
+      "2022": {
+        "couples": 184084.0,
+        "dual_income_pct": 61.0,
+        "homeownership_pct": 36.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.62
+      },
+      "2023": {
+        "couples": 172151.0,
+        "dual_income_pct": 61.2,
+        "homeownership_pct": 34.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.6
+      },
+      "2024": {
+        "couples": 166163.0,
+        "dual_income_pct": 62.3,
+        "homeownership_pct": 35.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.58
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 7099.0,
+        "median_man": 5748.0
+      },
+      "2020": {
+        "mean_man": 7489.0,
+        "median_man": 6045.0
+      },
+      "2021": {
+        "mean_man": 8167.0,
+        "median_man": 6398.0
+      },
+      "2022": {
+        "mean_man": 8517.0,
+        "median_man": 6846.0
+      },
+      "2023": {
+        "mean_man": 9110.0,
+        "median_man": 7457.0
+      },
+      "2024": {
+        "mean_man": 9643.0,
+        "median_man": 7774.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 17.28,
+        "under_300m_pct": 44.43,
+        "over_600m_pct": 22.91
+      },
+      "2020": {
+        "under_150m_pct": 12.96,
+        "under_300m_pct": 31.68,
+        "over_600m_pct": 34.49
+      },
+      "2021": {
+        "under_150m_pct": 9.66,
+        "under_300m_pct": 25.01,
+        "over_600m_pct": 43.39
+      },
+      "2022": {
+        "under_150m_pct": 10.81,
+        "under_300m_pct": 30.32,
+        "over_600m_pct": 30.55
+      },
+      "2023": {
+        "under_150m_pct": 10.95,
+        "under_300m_pct": 31.36,
+        "over_600m_pct": 30.7
+      },
+      "2024": {
+        "under_150m_pct": 10.21,
+        "under_300m_pct": 30.16,
+        "over_600m_pct": 33.73
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 58.59,
+      "2016": 59.98,
+      "2017": 58.02,
+      "2018": 55.49,
+      "2019": 53.3,
+      "2020": 50.54,
+      "2021": 49.3,
+      "2022": 49.05,
+      "2023": 48.2,
+      "2024": 47.31
+    },
+    "housing_asset_under_150m_pct": 17.97,
+    "housing_asset_under_300m_pct": 42.72,
+    "housing_asset_over_600m_pct": 31.66,
+    "housing_asset_brackets": {
+      "6천만원 이하": 481.0,
+      "6천만원~1.5억원": 2070.0,
+      "1.5억~3억원": 3512.0,
+      "3억~6억원": 3637.0,
+      "6억원 초과": 4493.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 9857426.0,
+        "youth_19_34": 2318538.0,
+        "infant_0_5": 429218.0
+      },
+      "2018": {
+        "total": 9765623.0,
+        "youth_19_34": 2288179.0,
+        "infant_0_5": 394198.0
+      },
+      "2019": {
+        "total": 9729107.0,
+        "youth_19_34": 2294143.0,
+        "infant_0_5": 369938.0
+      },
+      "2020": {
+        "total": 9668465.0,
+        "youth_19_34": 2282199.0,
+        "infant_0_5": 339289.0
+      },
+      "2021": {
+        "total": 9509458.0,
+        "youth_19_34": 2242927.0,
+        "infant_0_5": 307525.0
+      },
+      "2022": {
+        "total": 9428372.0,
+        "youth_19_34": 2234407.0,
+        "infant_0_5": 282707.0
+      },
+      "2023": {
+        "total": 9386034.0,
+        "youth_19_34": 2217197.0,
+        "infant_0_5": 263305.0
+      },
+      "2024": {
+        "total": 9331828.0,
+        "youth_19_34": 2180403.0,
+        "infant_0_5": 250043.0
+      },
+      "2025": {
+        "total": 9299548.0,
+        "youth_19_34": 2144676.0,
+        "infant_0_5": 245680.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "21",
+    "region_name": "부산광역시",
+    "short_name": "부산",
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "total_population": 3241600.0,
+    "youth_population": 568933.0,
+    "youth_pop_ratio": 17.55,
+    "infant_population": 85975.0,
+    "child_population": 382289.0,
+    "school_age_population": 296314.0,
+    "pop_growth_2021_2025_pct": -3.25,
+    "youth_pop_growth_2021_2025_pct": -10.92,
+    "total_inflow": 362416.0,
+    "total_outflow": 374597.0,
+    "total_net_migration": -12181.0,
+    "total_net_migration_rate": -3.76,
+    "inter_sido_inflow": 106238.0,
+    "inter_sido_outflow": 118419.0,
+    "inter_sido_net": -12181.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 31,
+    "general_hospitals_per_100k": 0.96,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 1047,
+    "pediatrics_per_10k_children": 27.39,
+    "obgyn_count": 306,
+    "obgyn_per_100k": 9.44,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "부산광역시 해운대구 (202501)",
+    "apt_jeonse_median_man": 30400.0,
+    "apt_jeonse_tx_count": 86,
+    "apt_wolse_deposit_man": 2750.0,
+    "apt_monthly_rent_man": 85.0,
+    "apt_wolse_tx_count": 114,
+    "students_per_teacher": 15.34,
+    "park_area_per_1k": 12.1,
+    "child_traffic_accidents": 400.0,
+    "child_traffic_accidents_per_10k": 10.46,
+    "traffic_accidents_per_1k_cars": 5.9,
+    "newlywed_couples": 51689.0,
+    "newlywed_7yr_couples": 75962.0,
+    "newlywed_early_stage_pct": 40.41,
+    "newlywed_income_mean_man": 6843.0,
+    "newlywed_income_median_man": 6045.0,
+    "newlywed_7yr_income_median_2024": 6045.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 32.25,
+    "newlywed_dual_income_pct": 55.2,
+    "newlywed_avg_births": 0.76,
+    "newlywed_births_change_2015_2024": -0.17,
+    "newlywed_3plus_household_pct": 53.4,
+    "newlywed_homeownership_pct": 43.6,
+    "newlywed_homeownership_change_2015_2024_pp": -4.9,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 90578.0,
+        "dual_income_pct": 39.5,
+        "homeownership_pct": 48.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      },
+      "2016": {
+        "couples": 88339.0,
+        "dual_income_pct": 40.5,
+        "homeownership_pct": 49.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2017": {
+        "couples": 83545.0,
+        "dual_income_pct": 40.6,
+        "homeownership_pct": 49.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.91
+      },
+      "2018": {
+        "couples": 77755.0,
+        "dual_income_pct": 43.3,
+        "homeownership_pct": 47.7,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.88
+      },
+      "2019": {
+        "couples": 72403.0,
+        "dual_income_pct": 44.8,
+        "homeownership_pct": 44.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.84
+      },
+      "2020": {
+        "couples": 67632.0,
+        "dual_income_pct": 47.8,
+        "homeownership_pct": 43.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.81
+      },
+      "2021": {
+        "couples": 62431.0,
+        "dual_income_pct": 50.7,
+        "homeownership_pct": 42.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.79
+      },
+      "2022": {
+        "couples": 58215.0,
+        "dual_income_pct": 53.0,
+        "homeownership_pct": 41.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.78
+      },
+      "2023": {
+        "couples": 54388.0,
+        "dual_income_pct": 54.0,
+        "homeownership_pct": 42.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.77
+      },
+      "2024": {
+        "couples": 51689.0,
+        "dual_income_pct": 55.2,
+        "homeownership_pct": 43.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.76
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5110.0,
+        "median_man": 4571.0
+      },
+      "2020": {
+        "mean_man": 5436.0,
+        "median_man": 4666.0
+      },
+      "2021": {
+        "mean_man": 5838.0,
+        "median_man": 5037.0
+      },
+      "2022": {
+        "mean_man": 6170.0,
+        "median_man": 5361.0
+      },
+      "2023": {
+        "mean_man": 6563.0,
+        "median_man": 5607.0
+      },
+      "2024": {
+        "mean_man": 6843.0,
+        "median_man": 6045.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 43.8,
+        "under_300m_pct": 80.95,
+        "over_600m_pct": 3.85
+      },
+      "2020": {
+        "under_150m_pct": 37.78,
+        "under_300m_pct": 70.19,
+        "over_600m_pct": 8.7
+      },
+      "2021": {
+        "under_150m_pct": 29.69,
+        "under_300m_pct": 60.22,
+        "over_600m_pct": 12.39
+      },
+      "2022": {
+        "under_150m_pct": 32.84,
+        "under_300m_pct": 69.86,
+        "over_600m_pct": 6.79
+      },
+      "2023": {
+        "under_150m_pct": 32.06,
+        "under_300m_pct": 68.76,
+        "over_600m_pct": 6.46
+      },
+      "2024": {
+        "under_150m_pct": 30.64,
+        "under_300m_pct": 68.35,
+        "over_600m_pct": 6.41
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 64.89,
+      "2016": 66.22,
+      "2017": 64.49,
+      "2018": 62.26,
+      "2019": 59.76,
+      "2020": 57.56,
+      "2021": 55.77,
+      "2022": 54.59,
+      "2023": 54.45,
+      "2024": 53.4
+    },
+    "housing_asset_under_150m_pct": 46.51,
+    "housing_asset_under_300m_pct": 75.53,
+    "housing_asset_over_600m_pct": 6.56,
+    "housing_asset_brackets": {
+      "6천만원 이하": 818.0,
+      "6천만원~1.5억원": 2862.0,
+      "1.5억~3억원": 2297.0,
+      "3억~6억원": 1418.0,
+      "6억원 초과": 519.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 3470653.0,
+        "youth_19_34": 698459.0,
+        "infant_0_5": 152465.0
+      },
+      "2018": {
+        "total": 3441453.0,
+        "youth_19_34": 678237.0,
+        "infant_0_5": 142927.0
+      },
+      "2019": {
+        "total": 3413841.0,
+        "youth_19_34": 666000.0,
+        "infant_0_5": 134093.0
+      },
+      "2020": {
+        "total": 3391946.0,
+        "youth_19_34": 654724.0,
+        "infant_0_5": 123962.0
+      },
+      "2021": {
+        "total": 3350380.0,
+        "youth_19_34": 638708.0,
+        "infant_0_5": 112344.0
+      },
+      "2022": {
+        "total": 3317812.0,
+        "youth_19_34": 624161.0,
+        "infant_0_5": 102950.0
+      },
+      "2023": {
+        "total": 3293362.0,
+        "youth_19_34": 607924.0,
+        "infant_0_5": 94922.0
+      },
+      "2024": {
+        "total": 3266598.0,
+        "youth_19_34": 587668.0,
+        "infant_0_5": 88787.0
+      },
+      "2025": {
+        "total": 3241600.0,
+        "youth_19_34": 568933.0,
+        "infant_0_5": 85975.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "22",
+    "region_name": "대구광역시",
+    "short_name": "대구",
+    "lat": 35.8714,
+    "lng": 128.6014,
+    "total_population": 2353032.0,
+    "youth_population": 424574.0,
+    "youth_pop_ratio": 18.04,
+    "infant_population": 67035.0,
+    "child_population": 303763.0,
+    "school_age_population": 236728.0,
+    "pop_growth_2021_2025_pct": -1.36,
+    "youth_pop_growth_2021_2025_pct": -9.48,
+    "total_inflow": 268468.0,
+    "total_outflow": 272740.0,
+    "total_net_migration": -4272.0,
+    "total_net_migration_rate": -1.82,
+    "inter_sido_inflow": 84912.0,
+    "inter_sido_outflow": 89184.0,
+    "inter_sido_net": -4272.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 20,
+    "general_hospitals_per_100k": 0.85,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 794,
+    "pediatrics_per_10k_children": 26.14,
+    "obgyn_count": 209,
+    "obgyn_per_100k": 8.88,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "대구광역시 수성구 (202501)",
+    "apt_jeonse_median_man": 30000.0,
+    "apt_jeonse_tx_count": 113,
+    "apt_wolse_deposit_man": 2000.0,
+    "apt_monthly_rent_man": 90.0,
+    "apt_wolse_tx_count": 87,
+    "students_per_teacher": 14.08,
+    "park_area_per_1k": 9.8,
+    "child_traffic_accidents": 552.0,
+    "child_traffic_accidents_per_10k": 18.17,
+    "traffic_accidents_per_1k_cars": 6.9,
+    "newlywed_couples": 39464.0,
+    "newlywed_7yr_couples": 58397.0,
+    "newlywed_early_stage_pct": 41.77,
+    "newlywed_income_mean_man": 6657.0,
+    "newlywed_income_median_man": 5799.0,
+    "newlywed_7yr_income_median_2024": 5799.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 35.05,
+    "newlywed_dual_income_pct": 55.1,
+    "newlywed_avg_births": 0.75,
+    "newlywed_births_change_2015_2024": -0.21,
+    "newlywed_3plus_household_pct": 52.62,
+    "newlywed_homeownership_pct": 51.7,
+    "newlywed_homeownership_change_2015_2024_pp": 5.0,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 62811.0,
+        "dual_income_pct": 37.6,
+        "homeownership_pct": 46.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.96
+      },
+      "2016": {
+        "couples": 61356.0,
+        "dual_income_pct": 38.9,
+        "homeownership_pct": 47.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2017": {
+        "couples": 59102.0,
+        "dual_income_pct": 39.7,
+        "homeownership_pct": 48.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      },
+      "2018": {
+        "couples": 56985.0,
+        "dual_income_pct": 41.7,
+        "homeownership_pct": 48.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.9
+      },
+      "2019": {
+        "couples": 54078.0,
+        "dual_income_pct": 43.3,
+        "homeownership_pct": 48.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.87
+      },
+      "2020": {
+        "couples": 49774.0,
+        "dual_income_pct": 46.4,
+        "homeownership_pct": 47.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.84
+      },
+      "2021": {
+        "couples": 45094.0,
+        "dual_income_pct": 49.3,
+        "homeownership_pct": 47.2,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.83
+      },
+      "2022": {
+        "couples": 41617.0,
+        "dual_income_pct": 51.7,
+        "homeownership_pct": 46.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.81
+      },
+      "2023": {
+        "couples": 39645.0,
+        "dual_income_pct": 52.8,
+        "homeownership_pct": 46.2,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.79
+      },
+      "2024": {
+        "couples": 39464.0,
+        "dual_income_pct": 55.1,
+        "homeownership_pct": 51.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.75
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4937.0,
+        "median_man": 4294.0
+      },
+      "2020": {
+        "mean_man": 5218.0,
+        "median_man": 4560.0
+      },
+      "2021": {
+        "mean_man": 5624.0,
+        "median_man": 4859.0
+      },
+      "2022": {
+        "mean_man": 5833.0,
+        "median_man": 5099.0
+      },
+      "2023": {
+        "mean_man": 6443.0,
+        "median_man": 5655.0
+      },
+      "2024": {
+        "mean_man": 6657.0,
+        "median_man": 5799.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 35.86,
+        "under_300m_pct": 80.01,
+        "over_600m_pct": 3.89
+      },
+      "2020": {
+        "under_150m_pct": 32.03,
+        "under_300m_pct": 74.78,
+        "over_600m_pct": 5.81
+      },
+      "2021": {
+        "under_150m_pct": 25.55,
+        "under_300m_pct": 70.01,
+        "over_600m_pct": 6.83
+      },
+      "2022": {
+        "under_150m_pct": 37.87,
+        "under_300m_pct": 83.58,
+        "over_600m_pct": 3.42
+      },
+      "2023": {
+        "under_150m_pct": 37.22,
+        "under_300m_pct": 80.57,
+        "over_600m_pct": 3.25
+      },
+      "2024": {
+        "under_150m_pct": 32.63,
+        "under_300m_pct": 74.6,
+        "over_600m_pct": 3.8
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 66.18,
+      "2016": 67.61,
+      "2017": 65.72,
+      "2018": 63.05,
+      "2019": 61.3,
+      "2020": 59.53,
+      "2021": 58.07,
+      "2022": 57.13,
+      "2023": 55.23,
+      "2024": 52.62
+    },
+    "housing_asset_under_150m_pct": 49.14,
+    "housing_asset_under_300m_pct": 80.26,
+    "housing_asset_over_600m_pct": 5.0,
+    "housing_asset_brackets": {
+      "6천만원 이하": 518.0,
+      "6천만원~1.5억원": 2294.0,
+      "1.5억~3억원": 1781.0,
+      "3억~6억원": 845.0,
+      "6억원 초과": 286.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 2475231.0,
+        "youth_19_34": 507114.0,
+        "infant_0_5": 115998.0
+      },
+      "2018": {
+        "total": 2461769.0,
+        "youth_19_34": 498896.0,
+        "infant_0_5": 109021.0
+      },
+      "2019": {
+        "total": 2438031.0,
+        "youth_19_34": 490926.0,
+        "infant_0_5": 102851.0
+      },
+      "2020": {
+        "total": 2418346.0,
+        "youth_19_34": 483649.0,
+        "infant_0_5": 94343.0
+      },
+      "2021": {
+        "total": 2385412.0,
+        "youth_19_34": 469026.0,
+        "infant_0_5": 85308.0
+      },
+      "2022": {
+        "total": 2363691.0,
+        "youth_19_34": 459859.0,
+        "infant_0_5": 77883.0
+      },
+      "2023": {
+        "total": 2374960.0,
+        "youth_19_34": 450839.0,
+        "infant_0_5": 72799.0
+      },
+      "2024": {
+        "total": 2363629.0,
+        "youth_19_34": 436879.0,
+        "infant_0_5": 69171.0
+      },
+      "2025": {
+        "total": 2353032.0,
+        "youth_19_34": 424574.0,
+        "infant_0_5": 67035.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "23",
+    "region_name": "인천광역시",
+    "short_name": "인천",
+    "lat": 37.4563,
+    "lng": 126.7052,
+    "total_population": 3051961.0,
+    "youth_population": 592100.0,
+    "youth_pop_ratio": 19.4,
+    "infant_population": 101090.0,
+    "child_population": 409579.0,
+    "school_age_population": 308489.0,
+    "pop_growth_2021_2025_pct": 3.51,
+    "youth_pop_growth_2021_2025_pct": -3.34,
+    "total_inflow": 395525.0,
+    "total_outflow": 363261.0,
+    "total_net_migration": 32264.0,
+    "total_net_migration_rate": 10.57,
+    "inter_sido_inflow": 162234.0,
+    "inter_sido_outflow": 129970.0,
+    "inter_sido_net": 32264.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 21,
+    "general_hospitals_per_100k": 0.69,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 887,
+    "pediatrics_per_10k_children": 21.66,
+    "obgyn_count": 203,
+    "obgyn_per_100k": 6.65,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "인천광역시 연수구 (202501)",
+    "apt_jeonse_median_man": 35000.0,
+    "apt_jeonse_tx_count": 118,
+    "apt_wolse_deposit_man": 5000.0,
+    "apt_monthly_rent_man": 142.0,
+    "apt_wolse_tx_count": 82,
+    "students_per_teacher": 14.0,
+    "park_area_per_1k": 13.4,
+    "child_traffic_accidents": 389.0,
+    "child_traffic_accidents_per_10k": 9.5,
+    "traffic_accidents_per_1k_cars": 4.4,
+    "newlywed_couples": 61064.0,
+    "newlywed_7yr_couples": 89922.0,
+    "newlywed_early_stage_pct": 40.66,
+    "newlywed_income_mean_man": 6489.0,
+    "newlywed_income_median_man": 5805.0,
+    "newlywed_7yr_income_median_2024": 5805.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 32.69,
+    "newlywed_dual_income_pct": 52.6,
+    "newlywed_avg_births": 0.75,
+    "newlywed_births_change_2015_2024": -0.2,
+    "newlywed_3plus_household_pct": 51.93,
+    "newlywed_homeownership_pct": 39.6,
+    "newlywed_homeownership_change_2015_2024_pp": -5.8,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 89747.0,
+        "dual_income_pct": 38.2,
+        "homeownership_pct": 45.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2016": {
+        "couples": 87898.0,
+        "dual_income_pct": 39.8,
+        "homeownership_pct": 45.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      },
+      "2017": {
+        "couples": 83619.0,
+        "dual_income_pct": 39.9,
+        "homeownership_pct": 46.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2018": {
+        "couples": 80023.0,
+        "dual_income_pct": 42.4,
+        "homeownership_pct": 46.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.88
+      },
+      "2019": {
+        "couples": 75794.0,
+        "dual_income_pct": 43.4,
+        "homeownership_pct": 44.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.86
+      },
+      "2020": {
+        "couples": 69296.0,
+        "dual_income_pct": 45.5,
+        "homeownership_pct": 42.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.84
+      },
+      "2021": {
+        "couples": 65347.0,
+        "dual_income_pct": 48.3,
+        "homeownership_pct": 40.8,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.81
+      },
+      "2022": {
+        "couples": 62844.0,
+        "dual_income_pct": 50.5,
+        "homeownership_pct": 38.4,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.79
+      },
+      "2023": {
+        "couples": 61084.0,
+        "dual_income_pct": 51.1,
+        "homeownership_pct": 38.2,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.77
+      },
+      "2024": {
+        "couples": 61064.0,
+        "dual_income_pct": 52.6,
+        "homeownership_pct": 39.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.75
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4822.0,
+        "median_man": 4375.0
+      },
+      "2020": {
+        "mean_man": 5133.0,
+        "median_man": 4432.0
+      },
+      "2021": {
+        "mean_man": 5393.0,
+        "median_man": 4732.0
+      },
+      "2022": {
+        "mean_man": 5693.0,
+        "median_man": 5071.0
+      },
+      "2023": {
+        "mean_man": 6254.0,
+        "median_man": 5554.0
+      },
+      "2024": {
+        "mean_man": 6489.0,
+        "median_man": 5805.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 42.84,
+        "under_300m_pct": 79.91,
+        "over_600m_pct": 3.28
+      },
+      "2020": {
+        "under_150m_pct": 36.33,
+        "under_300m_pct": 69.44,
+        "over_600m_pct": 5.69
+      },
+      "2021": {
+        "under_150m_pct": 25.1,
+        "under_300m_pct": 54.45,
+        "over_600m_pct": 11.02
+      },
+      "2022": {
+        "under_150m_pct": 30.05,
+        "under_300m_pct": 72.53,
+        "over_600m_pct": 4.62
+      },
+      "2023": {
+        "under_150m_pct": 28.65,
+        "under_300m_pct": 67.63,
+        "over_600m_pct": 5.09
+      },
+      "2024": {
+        "under_150m_pct": 25.0,
+        "under_300m_pct": 64.5,
+        "over_600m_pct": 5.12
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 64.21,
+      "2016": 65.16,
+      "2017": 63.57,
+      "2018": 61.24,
+      "2019": 59.1,
+      "2020": 57.42,
+      "2021": 55.31,
+      "2022": 53.94,
+      "2023": 52.94,
+      "2024": 51.93
+    },
+    "housing_asset_under_150m_pct": 41.04,
+    "housing_asset_under_300m_pct": 74.43,
+    "housing_asset_over_600m_pct": 5.38,
+    "housing_asset_brackets": {
+      "6천만원 이하": 1020.0,
+      "6천만원~1.5억원": 2857.0,
+      "1.5억~3억원": 3154.0,
+      "3억~6억원": 1908.0,
+      "6억원 초과": 508.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 2948542.0,
+        "youth_19_34": 642146.0,
+        "infant_0_5": 150553.0
+      },
+      "2018": {
+        "total": 2954642.0,
+        "youth_19_34": 634077.0,
+        "infant_0_5": 141271.0
+      },
+      "2019": {
+        "total": 2957026.0,
+        "youth_19_34": 630929.0,
+        "infant_0_5": 133224.0
+      },
+      "2020": {
+        "total": 2942828.0,
+        "youth_19_34": 619005.0,
+        "infant_0_5": 122051.0
+      },
+      "2021": {
+        "total": 2948375.0,
+        "youth_19_34": 612591.0,
+        "infant_0_5": 112522.0
+      },
+      "2022": {
+        "total": 2967314.0,
+        "youth_19_34": 610302.0,
+        "infant_0_5": 106904.0
+      },
+      "2023": {
+        "total": 2997410.0,
+        "youth_19_34": 606319.0,
+        "infant_0_5": 103151.0
+      },
+      "2024": {
+        "total": 3021010.0,
+        "youth_19_34": 598967.0,
+        "infant_0_5": 100917.0
+      },
+      "2025": {
+        "total": 3051961.0,
+        "youth_19_34": 592100.0,
+        "infant_0_5": 101090.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "24",
+    "region_name": "광주광역시",
+    "short_name": "광주",
+    "lat": 35.1595,
+    "lng": 126.8526,
+    "total_population": 1392013.0,
+    "youth_population": 279353.0,
+    "youth_pop_ratio": 20.07,
+    "infant_population": 42868.0,
+    "child_population": 200233.0,
+    "school_age_population": 157365.0,
+    "pop_growth_2021_2025_pct": -3.44,
+    "youth_pop_growth_2021_2025_pct": -9.07,
+    "total_inflow": 162873.0,
+    "total_outflow": 176551.0,
+    "total_net_migration": -13678.0,
+    "total_net_migration_rate": -9.83,
+    "inter_sido_inflow": 53727.0,
+    "inter_sido_outflow": 67405.0,
+    "inter_sido_net": -13678.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": null,
+    "general_hospitals_per_100k": 0.0,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": null,
+    "pediatrics_per_10k_children": null,
+    "obgyn_count": null,
+    "obgyn_per_100k": null,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "광주광역시 광산구 (202501)",
+    "apt_jeonse_median_man": null,
+    "apt_jeonse_tx_count": 0,
+    "apt_wolse_deposit_man": null,
+    "apt_monthly_rent_man": null,
+    "apt_wolse_tx_count": 0,
+    "students_per_teacher": 14.45,
+    "park_area_per_1k": 13.0,
+    "child_traffic_accidents": 339.0,
+    "child_traffic_accidents_per_10k": 16.93,
+    "traffic_accidents_per_1k_cars": 8.3,
+    "newlywed_couples": 25001.0,
+    "newlywed_7yr_couples": 36648.0,
+    "newlywed_early_stage_pct": 41.54,
+    "newlywed_income_mean_man": 6462.0,
+    "newlywed_income_median_man": 5762.0,
+    "newlywed_7yr_income_median_2024": 5762.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 29.34,
+    "newlywed_dual_income_pct": 56.5,
+    "newlywed_avg_births": 0.83,
+    "newlywed_births_change_2015_2024": -0.2,
+    "newlywed_3plus_household_pct": 54.52,
+    "newlywed_homeownership_pct": 53.7,
+    "newlywed_homeownership_change_2015_2024_pp": 1.9,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 40707.0,
+        "dual_income_pct": 41.8,
+        "homeownership_pct": 51.8,
+        "avg_owned_homes": 1.2,
+        "avg_births": 1.03
+      },
+      "2016": {
+        "couples": 39309.0,
+        "dual_income_pct": 42.5,
+        "homeownership_pct": 51.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 1.01
+      },
+      "2017": {
+        "couples": 37534.0,
+        "dual_income_pct": 43.6,
+        "homeownership_pct": 52.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.0
+      },
+      "2018": {
+        "couples": 35659.0,
+        "dual_income_pct": 46.4,
+        "homeownership_pct": 53.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.97
+      },
+      "2019": {
+        "couples": 33878.0,
+        "dual_income_pct": 48.0,
+        "homeownership_pct": 52.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.94
+      },
+      "2020": {
+        "couples": 31648.0,
+        "dual_income_pct": 50.9,
+        "homeownership_pct": 51.3,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.91
+      },
+      "2021": {
+        "couples": 29596.0,
+        "dual_income_pct": 53.1,
+        "homeownership_pct": 51.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.9
+      },
+      "2022": {
+        "couples": 27708.0,
+        "dual_income_pct": 55.1,
+        "homeownership_pct": 51.2,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.89
+      },
+      "2023": {
+        "couples": 25954.0,
+        "dual_income_pct": 55.4,
+        "homeownership_pct": 51.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.86
+      },
+      "2024": {
+        "couples": 25001.0,
+        "dual_income_pct": 56.5,
+        "homeownership_pct": 53.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.83
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5119.0,
+        "median_man": 4455.0
+      },
+      "2020": {
+        "mean_man": 5315.0,
+        "median_man": 4557.0
+      },
+      "2021": {
+        "mean_man": 5687.0,
+        "median_man": 4898.0
+      },
+      "2022": {
+        "mean_man": 6220.0,
+        "median_man": 5289.0
+      },
+      "2023": {
+        "mean_man": 6529.0,
+        "median_man": 5678.0
+      },
+      "2024": {
+        "mean_man": 6462.0,
+        "median_man": 5762.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 43.8,
+        "under_300m_pct": 84.74,
+        "over_600m_pct": 2.24
+      },
+      "2020": {
+        "under_150m_pct": 40.73,
+        "under_300m_pct": 79.22,
+        "over_600m_pct": 3.05
+      },
+      "2021": {
+        "under_150m_pct": 33.05,
+        "under_300m_pct": 70.59,
+        "over_600m_pct": 4.04
+      },
+      "2022": {
+        "under_150m_pct": 34.13,
+        "under_300m_pct": 79.96,
+        "over_600m_pct": 2.56
+      },
+      "2023": {
+        "under_150m_pct": 33.29,
+        "under_300m_pct": 80.19,
+        "over_600m_pct": 2.52
+      },
+      "2024": {
+        "under_150m_pct": 31.73,
+        "under_300m_pct": 80.13,
+        "over_600m_pct": 2.3
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 64.55,
+      "2016": 66.55,
+      "2017": 64.95,
+      "2018": 63.0,
+      "2019": 61.27,
+      "2020": 59.06,
+      "2021": 58.53,
+      "2022": 57.9,
+      "2023": 56.5,
+      "2024": 54.52
+    },
+    "housing_asset_under_150m_pct": 46.48,
+    "housing_asset_under_300m_pct": 82.55,
+    "housing_asset_over_600m_pct": 3.48,
+    "housing_asset_brackets": {
+      "6천만원 이하": 340.0,
+      "6천만원~1.5억원": 1410.0,
+      "1.5억~3억원": 1358.0,
+      "3억~6억원": 527.0,
+      "6억원 초과": 131.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1463770.0,
+        "youth_19_34": 315641.0,
+        "infant_0_5": 76483.0
+      },
+      "2018": {
+        "total": 1459336.0,
+        "youth_19_34": 311821.0,
+        "infant_0_5": 71502.0
+      },
+      "2019": {
+        "total": 1456468.0,
+        "youth_19_34": 312150.0,
+        "infant_0_5": 67419.0
+      },
+      "2020": {
+        "total": 1450062.0,
+        "youth_19_34": 310353.0,
+        "infant_0_5": 62164.0
+      },
+      "2021": {
+        "total": 1441611.0,
+        "youth_19_34": 307204.0,
+        "infant_0_5": 57894.0
+      },
+      "2022": {
+        "total": 1431050.0,
+        "youth_19_34": 302889.0,
+        "infant_0_5": 53473.0
+      },
+      "2023": {
+        "total": 1419237.0,
+        "youth_19_34": 295956.0,
+        "infant_0_5": 48933.0
+      },
+      "2024": {
+        "total": 1408422.0,
+        "youth_19_34": 288493.0,
+        "infant_0_5": 45378.0
+      },
+      "2025": {
+        "total": 1392013.0,
+        "youth_19_34": 279353.0,
+        "infant_0_5": 42868.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "25",
+    "region_name": "대전광역시",
+    "short_name": "대전",
+    "lat": 36.3504,
+    "lng": 127.3845,
+    "total_population": 1440729.0,
+    "youth_population": 308495.0,
+    "youth_pop_ratio": 21.41,
+    "infant_population": 46092.0,
+    "child_population": 193332.0,
+    "school_age_population": 147240.0,
+    "pop_growth_2021_2025_pct": -0.79,
+    "youth_pop_growth_2021_2025_pct": -2.97,
+    "total_inflow": 207372.0,
+    "total_outflow": 204548.0,
+    "total_net_migration": 2824.0,
+    "total_net_migration_rate": 1.96,
+    "inter_sido_inflow": 80012.0,
+    "inter_sido_outflow": 77188.0,
+    "inter_sido_net": 2824.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 10,
+    "general_hospitals_per_100k": 0.69,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 485,
+    "pediatrics_per_10k_children": 25.09,
+    "obgyn_count": 112,
+    "obgyn_per_100k": 7.77,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "대전광역시 유성구 (202501)",
+    "apt_jeonse_median_man": 29000.0,
+    "apt_jeonse_tx_count": 81,
+    "apt_wolse_deposit_man": 3000.0,
+    "apt_monthly_rent_man": 45.0,
+    "apt_wolse_tx_count": 119,
+    "students_per_teacher": 14.5,
+    "park_area_per_1k": 13.6,
+    "child_traffic_accidents": 304.0,
+    "child_traffic_accidents_per_10k": 15.72,
+    "traffic_accidents_per_1k_cars": 8.7,
+    "newlywed_couples": 27758.0,
+    "newlywed_7yr_couples": 39783.0,
+    "newlywed_early_stage_pct": 43.72,
+    "newlywed_income_mean_man": 6933.0,
+    "newlywed_income_median_man": 6190.0,
+    "newlywed_7yr_income_median_2024": 6190.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 29.82,
+    "newlywed_dual_income_pct": 58.1,
+    "newlywed_avg_births": 0.75,
+    "newlywed_births_change_2015_2024": -0.21,
+    "newlywed_3plus_household_pct": 51.34,
+    "newlywed_homeownership_pct": 39.6,
+    "newlywed_homeownership_change_2015_2024_pp": -3.7,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 43803.0,
+        "dual_income_pct": 41.5,
+        "homeownership_pct": 43.3,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.96
+      },
+      "2016": {
+        "couples": 42449.0,
+        "dual_income_pct": 42.7,
+        "homeownership_pct": 42.8,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.95
+      },
+      "2017": {
+        "couples": 40061.0,
+        "dual_income_pct": 43.0,
+        "homeownership_pct": 40.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.93
+      },
+      "2018": {
+        "couples": 37736.0,
+        "dual_income_pct": 45.5,
+        "homeownership_pct": 41.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.9
+      },
+      "2019": {
+        "couples": 35066.0,
+        "dual_income_pct": 47.2,
+        "homeownership_pct": 40.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.87
+      },
+      "2020": {
+        "couples": 32559.0,
+        "dual_income_pct": 51.2,
+        "homeownership_pct": 39.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.83
+      },
+      "2021": {
+        "couples": 30342.0,
+        "dual_income_pct": 53.2,
+        "homeownership_pct": 39.3,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.82
+      },
+      "2022": {
+        "couples": 28879.0,
+        "dual_income_pct": 55.2,
+        "homeownership_pct": 38.3,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.81
+      },
+      "2023": {
+        "couples": 27229.0,
+        "dual_income_pct": 55.5,
+        "homeownership_pct": 39.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.8
+      },
+      "2024": {
+        "couples": 27758.0,
+        "dual_income_pct": 58.1,
+        "homeownership_pct": 39.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.75
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5414.0,
+        "median_man": 4768.0
+      },
+      "2020": {
+        "mean_man": 5472.0,
+        "median_man": 4973.0
+      },
+      "2021": {
+        "mean_man": 5936.0,
+        "median_man": 5339.0
+      },
+      "2022": {
+        "mean_man": 5969.0,
+        "median_man": 5438.0
+      },
+      "2023": {
+        "mean_man": 6632.0,
+        "median_man": 5917.0
+      },
+      "2024": {
+        "mean_man": 6933.0,
+        "median_man": 6190.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 38.62,
+        "under_300m_pct": 77.99,
+        "over_600m_pct": 4.44
+      },
+      "2020": {
+        "under_150m_pct": 28.3,
+        "under_300m_pct": 63.69,
+        "over_600m_pct": 7.82
+      },
+      "2021": {
+        "under_150m_pct": 21.21,
+        "under_300m_pct": 53.22,
+        "over_600m_pct": 9.5
+      },
+      "2022": {
+        "under_150m_pct": 26.27,
+        "under_300m_pct": 73.3,
+        "over_600m_pct": 5.84
+      },
+      "2023": {
+        "under_150m_pct": 24.13,
+        "under_300m_pct": 70.16,
+        "over_600m_pct": 5.87
+      },
+      "2024": {
+        "under_150m_pct": 23.93,
+        "under_300m_pct": 70.46,
+        "over_600m_pct": 5.19
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 63.49,
+      "2016": 64.8,
+      "2017": 63.26,
+      "2018": 60.58,
+      "2019": 57.97,
+      "2020": 55.56,
+      "2021": 54.18,
+      "2022": 53.91,
+      "2023": 53.87,
+      "2024": 51.34
+    },
+    "housing_asset_under_150m_pct": 41.78,
+    "housing_asset_under_300m_pct": 76.47,
+    "housing_asset_over_600m_pct": 5.78,
+    "housing_asset_brackets": {
+      "6천만원 이하": 407.0,
+      "6천만원~1.5억원": 1125.0,
+      "1.5억~3억원": 1272.0,
+      "3억~6억원": 653.0,
+      "6억원 초과": 212.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1502227.0,
+        "youth_19_34": 332294.0,
+        "infant_0_5": 78013.0
+      },
+      "2018": {
+        "total": 1489936.0,
+        "youth_19_34": 326833.0,
+        "infant_0_5": 71977.0
+      },
+      "2019": {
+        "total": 1474870.0,
+        "youth_19_34": 323660.0,
+        "infant_0_5": 66304.0
+      },
+      "2020": {
+        "total": 1463882.0,
+        "youth_19_34": 320808.0,
+        "infant_0_5": 60634.0
+      },
+      "2021": {
+        "total": 1452251.0,
+        "youth_19_34": 317947.0,
+        "infant_0_5": 55312.0
+      },
+      "2022": {
+        "total": 1446072.0,
+        "youth_19_34": 315745.0,
+        "infant_0_5": 52168.0
+      },
+      "2023": {
+        "total": 1442216.0,
+        "youth_19_34": 313825.0,
+        "infant_0_5": 49085.0
+      },
+      "2024": {
+        "total": 1439157.0,
+        "youth_19_34": 310066.0,
+        "infant_0_5": 47013.0
+      },
+      "2025": {
+        "total": 1440729.0,
+        "youth_19_34": 308495.0,
+        "infant_0_5": 46092.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "26",
+    "region_name": "울산광역시",
+    "short_name": "울산",
+    "lat": 35.5384,
+    "lng": 129.3114,
+    "total_population": 1091948.0,
+    "youth_population": 191739.0,
+    "youth_pop_ratio": 17.56,
+    "infant_population": 33640.0,
+    "child_population": 155937.0,
+    "school_age_population": 122297.0,
+    "pop_growth_2021_2025_pct": -2.64,
+    "youth_pop_growth_2021_2025_pct": -11.04,
+    "total_inflow": 114205.0,
+    "total_outflow": 119679.0,
+    "total_net_migration": -5474.0,
+    "total_net_migration_rate": -5.01,
+    "inter_sido_inflow": 41059.0,
+    "inter_sido_outflow": 46533.0,
+    "inter_sido_net": -5474.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 9,
+    "general_hospitals_per_100k": 0.82,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 269,
+    "pediatrics_per_10k_children": 17.25,
+    "obgyn_count": 77,
+    "obgyn_per_100k": 7.05,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "울산광역시 남구 (202501)",
+    "apt_jeonse_median_man": 29000.0,
+    "apt_jeonse_tx_count": 111,
+    "apt_wolse_deposit_man": 2000.0,
+    "apt_monthly_rent_man": 58.0,
+    "apt_wolse_tx_count": 89,
+    "students_per_teacher": 12.78,
+    "park_area_per_1k": 10.7,
+    "child_traffic_accidents": 140.0,
+    "child_traffic_accidents_per_10k": 8.98,
+    "traffic_accidents_per_1k_cars": 4.6,
+    "newlywed_couples": 20572.0,
+    "newlywed_7yr_couples": 30352.0,
+    "newlywed_early_stage_pct": 40.84,
+    "newlywed_income_mean_man": 7636.0,
+    "newlywed_income_median_man": 7147.0,
+    "newlywed_7yr_income_median_2024": 7147.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 46.39,
+    "newlywed_dual_income_pct": 52.1,
+    "newlywed_avg_births": 0.8,
+    "newlywed_births_change_2015_2024": -0.19,
+    "newlywed_3plus_household_pct": 53.64,
+    "newlywed_homeownership_pct": 53.5,
+    "newlywed_homeownership_change_2015_2024_pp": -1.4,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 38537.0,
+        "dual_income_pct": 33.9,
+        "homeownership_pct": 54.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.99
+      },
+      "2016": {
+        "couples": 37507.0,
+        "dual_income_pct": 35.4,
+        "homeownership_pct": 54.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.98
+      },
+      "2017": {
+        "couples": 35376.0,
+        "dual_income_pct": 35.5,
+        "homeownership_pct": 55.3,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.97
+      },
+      "2018": {
+        "couples": 32861.0,
+        "dual_income_pct": 38.1,
+        "homeownership_pct": 55.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.94
+      },
+      "2019": {
+        "couples": 30431.0,
+        "dual_income_pct": 39.7,
+        "homeownership_pct": 54.2,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.91
+      },
+      "2020": {
+        "couples": 27835.0,
+        "dual_income_pct": 43.1,
+        "homeownership_pct": 55.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.88
+      },
+      "2021": {
+        "couples": 24721.0,
+        "dual_income_pct": 46.4,
+        "homeownership_pct": 55.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.87
+      },
+      "2022": {
+        "couples": 22614.0,
+        "dual_income_pct": 49.4,
+        "homeownership_pct": 54.4,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.85
+      },
+      "2023": {
+        "couples": 21203.0,
+        "dual_income_pct": 49.8,
+        "homeownership_pct": 51.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.83
+      },
+      "2024": {
+        "couples": 20572.0,
+        "dual_income_pct": 52.1,
+        "homeownership_pct": 53.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.8
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5239.0,
+        "median_man": 4882.0
+      },
+      "2020": {
+        "mean_man": 5692.0,
+        "median_man": 5359.0
+      },
+      "2021": {
+        "mean_man": 5944.0,
+        "median_man": 5625.0
+      },
+      "2022": {
+        "mean_man": 6601.0,
+        "median_man": 6022.0
+      },
+      "2023": {
+        "mean_man": 7223.0,
+        "median_man": 6607.0
+      },
+      "2024": {
+        "mean_man": 7636.0,
+        "median_man": 7147.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 47.71,
+        "under_300m_pct": 88.12,
+        "over_600m_pct": 1.71
+      },
+      "2020": {
+        "under_150m_pct": 37.68,
+        "under_300m_pct": 75.5,
+        "over_600m_pct": 3.67
+      },
+      "2021": {
+        "under_150m_pct": 30.96,
+        "under_300m_pct": 69.63,
+        "over_600m_pct": 4.46
+      },
+      "2022": {
+        "under_150m_pct": 34.64,
+        "under_300m_pct": 80.8,
+        "over_600m_pct": 2.36
+      },
+      "2023": {
+        "under_150m_pct": 35.02,
+        "under_300m_pct": 80.08,
+        "over_600m_pct": 2.25
+      },
+      "2024": {
+        "under_150m_pct": 31.14,
+        "under_300m_pct": 76.7,
+        "over_600m_pct": 2.54
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 65.11,
+      "2016": 66.01,
+      "2017": 64.58,
+      "2018": 62.72,
+      "2019": 60.22,
+      "2020": 59.21,
+      "2021": 57.8,
+      "2022": 56.66,
+      "2023": 55.56,
+      "2024": 53.64
+    },
+    "housing_asset_under_150m_pct": 50.89,
+    "housing_asset_under_300m_pct": 83.06,
+    "housing_asset_over_600m_pct": 2.44,
+    "housing_asset_brackets": {
+      "6천만원 이하": 522.0,
+      "6천만원~1.5억원": 1338.0,
+      "1.5억~3억원": 1176.0,
+      "3억~6억원": 531.0,
+      "6억원 초과": 89.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1165132.0,
+        "youth_19_34": 247497.0,
+        "infant_0_5": 66455.0
+      },
+      "2018": {
+        "total": 1155623.0,
+        "youth_19_34": 238571.0,
+        "infant_0_5": 61743.0
+      },
+      "2019": {
+        "total": 1148019.0,
+        "youth_19_34": 232783.0,
+        "infant_0_5": 57822.0
+      },
+      "2020": {
+        "total": 1136017.0,
+        "youth_19_34": 224683.0,
+        "infant_0_5": 52566.0
+      },
+      "2021": {
+        "total": 1121592.0,
+        "youth_19_34": 215527.0,
+        "infant_0_5": 46869.0
+      },
+      "2022": {
+        "total": 1110663.0,
+        "youth_19_34": 208119.0,
+        "infant_0_5": 41857.0
+      },
+      "2023": {
+        "total": 1103661.0,
+        "youth_19_34": 201892.0,
+        "infant_0_5": 38041.0
+      },
+      "2024": {
+        "total": 1098049.0,
+        "youth_19_34": 196582.0,
+        "infant_0_5": 35338.0
+      },
+      "2025": {
+        "total": 1091948.0,
+        "youth_19_34": 191739.0,
+        "infant_0_5": 33640.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "29",
+    "region_name": "세종특별자치시",
+    "short_name": "세종",
+    "lat": 36.48,
+    "lng": 127.289,
+    "total_population": 391965.0,
+    "youth_population": 67976.0,
+    "youth_pop_ratio": 17.34,
+    "infant_population": 19402.0,
+    "child_population": 83539.0,
+    "school_age_population": 64137.0,
+    "pop_growth_2021_2025_pct": 5.4,
+    "youth_pop_growth_2021_2025_pct": -1.61,
+    "total_inflow": 54355.0,
+    "total_outflow": 54402.0,
+    "total_net_migration": -47.0,
+    "total_net_migration_rate": -0.12,
+    "inter_sido_inflow": 33348.0,
+    "inter_sido_outflow": 33395.0,
+    "inter_sido_net": -47.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 2,
+    "general_hospitals_per_100k": 0.51,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 118,
+    "pediatrics_per_10k_children": 14.13,
+    "obgyn_count": 29,
+    "obgyn_per_100k": 7.4,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "세종특별자치시 세종시 (202501)",
+    "apt_jeonse_median_man": 23100.0,
+    "apt_jeonse_tx_count": 109,
+    "apt_wolse_deposit_man": 2000.0,
+    "apt_monthly_rent_man": 70.0,
+    "apt_wolse_tx_count": 91,
+    "students_per_teacher": 12.91,
+    "park_area_per_1k": 61.9,
+    "child_traffic_accidents": 77.0,
+    "child_traffic_accidents_per_10k": 9.22,
+    "traffic_accidents_per_1k_cars": 4.7,
+    "newlywed_couples": 9495.0,
+    "newlywed_7yr_couples": 14495.0,
+    "newlywed_early_stage_pct": 37.61,
+    "newlywed_income_mean_man": 8267.0,
+    "newlywed_income_median_man": 7800.0,
+    "newlywed_7yr_income_median_2024": 7800.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 33.58,
+    "newlywed_dual_income_pct": 66.1,
+    "newlywed_avg_births": 0.77,
+    "newlywed_births_change_2015_2024": -0.16,
+    "newlywed_3plus_household_pct": 55.51,
+    "newlywed_homeownership_pct": 48.7,
+    "newlywed_homeownership_change_2015_2024_pp": 3.4,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 8107.0,
+        "dual_income_pct": 47.8,
+        "homeownership_pct": 45.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      },
+      "2016": {
+        "couples": 9898.0,
+        "dual_income_pct": 49.0,
+        "homeownership_pct": 43.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2017": {
+        "couples": 11031.0,
+        "dual_income_pct": 48.6,
+        "homeownership_pct": 45.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.91
+      },
+      "2018": {
+        "couples": 12432.0,
+        "dual_income_pct": 51.1,
+        "homeownership_pct": 45.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.87
+      },
+      "2019": {
+        "couples": 12966.0,
+        "dual_income_pct": 52.9,
+        "homeownership_pct": 40.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.85
+      },
+      "2020": {
+        "couples": 12225.0,
+        "dual_income_pct": 57.0,
+        "homeownership_pct": 38.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.82
+      },
+      "2021": {
+        "couples": 11475.0,
+        "dual_income_pct": 60.2,
+        "homeownership_pct": 36.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.82
+      },
+      "2022": {
+        "couples": 10959.0,
+        "dual_income_pct": 62.8,
+        "homeownership_pct": 43.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.8
+      },
+      "2023": {
+        "couples": 9999.0,
+        "dual_income_pct": 64.7,
+        "homeownership_pct": 45.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.78
+      },
+      "2024": {
+        "couples": 9495.0,
+        "dual_income_pct": 66.1,
+        "homeownership_pct": 48.7,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.77
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 6181.0,
+        "median_man": 5839.0
+      },
+      "2020": {
+        "mean_man": 6366.0,
+        "median_man": 5894.0
+      },
+      "2021": {
+        "mean_man": 6852.0,
+        "median_man": 6372.0
+      },
+      "2022": {
+        "mean_man": 7229.0,
+        "median_man": 6532.0
+      },
+      "2023": {
+        "mean_man": 7566.0,
+        "median_man": 7054.0
+      },
+      "2024": {
+        "mean_man": 8267.0,
+        "median_man": 7800.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 18.35,
+        "under_300m_pct": 58.04,
+        "over_600m_pct": 7.37
+      },
+      "2020": {
+        "under_150m_pct": 12.12,
+        "under_300m_pct": 23.59,
+        "over_600m_pct": 24.92
+      },
+      "2021": {
+        "under_150m_pct": 9.21,
+        "under_300m_pct": 21.46,
+        "over_600m_pct": 22.91
+      },
+      "2022": {
+        "under_150m_pct": 8.49,
+        "under_300m_pct": 49.81,
+        "over_600m_pct": 9.89
+      },
+      "2023": {
+        "under_150m_pct": 7.55,
+        "under_300m_pct": 41.88,
+        "over_600m_pct": 11.59
+      },
+      "2024": {
+        "under_150m_pct": 6.71,
+        "under_300m_pct": 44.98,
+        "over_600m_pct": 10.42
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 62.99,
+      "2016": 65.76,
+      "2017": 65.28,
+      "2018": 62.79,
+      "2019": 60.84,
+      "2020": 59.63,
+      "2021": 59.06,
+      "2022": 58.08,
+      "2023": 56.77,
+      "2024": 55.51
+    },
+    "housing_asset_under_150m_pct": 18.05,
+    "housing_asset_under_300m_pct": 50.48,
+    "housing_asset_over_600m_pct": 13.32,
+    "housing_asset_brackets": {
+      "6천만원 이하": 52.0,
+      "6천만원~1.5억원": 116.0,
+      "1.5억~3억원": 302.0,
+      "3억~6억원": 338.0,
+      "6억원 초과": 124.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 280100.0,
+        "youth_19_34": 54876.0,
+        "infant_0_5": 23564.0
+      },
+      "2018": {
+        "total": 314126.0,
+        "youth_19_34": 61008.0,
+        "infant_0_5": 25520.0
+      },
+      "2019": {
+        "total": 340575.0,
+        "youth_19_34": 65495.0,
+        "infant_0_5": 26837.0
+      },
+      "2020": {
+        "total": 355831.0,
+        "youth_19_34": 66807.0,
+        "infant_0_5": 26208.0
+      },
+      "2021": {
+        "total": 371895.0,
+        "youth_19_34": 69086.0,
+        "infant_0_5": 25207.0
+      },
+      "2022": {
+        "total": 383591.0,
+        "youth_19_34": 70030.0,
+        "infant_0_5": 23853.0
+      },
+      "2023": {
+        "total": 386525.0,
+        "youth_19_34": 69076.0,
+        "infant_0_5": 21727.0
+      },
+      "2024": {
+        "total": 390685.0,
+        "youth_19_34": 68533.0,
+        "infant_0_5": 20411.0
+      },
+      "2025": {
+        "total": 391965.0,
+        "youth_19_34": 67976.0,
+        "infant_0_5": 19402.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "31",
+    "region_name": "경기도",
+    "short_name": "경기",
+    "lat": 37.4138,
+    "lng": 127.5183,
+    "total_population": 13730135.0,
+    "youth_population": 2692257.0,
+    "youth_pop_ratio": 19.61,
+    "infant_population": 468974.0,
+    "child_population": 1950855.0,
+    "school_age_population": 1481881.0,
+    "pop_growth_2021_2025_pct": 1.21,
+    "youth_pop_growth_2021_2025_pct": -4.98,
+    "total_inflow": 1628873.0,
+    "total_outflow": 1595903.0,
+    "total_net_migration": 32970.0,
+    "total_net_migration_rate": 2.4,
+    "inter_sido_inflow": 541812.0,
+    "inter_sido_outflow": 508842.0,
+    "inter_sido_net": 32970.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 73,
+    "general_hospitals_per_100k": 0.53,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 3937,
+    "pediatrics_per_10k_children": 20.18,
+    "obgyn_count": 909,
+    "obgyn_per_100k": 6.62,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "경기도 성남시 분당구 (202501)",
+    "apt_jeonse_median_man": 53798.0,
+    "apt_jeonse_tx_count": 140,
+    "apt_wolse_deposit_man": 10000.0,
+    "apt_monthly_rent_man": 120.0,
+    "apt_wolse_tx_count": 60,
+    "students_per_teacher": 14.22,
+    "park_area_per_1k": 11.3,
+    "child_traffic_accidents": 2639.0,
+    "child_traffic_accidents_per_10k": 13.53,
+    "traffic_accidents_per_1k_cars": 6.6,
+    "newlywed_couples": 288801.0,
+    "newlywed_7yr_couples": 423688.0,
+    "newlywed_early_stage_pct": 40.53,
+    "newlywed_income_mean_man": 7505.0,
+    "newlywed_income_median_man": 6497.0,
+    "newlywed_7yr_income_median_2024": 6497.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 29.47,
+    "newlywed_dual_income_pct": 55.3,
+    "newlywed_avg_births": 0.71,
+    "newlywed_births_change_2015_2024": -0.2,
+    "newlywed_3plus_household_pct": 51.05,
+    "newlywed_homeownership_pct": 42.5,
+    "newlywed_homeownership_change_2015_2024_pp": 1.5,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 387989.0,
+        "dual_income_pct": 40.6,
+        "homeownership_pct": 41.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.91
+      },
+      "2016": {
+        "couples": 383763.0,
+        "dual_income_pct": 42.5,
+        "homeownership_pct": 41.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.9
+      },
+      "2017": {
+        "couples": 372622.0,
+        "dual_income_pct": 42.9,
+        "homeownership_pct": 41.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.88
+      },
+      "2018": {
+        "couples": 366403.0,
+        "dual_income_pct": 45.5,
+        "homeownership_pct": 42.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.85
+      },
+      "2019": {
+        "couples": 356169.0,
+        "dual_income_pct": 46.6,
+        "homeownership_pct": 42.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.82
+      },
+      "2020": {
+        "couples": 341434.0,
+        "dual_income_pct": 49.0,
+        "homeownership_pct": 41.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.78
+      },
+      "2021": {
+        "couples": 325067.0,
+        "dual_income_pct": 51.8,
+        "homeownership_pct": 40.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.76
+      },
+      "2022": {
+        "couples": 308634.0,
+        "dual_income_pct": 54.1,
+        "homeownership_pct": 39.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.75
+      },
+      "2023": {
+        "couples": 293074.0,
+        "dual_income_pct": 54.4,
+        "homeownership_pct": 40.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.73
+      },
+      "2024": {
+        "couples": 288801.0,
+        "dual_income_pct": 55.3,
+        "homeownership_pct": 42.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.71
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5659.0,
+        "median_man": 5018.0
+      },
+      "2020": {
+        "mean_man": 5890.0,
+        "median_man": 5185.0
+      },
+      "2021": {
+        "mean_man": 6456.0,
+        "median_man": 5596.0
+      },
+      "2022": {
+        "mean_man": 6767.0,
+        "median_man": 5847.0
+      },
+      "2023": {
+        "mean_man": 7063.0,
+        "median_man": 6253.0
+      },
+      "2024": {
+        "mean_man": 7505.0,
+        "median_man": 6497.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 31.52,
+        "under_300m_pct": 70.03,
+        "over_600m_pct": 6.94
+      },
+      "2020": {
+        "under_150m_pct": 24.67,
+        "under_300m_pct": 53.8,
+        "over_600m_pct": 12.1
+      },
+      "2021": {
+        "under_150m_pct": 16.04,
+        "under_300m_pct": 38.95,
+        "over_600m_pct": 18.14
+      },
+      "2022": {
+        "under_150m_pct": 18.66,
+        "under_300m_pct": 57.0,
+        "over_600m_pct": 9.45
+      },
+      "2023": {
+        "under_150m_pct": 17.42,
+        "under_300m_pct": 54.52,
+        "over_600m_pct": 10.19
+      },
+      "2024": {
+        "under_150m_pct": 15.65,
+        "under_300m_pct": 53.37,
+        "over_600m_pct": 10.56
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 63.14,
+      "2016": 64.38,
+      "2017": 62.95,
+      "2018": 60.29,
+      "2019": 57.61,
+      "2020": 55.86,
+      "2021": 54.0,
+      "2022": 53.14,
+      "2023": 52.29,
+      "2024": 51.05
+    },
+    "housing_asset_under_150m_pct": 31.05,
+    "housing_asset_under_300m_pct": 65.57,
+    "housing_asset_over_600m_pct": 10.15,
+    "housing_asset_brackets": {
+      "6천만원 이하": 2457.0,
+      "6천만원~1.5억원": 10396.0,
+      "1.5억~3억원": 14290.0,
+      "3억~6억원": 10052.0,
+      "6억원 초과": 4203.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 12873895.0,
+        "youth_19_34": 2738035.0,
+        "infant_0_5": 706088.0
+      },
+      "2018": {
+        "total": 13077153.0,
+        "youth_19_34": 2750535.0,
+        "infant_0_5": 677880.0
+      },
+      "2019": {
+        "total": 13239666.0,
+        "youth_19_34": 2787377.0,
+        "infant_0_5": 651271.0
+      },
+      "2020": {
+        "total": 13427014.0,
+        "youth_19_34": 2819015.0,
+        "infant_0_5": 615708.0
+      },
+      "2021": {
+        "total": 13565450.0,
+        "youth_19_34": 2833437.0,
+        "infant_0_5": 572784.0
+      },
+      "2022": {
+        "total": 13589432.0,
+        "youth_19_34": 2806957.0,
+        "infant_0_5": 533496.0
+      },
+      "2023": {
+        "total": 13630821.0,
+        "youth_19_34": 2772168.0,
+        "infant_0_5": 501387.0
+      },
+      "2024": {
+        "total": 13694685.0,
+        "youth_19_34": 2736536.0,
+        "infant_0_5": 480559.0
+      },
+      "2025": {
+        "total": 13730135.0,
+        "youth_19_34": 2692257.0,
+        "infant_0_5": 468974.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "32",
+    "region_name": "강원특별자치도",
+    "short_name": "강원",
+    "lat": 37.8228,
+    "lng": 128.1555,
+    "total_population": 1508500.0,
+    "youth_population": 243996.0,
+    "youth_pop_ratio": 16.17,
+    "infant_population": 42823.0,
+    "child_population": 179698.0,
+    "school_age_population": 136875.0,
+    "pop_growth_2021_2025_pct": -1.95,
+    "youth_pop_growth_2021_2025_pct": -8.61,
+    "total_inflow": 182825.0,
+    "total_outflow": 184212.0,
+    "total_net_migration": -1387.0,
+    "total_net_migration_rate": -0.92,
+    "inter_sido_inflow": 69155.0,
+    "inter_sido_outflow": 70542.0,
+    "inter_sido_net": -1387.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 16,
+    "general_hospitals_per_100k": 1.06,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 363,
+    "pediatrics_per_10k_children": 20.2,
+    "obgyn_count": 107,
+    "obgyn_per_100k": 7.09,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "강원특별자치도 춘천시 (202501)",
+    "apt_jeonse_median_man": 27000.0,
+    "apt_jeonse_tx_count": 104,
+    "apt_wolse_deposit_man": 2000.0,
+    "apt_monthly_rent_man": 62.0,
+    "apt_wolse_tx_count": 96,
+    "students_per_teacher": 12.53,
+    "park_area_per_1k": 15.7,
+    "child_traffic_accidents": 324.0,
+    "child_traffic_accidents_per_10k": 18.03,
+    "traffic_accidents_per_1k_cars": 6.1,
+    "newlywed_couples": 27588.0,
+    "newlywed_7yr_couples": 40209.0,
+    "newlywed_early_stage_pct": 41.28,
+    "newlywed_income_mean_man": 5860.0,
+    "newlywed_income_median_man": 5506.0,
+    "newlywed_7yr_income_median_2024": 5506.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 24.37,
+    "newlywed_dual_income_pct": 54.3,
+    "newlywed_avg_births": 0.83,
+    "newlywed_births_change_2015_2024": -0.19,
+    "newlywed_3plus_household_pct": 48.27,
+    "newlywed_homeownership_pct": 49.8,
+    "newlywed_homeownership_change_2015_2024_pp": 7.5,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 38141.0,
+        "dual_income_pct": 38.7,
+        "homeownership_pct": 42.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.02
+      },
+      "2016": {
+        "couples": 37445.0,
+        "dual_income_pct": 40.1,
+        "homeownership_pct": 42.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.0
+      },
+      "2017": {
+        "couples": 36456.0,
+        "dual_income_pct": 41.0,
+        "homeownership_pct": 42.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.98
+      },
+      "2018": {
+        "couples": 35685.0,
+        "dual_income_pct": 43.5,
+        "homeownership_pct": 43.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2019": {
+        "couples": 34928.0,
+        "dual_income_pct": 45.2,
+        "homeownership_pct": 44.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      },
+      "2020": {
+        "couples": 33486.0,
+        "dual_income_pct": 47.6,
+        "homeownership_pct": 46.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.91
+      },
+      "2021": {
+        "couples": 31767.0,
+        "dual_income_pct": 50.6,
+        "homeownership_pct": 47.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.89
+      },
+      "2022": {
+        "couples": 30353.0,
+        "dual_income_pct": 52.8,
+        "homeownership_pct": 47.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.88
+      },
+      "2023": {
+        "couples": 28745.0,
+        "dual_income_pct": 53.2,
+        "homeownership_pct": 47.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.86
+      },
+      "2024": {
+        "couples": 27588.0,
+        "dual_income_pct": 54.3,
+        "homeownership_pct": 49.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.83
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4747.0,
+        "median_man": 4427.0
+      },
+      "2020": {
+        "mean_man": 4858.0,
+        "median_man": 4560.0
+      },
+      "2021": {
+        "mean_man": 5252.0,
+        "median_man": 4816.0
+      },
+      "2022": {
+        "mean_man": 5517.0,
+        "median_man": 5196.0
+      },
+      "2023": {
+        "mean_man": 5863.0,
+        "median_man": 5400.0
+      },
+      "2024": {
+        "mean_man": 5860.0,
+        "median_man": 5506.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 64.89,
+        "under_300m_pct": 91.99,
+        "over_600m_pct": 1.75
+      },
+      "2020": {
+        "under_150m_pct": 56.83,
+        "under_300m_pct": 88.66,
+        "over_600m_pct": 2.78
+      },
+      "2021": {
+        "under_150m_pct": 45.28,
+        "under_300m_pct": 83.08,
+        "over_600m_pct": 3.88
+      },
+      "2022": {
+        "under_150m_pct": 46.62,
+        "under_300m_pct": 85.28,
+        "over_600m_pct": 2.77
+      },
+      "2023": {
+        "under_150m_pct": 46.28,
+        "under_300m_pct": 85.93,
+        "over_600m_pct": 2.67
+      },
+      "2024": {
+        "under_150m_pct": 42.55,
+        "under_300m_pct": 86.1,
+        "over_600m_pct": 2.65
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 58.97,
+      "2016": 62.4,
+      "2017": 60.73,
+      "2018": 58.6,
+      "2019": 56.04,
+      "2020": 55.37,
+      "2021": 52.61,
+      "2022": 51.04,
+      "2023": 50.32,
+      "2024": 48.27
+    },
+    "housing_asset_under_150m_pct": 55.89,
+    "housing_asset_under_300m_pct": 86.09,
+    "housing_asset_over_600m_pct": 3.22,
+    "housing_asset_brackets": {
+      "6천만원 이하": 1270.0,
+      "6천만원~1.5억원": 2293.0,
+      "1.5억~3억원": 1925.0,
+      "3억~6억원": 683.0,
+      "6억원 초과": 205.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1550142.0,
+        "youth_19_34": 284772.0,
+        "infant_0_5": 65614.0
+      },
+      "2018": {
+        "total": 1543052.0,
+        "youth_19_34": 277462.0,
+        "infant_0_5": 61381.0
+      },
+      "2019": {
+        "total": 1541502.0,
+        "youth_19_34": 275448.0,
+        "infant_0_5": 59096.0
+      },
+      "2020": {
+        "total": 1542840.0,
+        "youth_19_34": 271635.0,
+        "infant_0_5": 56583.0
+      },
+      "2021": {
+        "total": 1538492.0,
+        "youth_19_34": 266993.0,
+        "infant_0_5": 53153.0
+      },
+      "2022": {
+        "total": 1536498.0,
+        "youth_19_34": 263797.0,
+        "infant_0_5": 50371.0
+      },
+      "2023": {
+        "total": 1527807.0,
+        "youth_19_34": 258308.0,
+        "infant_0_5": 47443.0
+      },
+      "2024": {
+        "total": 1517766.0,
+        "youth_19_34": 251081.0,
+        "infant_0_5": 44902.0
+      },
+      "2025": {
+        "total": 1508500.0,
+        "youth_19_34": 243996.0,
+        "infant_0_5": 42823.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "33",
+    "region_name": "충청북도",
+    "short_name": "충북",
+    "lat": 36.6357,
+    "lng": 127.4917,
+    "total_population": 1596502.0,
+    "youth_population": 283774.0,
+    "youth_pop_ratio": 17.77,
+    "infant_population": 48879.0,
+    "child_population": 207221.0,
+    "school_age_population": 158342.0,
+    "pop_growth_2021_2025_pct": -0.06,
+    "youth_pop_growth_2021_2025_pct": -5.18,
+    "total_inflow": 199201.0,
+    "total_outflow": 188412.0,
+    "total_net_migration": 10789.0,
+    "total_net_migration_rate": 6.76,
+    "inter_sido_inflow": 81755.0,
+    "inter_sido_outflow": 70966.0,
+    "inter_sido_net": 10789.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 14,
+    "general_hospitals_per_100k": 0.88,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 437,
+    "pediatrics_per_10k_children": 21.09,
+    "obgyn_count": 109,
+    "obgyn_per_100k": 6.83,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "충청북도 청주시 상당구 (202501)",
+    "apt_jeonse_median_man": 22000.0,
+    "apt_jeonse_tx_count": 71,
+    "apt_wolse_deposit_man": 5545.0,
+    "apt_monthly_rent_man": 20.0,
+    "apt_wolse_tx_count": 129,
+    "students_per_teacher": 13.78,
+    "park_area_per_1k": 15.7,
+    "child_traffic_accidents": 361.0,
+    "child_traffic_accidents_per_10k": 17.42,
+    "traffic_accidents_per_1k_cars": 7.0,
+    "newlywed_couples": 30454.0,
+    "newlywed_7yr_couples": 44001.0,
+    "newlywed_early_stage_pct": 42.14,
+    "newlywed_income_mean_man": 6698.0,
+    "newlywed_income_median_man": 6174.0,
+    "newlywed_7yr_income_median_2024": 6174.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 29.43,
+    "newlywed_dual_income_pct": 54.4,
+    "newlywed_avg_births": 0.84,
+    "newlywed_births_change_2015_2024": -0.18,
+    "newlywed_3plus_household_pct": 51.52,
+    "newlywed_homeownership_pct": 49.0,
+    "newlywed_homeownership_change_2015_2024_pp": 2.5,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 43553.0,
+        "dual_income_pct": 39.6,
+        "homeownership_pct": 46.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.02
+      },
+      "2016": {
+        "couples": 42984.0,
+        "dual_income_pct": 41.0,
+        "homeownership_pct": 45.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.02
+      },
+      "2017": {
+        "couples": 41480.0,
+        "dual_income_pct": 41.8,
+        "homeownership_pct": 45.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.0
+      },
+      "2018": {
+        "couples": 40021.0,
+        "dual_income_pct": 44.1,
+        "homeownership_pct": 46.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.98
+      },
+      "2019": {
+        "couples": 38744.0,
+        "dual_income_pct": 45.4,
+        "homeownership_pct": 47.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2020": {
+        "couples": 36691.0,
+        "dual_income_pct": 48.1,
+        "homeownership_pct": 48.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2021": {
+        "couples": 34341.0,
+        "dual_income_pct": 50.8,
+        "homeownership_pct": 48.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.9
+      },
+      "2022": {
+        "couples": 32416.0,
+        "dual_income_pct": 52.9,
+        "homeownership_pct": 46.9,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.88
+      },
+      "2023": {
+        "couples": 31064.0,
+        "dual_income_pct": 53.2,
+        "homeownership_pct": 47.8,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.85
+      },
+      "2024": {
+        "couples": 30454.0,
+        "dual_income_pct": 54.4,
+        "homeownership_pct": 49.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.84
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5371.0,
+        "median_man": 4770.0
+      },
+      "2020": {
+        "mean_man": 5413.0,
+        "median_man": 4992.0
+      },
+      "2021": {
+        "mean_man": 5724.0,
+        "median_man": 5272.0
+      },
+      "2022": {
+        "mean_man": 6088.0,
+        "median_man": 5466.0
+      },
+      "2023": {
+        "mean_man": 6342.0,
+        "median_man": 5836.0
+      },
+      "2024": {
+        "mean_man": 6698.0,
+        "median_man": 6174.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 62.39,
+        "under_300m_pct": 91.57,
+        "over_600m_pct": 1.6
+      },
+      "2020": {
+        "under_150m_pct": 51.17,
+        "under_300m_pct": 86.03,
+        "over_600m_pct": 2.72
+      },
+      "2021": {
+        "under_150m_pct": 41.09,
+        "under_300m_pct": 74.43,
+        "over_600m_pct": 3.99
+      },
+      "2022": {
+        "under_150m_pct": 44.37,
+        "under_300m_pct": 87.28,
+        "over_600m_pct": 2.21
+      },
+      "2023": {
+        "under_150m_pct": 42.67,
+        "under_300m_pct": 86.28,
+        "over_600m_pct": 2.14
+      },
+      "2024": {
+        "under_150m_pct": 41.25,
+        "under_300m_pct": 86.01,
+        "over_600m_pct": 2.0
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 64.22,
+      "2016": 65.3,
+      "2017": 63.63,
+      "2018": 61.3,
+      "2019": 58.83,
+      "2020": 56.71,
+      "2021": 54.34,
+      "2022": 53.02,
+      "2023": 52.36,
+      "2024": 51.52
+    },
+    "housing_asset_under_150m_pct": 61.33,
+    "housing_asset_under_300m_pct": 88.5,
+    "housing_asset_over_600m_pct": 1.99,
+    "housing_asset_brackets": {
+      "6천만원 이하": 1407.0,
+      "6천만원~1.5억원": 2543.0,
+      "1.5억~3억원": 1750.0,
+      "3억~6억원": 614.0,
+      "6억원 초과": 128.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1594432.0,
+        "youth_19_34": 314029.0,
+        "infant_0_5": 79261.0
+      },
+      "2018": {
+        "total": 1599252.0,
+        "youth_19_34": 311070.0,
+        "infant_0_5": 75035.0
+      },
+      "2019": {
+        "total": 1600007.0,
+        "youth_19_34": 309003.0,
+        "infant_0_5": 70938.0
+      },
+      "2020": {
+        "total": 1600837.0,
+        "youth_19_34": 304865.0,
+        "infant_0_5": 66339.0
+      },
+      "2021": {
+        "total": 1597427.0,
+        "youth_19_34": 299290.0,
+        "infant_0_5": 61100.0
+      },
+      "2022": {
+        "total": 1595058.0,
+        "youth_19_34": 295838.0,
+        "infant_0_5": 55804.0
+      },
+      "2023": {
+        "total": 1593469.0,
+        "youth_19_34": 292501.0,
+        "infant_0_5": 52270.0
+      },
+      "2024": {
+        "total": 1591177.0,
+        "youth_19_34": 286589.0,
+        "infant_0_5": 49506.0
+      },
+      "2025": {
+        "total": 1596502.0,
+        "youth_19_34": 283774.0,
+        "infant_0_5": 48879.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "34",
+    "region_name": "충청남도",
+    "short_name": "충남",
+    "lat": 36.5184,
+    "lng": 126.8,
+    "total_population": 2136753.0,
+    "youth_population": 359510.0,
+    "youth_pop_ratio": 16.83,
+    "infant_population": 64524.0,
+    "child_population": 288714.0,
+    "school_age_population": 224190.0,
+    "pop_growth_2021_2025_pct": 0.83,
+    "youth_pop_growth_2021_2025_pct": -4.72,
+    "total_inflow": 251857.0,
+    "total_outflow": 243591.0,
+    "total_net_migration": 8266.0,
+    "total_net_migration_rate": 3.87,
+    "inter_sido_inflow": 115262.0,
+    "inter_sido_outflow": 106996.0,
+    "inter_sido_net": 8266.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 13,
+    "general_hospitals_per_100k": 0.61,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 542,
+    "pediatrics_per_10k_children": 18.77,
+    "obgyn_count": 143,
+    "obgyn_per_100k": 6.69,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "충청남도 천안시 동남구 (202501)",
+    "apt_jeonse_median_man": 15000.0,
+    "apt_jeonse_tx_count": 84,
+    "apt_wolse_deposit_man": 500.0,
+    "apt_monthly_rent_man": 46.0,
+    "apt_wolse_tx_count": 116,
+    "students_per_teacher": 13.81,
+    "park_area_per_1k": 12.1,
+    "child_traffic_accidents": 399.0,
+    "child_traffic_accidents_per_10k": 13.82,
+    "traffic_accidents_per_1k_cars": 6.1,
+    "newlywed_couples": 40889.0,
+    "newlywed_7yr_couples": 60059.0,
+    "newlywed_early_stage_pct": 41.54,
+    "newlywed_income_mean_man": 6788.0,
+    "newlywed_income_median_man": 6223.0,
+    "newlywed_7yr_income_median_2024": 6223.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 23.57,
+    "newlywed_dual_income_pct": 51.3,
+    "newlywed_avg_births": 0.84,
+    "newlywed_births_change_2015_2024": -0.19,
+    "newlywed_3plus_household_pct": 50.71,
+    "newlywed_homeownership_pct": 49.0,
+    "newlywed_homeownership_change_2015_2024_pp": 3.7,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 60711.0,
+        "dual_income_pct": 37.1,
+        "homeownership_pct": 45.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.03
+      },
+      "2016": {
+        "couples": 59967.0,
+        "dual_income_pct": 38.2,
+        "homeownership_pct": 48.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.01
+      },
+      "2017": {
+        "couples": 58589.0,
+        "dual_income_pct": 38.7,
+        "homeownership_pct": 48.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.99
+      },
+      "2018": {
+        "couples": 56829.0,
+        "dual_income_pct": 40.8,
+        "homeownership_pct": 48.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.96
+      },
+      "2019": {
+        "couples": 54280.0,
+        "dual_income_pct": 42.5,
+        "homeownership_pct": 49.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.94
+      },
+      "2020": {
+        "couples": 50406.0,
+        "dual_income_pct": 45.0,
+        "homeownership_pct": 49.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2021": {
+        "couples": 46373.0,
+        "dual_income_pct": 47.4,
+        "homeownership_pct": 48.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.9
+      },
+      "2022": {
+        "couples": 43660.0,
+        "dual_income_pct": 49.5,
+        "homeownership_pct": 46.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.89
+      },
+      "2023": {
+        "couples": 41427.0,
+        "dual_income_pct": 49.8,
+        "homeownership_pct": 47.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.86
+      },
+      "2024": {
+        "couples": 40889.0,
+        "dual_income_pct": 51.3,
+        "homeownership_pct": 49.0,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.84
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 5328.0,
+        "median_man": 5036.0
+      },
+      "2020": {
+        "mean_man": 5627.0,
+        "median_man": 5175.0
+      },
+      "2021": {
+        "mean_man": 5924.0,
+        "median_man": 5279.0
+      },
+      "2022": {
+        "mean_man": 6246.0,
+        "median_man": 5694.0
+      },
+      "2023": {
+        "mean_man": 6775.0,
+        "median_man": 6118.0
+      },
+      "2024": {
+        "mean_man": 6788.0,
+        "median_man": 6223.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 56.34,
+        "under_300m_pct": 89.77,
+        "over_600m_pct": 1.94
+      },
+      "2020": {
+        "under_150m_pct": 50.05,
+        "under_300m_pct": 83.77,
+        "over_600m_pct": 3.16
+      },
+      "2021": {
+        "under_150m_pct": 38.41,
+        "under_300m_pct": 78.77,
+        "over_600m_pct": 4.37
+      },
+      "2022": {
+        "under_150m_pct": 44.63,
+        "under_300m_pct": 85.66,
+        "over_600m_pct": 2.58
+      },
+      "2023": {
+        "under_150m_pct": 46.12,
+        "under_300m_pct": 85.13,
+        "over_600m_pct": 2.55
+      },
+      "2024": {
+        "under_150m_pct": 42.0,
+        "under_300m_pct": 85.62,
+        "over_600m_pct": 2.57
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 63.59,
+      "2016": 64.73,
+      "2017": 62.92,
+      "2018": 60.39,
+      "2019": 58.38,
+      "2020": 57.46,
+      "2021": 55.8,
+      "2022": 54.24,
+      "2023": 52.63,
+      "2024": 50.71
+    },
+    "housing_asset_under_150m_pct": 60.64,
+    "housing_asset_under_300m_pct": 87.86,
+    "housing_asset_over_600m_pct": 2.58,
+    "housing_asset_brackets": {
+      "6천만원 이하": 1998.0,
+      "6천만원~1.5억원": 3546.0,
+      "1.5억~3억원": 2489.0,
+      "3억~6억원": 875.0,
+      "6억원 초과": 236.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 2116770.0,
+        "youth_19_34": 404162.0,
+        "infant_0_5": 112339.0
+      },
+      "2018": {
+        "total": 2126282.0,
+        "youth_19_34": 398260.0,
+        "infant_0_5": 106134.0
+      },
+      "2019": {
+        "total": 2123709.0,
+        "youth_19_34": 393552.0,
+        "infant_0_5": 99617.0
+      },
+      "2020": {
+        "total": 2121029.0,
+        "youth_19_34": 385541.0,
+        "infant_0_5": 92278.0
+      },
+      "2021": {
+        "total": 2119257.0,
+        "youth_19_34": 377330.0,
+        "infant_0_5": 84101.0
+      },
+      "2022": {
+        "total": 2123037.0,
+        "youth_19_34": 372110.0,
+        "infant_0_5": 77210.0
+      },
+      "2023": {
+        "total": 2130119.0,
+        "youth_19_34": 368976.0,
+        "infant_0_5": 71639.0
+      },
+      "2024": {
+        "total": 2136574.0,
+        "youth_19_34": 364967.0,
+        "infant_0_5": 67560.0
+      },
+      "2025": {
+        "total": 2136753.0,
+        "youth_19_34": 359510.0,
+        "infant_0_5": 64524.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "35",
+    "region_name": "전북특별자치도",
+    "short_name": "전북",
+    "lat": 35.7175,
+    "lng": 127.153,
+    "total_population": 1724856.0,
+    "youth_population": 279263.0,
+    "youth_pop_ratio": 16.19,
+    "infant_population": 44118.0,
+    "child_population": 214440.0,
+    "school_age_population": 170322.0,
+    "pop_growth_2021_2025_pct": -3.47,
+    "youth_pop_growth_2021_2025_pct": -9.48,
+    "total_inflow": 195095.0,
+    "total_outflow": 198670.0,
+    "total_net_migration": -3575.0,
+    "total_net_migration_rate": -2.07,
+    "inter_sido_inflow": 56520.0,
+    "inter_sido_outflow": 60095.0,
+    "inter_sido_net": -3575.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 14,
+    "general_hospitals_per_100k": 0.81,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 462,
+    "pediatrics_per_10k_children": 21.54,
+    "obgyn_count": 148,
+    "obgyn_per_100k": 8.58,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "전북특별자치도 전주시 완산구 (202501)",
+    "apt_jeonse_median_man": 27300.0,
+    "apt_jeonse_tx_count": 118,
+    "apt_wolse_deposit_man": 2323.0,
+    "apt_monthly_rent_man": 50.0,
+    "apt_wolse_tx_count": 82,
+    "students_per_teacher": 11.86,
+    "park_area_per_1k": 20.1,
+    "child_traffic_accidents": 244.0,
+    "child_traffic_accidents_per_10k": 11.38,
+    "traffic_accidents_per_1k_cars": 5.0,
+    "newlywed_couples": 26859.0,
+    "newlywed_7yr_couples": 39200.0,
+    "newlywed_early_stage_pct": 41.85,
+    "newlywed_income_mean_man": 6065.0,
+    "newlywed_income_median_man": 5461.0,
+    "newlywed_7yr_income_median_2024": 5461.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 34.64,
+    "newlywed_dual_income_pct": 53.5,
+    "newlywed_avg_births": 0.88,
+    "newlywed_births_change_2015_2024": -0.21,
+    "newlywed_3plus_household_pct": 51.95,
+    "newlywed_homeownership_pct": 49.7,
+    "newlywed_homeownership_change_2015_2024_pp": 2.9,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 44982.0,
+        "dual_income_pct": 37.2,
+        "homeownership_pct": 46.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.09
+      },
+      "2016": {
+        "couples": 43026.0,
+        "dual_income_pct": 39.0,
+        "homeownership_pct": 46.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.08
+      },
+      "2017": {
+        "couples": 40699.0,
+        "dual_income_pct": 39.4,
+        "homeownership_pct": 47.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.06
+      },
+      "2018": {
+        "couples": 38328.0,
+        "dual_income_pct": 42.2,
+        "homeownership_pct": 49.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.04
+      },
+      "2019": {
+        "couples": 36082.0,
+        "dual_income_pct": 43.6,
+        "homeownership_pct": 49.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.0
+      },
+      "2020": {
+        "couples": 33503.0,
+        "dual_income_pct": 46.7,
+        "homeownership_pct": 49.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.98
+      },
+      "2021": {
+        "couples": 31158.0,
+        "dual_income_pct": 49.3,
+        "homeownership_pct": 49.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.96
+      },
+      "2022": {
+        "couples": 29072.0,
+        "dual_income_pct": 51.4,
+        "homeownership_pct": 47.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2023": {
+        "couples": 27473.0,
+        "dual_income_pct": 51.6,
+        "homeownership_pct": 48.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2024": {
+        "couples": 26859.0,
+        "dual_income_pct": 53.5,
+        "homeownership_pct": 49.7,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.88
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4513.0,
+        "median_man": 4056.0
+      },
+      "2020": {
+        "mean_man": 4735.0,
+        "median_man": 4202.0
+      },
+      "2021": {
+        "mean_man": 4981.0,
+        "median_man": 4428.0
+      },
+      "2022": {
+        "mean_man": 5343.0,
+        "median_man": 4801.0
+      },
+      "2023": {
+        "mean_man": 5614.0,
+        "median_man": 5224.0
+      },
+      "2024": {
+        "mean_man": 6065.0,
+        "median_man": 5461.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 64.17,
+        "under_300m_pct": 92.78,
+        "over_600m_pct": 1.41
+      },
+      "2020": {
+        "under_150m_pct": 59.81,
+        "under_300m_pct": 83.53,
+        "over_600m_pct": 2.58
+      },
+      "2021": {
+        "under_150m_pct": 53.08,
+        "under_300m_pct": 81.03,
+        "over_600m_pct": 3.32
+      },
+      "2022": {
+        "under_150m_pct": 54.04,
+        "under_300m_pct": 87.1,
+        "over_600m_pct": 2.03
+      },
+      "2023": {
+        "under_150m_pct": 52.99,
+        "under_300m_pct": 87.02,
+        "over_600m_pct": 1.91
+      },
+      "2024": {
+        "under_150m_pct": 49.2,
+        "under_300m_pct": 84.9,
+        "over_600m_pct": 1.85
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 65.11,
+      "2016": 66.39,
+      "2017": 64.87,
+      "2018": 63.04,
+      "2019": 60.2,
+      "2020": 58.26,
+      "2021": 56.31,
+      "2022": 54.44,
+      "2023": 53.29,
+      "2024": 51.95
+    },
+    "housing_asset_under_150m_pct": 68.22,
+    "housing_asset_under_300m_pct": 88.91,
+    "housing_asset_over_600m_pct": 2.12,
+    "housing_asset_brackets": {
+      "6천만원 이하": 1757.0,
+      "6천만원~1.5억원": 2335.0,
+      "1.5억~3억원": 1241.0,
+      "3억~6억원": 539.0,
+      "6억원 초과": 127.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1854607.0,
+        "youth_19_34": 339212.0,
+        "infant_0_5": 84546.0
+      },
+      "2018": {
+        "total": 1836832.0,
+        "youth_19_34": 329278.0,
+        "infant_0_5": 77965.0
+      },
+      "2019": {
+        "total": 1818917.0,
+        "youth_19_34": 322705.0,
+        "infant_0_5": 72052.0
+      },
+      "2020": {
+        "total": 1804104.0,
+        "youth_19_34": 315453.0,
+        "infant_0_5": 65896.0
+      },
+      "2021": {
+        "total": 1786855.0,
+        "youth_19_34": 308516.0,
+        "infant_0_5": 59169.0
+      },
+      "2022": {
+        "total": 1769607.0,
+        "youth_19_34": 301226.0,
+        "infant_0_5": 53699.0
+      },
+      "2023": {
+        "total": 1754757.0,
+        "youth_19_34": 294796.0,
+        "infant_0_5": 49227.0
+      },
+      "2024": {
+        "total": 1738690.0,
+        "youth_19_34": 286296.0,
+        "infant_0_5": 46097.0
+      },
+      "2025": {
+        "total": 1724856.0,
+        "youth_19_34": 279263.0,
+        "infant_0_5": 44118.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "36",
+    "region_name": "전라남도",
+    "short_name": "전남",
+    "lat": 34.8679,
+    "lng": 126.991,
+    "total_population": 1779135.0,
+    "youth_population": 263725.0,
+    "youth_pop_ratio": 14.82,
+    "infant_population": 50150.0,
+    "child_population": 219675.0,
+    "school_age_population": 169525.0,
+    "pop_growth_2021_2025_pct": -2.93,
+    "youth_pop_growth_2021_2025_pct": -9.38,
+    "total_inflow": 185748.0,
+    "total_outflow": 184414.0,
+    "total_net_migration": 1334.0,
+    "total_net_migration_rate": 0.75,
+    "inter_sido_inflow": 73852.0,
+    "inter_sido_outflow": 72518.0,
+    "inter_sido_net": 1334.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 50,
+    "general_hospitals_per_100k": 2.81,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 1048,
+    "pediatrics_per_10k_children": 47.71,
+    "obgyn_count": 322,
+    "obgyn_per_100k": 18.1,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "전라남도 목포시 (202501)",
+    "apt_jeonse_median_man": null,
+    "apt_jeonse_tx_count": 0,
+    "apt_wolse_deposit_man": null,
+    "apt_monthly_rent_man": null,
+    "apt_wolse_tx_count": 0,
+    "students_per_teacher": 10.2,
+    "park_area_per_1k": 27.1,
+    "child_traffic_accidents": 315.0,
+    "child_traffic_accidents_per_10k": 14.34,
+    "traffic_accidents_per_1k_cars": 5.4,
+    "newlywed_couples": 30280.0,
+    "newlywed_7yr_couples": 43605.0,
+    "newlywed_early_stage_pct": 42.91,
+    "newlywed_income_mean_man": 6144.0,
+    "newlywed_income_median_man": 5771.0,
+    "newlywed_7yr_income_median_2024": 5771.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 34.68,
+    "newlywed_dual_income_pct": 51.1,
+    "newlywed_avg_births": 0.93,
+    "newlywed_births_change_2015_2024": -0.22,
+    "newlywed_3plus_household_pct": 52.98,
+    "newlywed_homeownership_pct": 55.4,
+    "newlywed_homeownership_change_2015_2024_pp": 9.1,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 45472.0,
+        "dual_income_pct": 34.0,
+        "homeownership_pct": 46.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.15
+      },
+      "2016": {
+        "couples": 44128.0,
+        "dual_income_pct": 35.1,
+        "homeownership_pct": 46.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.14
+      },
+      "2017": {
+        "couples": 42584.0,
+        "dual_income_pct": 36.3,
+        "homeownership_pct": 47.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.13
+      },
+      "2018": {
+        "couples": 40173.0,
+        "dual_income_pct": 38.9,
+        "homeownership_pct": 49.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.1
+      },
+      "2019": {
+        "couples": 38275.0,
+        "dual_income_pct": 40.9,
+        "homeownership_pct": 50.3,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.07
+      },
+      "2020": {
+        "couples": 35888.0,
+        "dual_income_pct": 44.5,
+        "homeownership_pct": 51.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.04
+      },
+      "2021": {
+        "couples": 33351.0,
+        "dual_income_pct": 46.5,
+        "homeownership_pct": 53.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.03
+      },
+      "2022": {
+        "couples": 31640.0,
+        "dual_income_pct": 48.5,
+        "homeownership_pct": 53.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.01
+      },
+      "2023": {
+        "couples": 30445.0,
+        "dual_income_pct": 49.6,
+        "homeownership_pct": 53.8,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.97
+      },
+      "2024": {
+        "couples": 30280.0,
+        "dual_income_pct": 51.1,
+        "homeownership_pct": 55.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.93
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4605.0,
+        "median_man": 4285.0
+      },
+      "2020": {
+        "mean_man": 4748.0,
+        "median_man": 4444.0
+      },
+      "2021": {
+        "mean_man": 5073.0,
+        "median_man": 4690.0
+      },
+      "2022": {
+        "mean_man": 5528.0,
+        "median_man": 5168.0
+      },
+      "2023": {
+        "mean_man": 5868.0,
+        "median_man": 5445.0
+      },
+      "2024": {
+        "mean_man": 6144.0,
+        "median_man": 5771.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 63.6,
+        "under_300m_pct": 92.98,
+        "over_600m_pct": 1.19
+      },
+      "2020": {
+        "under_150m_pct": 59.09,
+        "under_300m_pct": 88.96,
+        "over_600m_pct": 1.8
+      },
+      "2021": {
+        "under_150m_pct": 53.12,
+        "under_300m_pct": 86.2,
+        "over_600m_pct": 2.37
+      },
+      "2022": {
+        "under_150m_pct": 56.05,
+        "under_300m_pct": 90.91,
+        "over_600m_pct": 1.36
+      },
+      "2023": {
+        "under_150m_pct": 53.99,
+        "under_300m_pct": 90.5,
+        "over_600m_pct": 1.34
+      },
+      "2024": {
+        "under_150m_pct": 50.96,
+        "under_300m_pct": 90.51,
+        "over_600m_pct": 1.3
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 65.38,
+      "2016": 66.23,
+      "2017": 64.69,
+      "2018": 62.13,
+      "2019": 60.55,
+      "2020": 59.05,
+      "2021": 57.33,
+      "2022": 55.56,
+      "2023": 54.63,
+      "2024": 52.98
+    },
+    "housing_asset_under_150m_pct": 70.37,
+    "housing_asset_under_300m_pct": 91.6,
+    "housing_asset_over_600m_pct": 1.61,
+    "housing_asset_brackets": {
+      "6천만원 이하": 2340.0,
+      "6천만원~1.5억원": 2871.0,
+      "1.5억~3억원": 1572.0,
+      "3억~6억원": 504.0,
+      "6억원 초과": 119.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 1896424.0,
+        "youth_19_34": 323919.0,
+        "infant_0_5": 87010.0
+      },
+      "2018": {
+        "total": 1882970.0,
+        "youth_19_34": 316169.0,
+        "infant_0_5": 80516.0
+      },
+      "2019": {
+        "total": 1868745.0,
+        "youth_19_34": 311360.0,
+        "infant_0_5": 75543.0
+      },
+      "2020": {
+        "total": 1851549.0,
+        "youth_19_34": 300952.0,
+        "infant_0_5": 70300.0
+      },
+      "2021": {
+        "total": 1832803.0,
+        "youth_19_34": 291009.0,
+        "infant_0_5": 63771.0
+      },
+      "2022": {
+        "total": 1817697.0,
+        "youth_19_34": 284181.0,
+        "infant_0_5": 58305.0
+      },
+      "2023": {
+        "total": 1804217.0,
+        "youth_19_34": 278275.0,
+        "infant_0_5": 54397.0
+      },
+      "2024": {
+        "total": 1788819.0,
+        "youth_19_34": 270109.0,
+        "infant_0_5": 51737.0
+      },
+      "2025": {
+        "total": 1779135.0,
+        "youth_19_34": 263725.0,
+        "infant_0_5": 50150.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "37",
+    "region_name": "경상북도",
+    "short_name": "경북",
+    "lat": 36.4919,
+    "lng": 128.8889,
+    "total_population": 2506526.0,
+    "youth_population": 370042.0,
+    "youth_pop_ratio": 14.76,
+    "infant_population": 64935.0,
+    "child_population": 300549.0,
+    "school_age_population": 235614.0,
+    "pop_growth_2021_2025_pct": -4.57,
+    "youth_pop_growth_2021_2025_pct": -13.41,
+    "total_inflow": 259920.0,
+    "total_outflow": 269134.0,
+    "total_net_migration": -9214.0,
+    "total_net_migration_rate": -3.68,
+    "inter_sido_inflow": 107915.0,
+    "inter_sido_outflow": 117129.0,
+    "inter_sido_net": -9214.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 21,
+    "general_hospitals_per_100k": 0.84,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 619,
+    "pediatrics_per_10k_children": 20.6,
+    "obgyn_count": 160,
+    "obgyn_per_100k": 6.38,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "경상북도 포항시 남구 (202501)",
+    "apt_jeonse_median_man": 15031.0,
+    "apt_jeonse_tx_count": 130,
+    "apt_wolse_deposit_man": 2000.0,
+    "apt_monthly_rent_man": 50.0,
+    "apt_wolse_tx_count": 70,
+    "students_per_teacher": 13.36,
+    "park_area_per_1k": 16.5,
+    "child_traffic_accidents": 384.0,
+    "child_traffic_accidents_per_10k": 12.78,
+    "traffic_accidents_per_1k_cars": 5.4,
+    "newlywed_couples": 39982.0,
+    "newlywed_7yr_couples": 58997.0,
+    "newlywed_early_stage_pct": 41.1,
+    "newlywed_income_mean_man": 6085.0,
+    "newlywed_income_median_man": 5728.0,
+    "newlywed_7yr_income_median_2024": 5728.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 29.21,
+    "newlywed_dual_income_pct": 49.0,
+    "newlywed_avg_births": 0.85,
+    "newlywed_births_change_2015_2024": -0.18,
+    "newlywed_3plus_household_pct": 51.84,
+    "newlywed_homeownership_pct": 56.8,
+    "newlywed_homeownership_change_2015_2024_pp": 9.6,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 70039.0,
+        "dual_income_pct": 34.9,
+        "homeownership_pct": 47.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.03
+      },
+      "2016": {
+        "couples": 68288.0,
+        "dual_income_pct": 36.2,
+        "homeownership_pct": 48.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.02
+      },
+      "2017": {
+        "couples": 65118.0,
+        "dual_income_pct": 37.4,
+        "homeownership_pct": 49.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.01
+      },
+      "2018": {
+        "couples": 61237.0,
+        "dual_income_pct": 39.3,
+        "homeownership_pct": 50.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.97
+      },
+      "2019": {
+        "couples": 57670.0,
+        "dual_income_pct": 39.2,
+        "homeownership_pct": 50.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.95
+      },
+      "2020": {
+        "couples": 53145.0,
+        "dual_income_pct": 41.7,
+        "homeownership_pct": 51.1,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.94
+      },
+      "2021": {
+        "couples": 48707.0,
+        "dual_income_pct": 44.8,
+        "homeownership_pct": 52.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2022": {
+        "couples": 45032.0,
+        "dual_income_pct": 46.8,
+        "homeownership_pct": 51.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.9
+      },
+      "2023": {
+        "couples": 41542.0,
+        "dual_income_pct": 47.6,
+        "homeownership_pct": 51.2,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.88
+      },
+      "2024": {
+        "couples": 39982.0,
+        "dual_income_pct": 49.0,
+        "homeownership_pct": 56.8,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.85
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4621.0,
+        "median_man": 4433.0
+      },
+      "2020": {
+        "mean_man": 4781.0,
+        "median_man": 4524.0
+      },
+      "2021": {
+        "mean_man": 5173.0,
+        "median_man": 4778.0
+      },
+      "2022": {
+        "mean_man": 5566.0,
+        "median_man": 5140.0
+      },
+      "2023": {
+        "mean_man": 6039.0,
+        "median_man": 5424.0
+      },
+      "2024": {
+        "mean_man": 6085.0,
+        "median_man": 5728.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 64.6,
+        "under_300m_pct": 92.99,
+        "over_600m_pct": 1.3
+      },
+      "2020": {
+        "under_150m_pct": 57.53,
+        "under_300m_pct": 89.85,
+        "over_600m_pct": 1.93
+      },
+      "2021": {
+        "under_150m_pct": 48.1,
+        "under_300m_pct": 85.75,
+        "over_600m_pct": 2.73
+      },
+      "2022": {
+        "under_150m_pct": 52.93,
+        "under_300m_pct": 91.57,
+        "over_600m_pct": 1.53
+      },
+      "2023": {
+        "under_150m_pct": 52.63,
+        "under_300m_pct": 91.22,
+        "over_600m_pct": 1.53
+      },
+      "2024": {
+        "under_150m_pct": 47.81,
+        "under_300m_pct": 90.43,
+        "over_600m_pct": 1.57
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 65.04,
+      "2016": 66.18,
+      "2017": 64.58,
+      "2018": 62.01,
+      "2019": 59.45,
+      "2020": 58.04,
+      "2021": 55.99,
+      "2022": 55.1,
+      "2023": 53.82,
+      "2024": 51.84
+    },
+    "housing_asset_under_150m_pct": 68.53,
+    "housing_asset_under_300m_pct": 91.59,
+    "housing_asset_over_600m_pct": 1.85,
+    "housing_asset_brackets": {
+      "6천만원 이하": 2840.0,
+      "6천만원~1.5억원": 3534.0,
+      "1.5억~3억원": 2145.0,
+      "3억~6억원": 611.0,
+      "6억원 초과": 172.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 2691706.0,
+        "youth_19_34": 482208.0,
+        "infant_0_5": 126956.0
+      },
+      "2018": {
+        "total": 2676831.0,
+        "youth_19_34": 467877.0,
+        "infant_0_5": 117991.0
+      },
+      "2019": {
+        "total": 2665836.0,
+        "youth_19_34": 458967.0,
+        "infant_0_5": 110542.0
+      },
+      "2020": {
+        "total": 2639422.0,
+        "youth_19_34": 439468.0,
+        "infant_0_5": 101387.0
+      },
+      "2021": {
+        "total": 2626609.0,
+        "youth_19_34": 427359.0,
+        "infant_0_5": 91859.0
+      },
+      "2022": {
+        "total": 2600492.0,
+        "youth_19_34": 412237.0,
+        "infant_0_5": 82877.0
+      },
+      "2023": {
+        "total": 2554324.0,
+        "youth_19_34": 397705.0,
+        "infant_0_5": 74941.0
+      },
+      "2024": {
+        "total": 2531384.0,
+        "youth_19_34": 384779.0,
+        "infant_0_5": 68939.0
+      },
+      "2025": {
+        "total": 2506526.0,
+        "youth_19_34": 370042.0,
+        "infant_0_5": 64935.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "38",
+    "region_name": "경상남도",
+    "short_name": "경남",
+    "lat": 35.4606,
+    "lng": 128.2132,
+    "total_population": 3207383.0,
+    "youth_population": 490787.0,
+    "youth_pop_ratio": 15.3,
+    "infant_population": 87142.0,
+    "child_population": 431499.0,
+    "school_age_population": 344357.0,
+    "pop_growth_2021_2025_pct": -3.22,
+    "youth_pop_growth_2021_2025_pct": -13.05,
+    "total_inflow": 326535.0,
+    "total_outflow": 334112.0,
+    "total_net_migration": -7577.0,
+    "total_net_migration_rate": -2.36,
+    "inter_sido_inflow": 111449.0,
+    "inter_sido_outflow": 119026.0,
+    "inter_sido_net": -7577.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 25,
+    "general_hospitals_per_100k": 0.78,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 980,
+    "pediatrics_per_10k_children": 22.71,
+    "obgyn_count": 236,
+    "obgyn_per_100k": 7.36,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "경상남도 창원시 의창구 (202501)",
+    "apt_jeonse_median_man": 21000.0,
+    "apt_jeonse_tx_count": 115,
+    "apt_wolse_deposit_man": 5000.0,
+    "apt_monthly_rent_man": 50.0,
+    "apt_wolse_tx_count": 85,
+    "students_per_teacher": 12.37,
+    "park_area_per_1k": 16.4,
+    "child_traffic_accidents": 492.0,
+    "child_traffic_accidents_per_10k": 11.4,
+    "traffic_accidents_per_1k_cars": 4.8,
+    "newlywed_couples": 52850.0,
+    "newlywed_7yr_couples": 78705.0,
+    "newlywed_early_stage_pct": 39.87,
+    "newlywed_income_mean_man": 6140.0,
+    "newlywed_income_median_man": 5648.0,
+    "newlywed_7yr_income_median_2024": 5648.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 26.98,
+    "newlywed_dual_income_pct": 51.7,
+    "newlywed_avg_births": 0.84,
+    "newlywed_births_change_2015_2024": -0.18,
+    "newlywed_3plus_household_pct": 53.03,
+    "newlywed_homeownership_pct": 52.5,
+    "newlywed_homeownership_change_2015_2024_pp": 1.9,
+    "newlywed_avg_owned_homes": 1.2,
+    "newlywed_series": {
+      "2015": {
+        "couples": 96961.0,
+        "dual_income_pct": 36.4,
+        "homeownership_pct": 50.6,
+        "avg_owned_homes": 1.2,
+        "avg_births": 1.02
+      },
+      "2016": {
+        "couples": 93833.0,
+        "dual_income_pct": 37.0,
+        "homeownership_pct": 50.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.01
+      },
+      "2017": {
+        "couples": 90261.0,
+        "dual_income_pct": 37.2,
+        "homeownership_pct": 51.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.0
+      },
+      "2018": {
+        "couples": 85031.0,
+        "dual_income_pct": 39.5,
+        "homeownership_pct": 51.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.97
+      },
+      "2019": {
+        "couples": 79222.0,
+        "dual_income_pct": 41.4,
+        "homeownership_pct": 50.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.94
+      },
+      "2020": {
+        "couples": 72264.0,
+        "dual_income_pct": 44.2,
+        "homeownership_pct": 50.9,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2021": {
+        "couples": 65409.0,
+        "dual_income_pct": 46.9,
+        "homeownership_pct": 52.1,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.9
+      },
+      "2022": {
+        "couples": 59601.0,
+        "dual_income_pct": 49.1,
+        "homeownership_pct": 51.4,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.88
+      },
+      "2023": {
+        "couples": 55201.0,
+        "dual_income_pct": 50.3,
+        "homeownership_pct": 51.1,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.87
+      },
+      "2024": {
+        "couples": 52850.0,
+        "dual_income_pct": 51.7,
+        "homeownership_pct": 52.5,
+        "avg_owned_homes": 1.2,
+        "avg_births": 0.84
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4829.0,
+        "median_man": 4448.0
+      },
+      "2020": {
+        "mean_man": 5019.0,
+        "median_man": 4596.0
+      },
+      "2021": {
+        "mean_man": 5246.0,
+        "median_man": 4743.0
+      },
+      "2022": {
+        "mean_man": 5609.0,
+        "median_man": 5043.0
+      },
+      "2023": {
+        "mean_man": 5963.0,
+        "median_man": 5409.0
+      },
+      "2024": {
+        "mean_man": 6140.0,
+        "median_man": 5648.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 59.82,
+        "under_300m_pct": 91.54,
+        "over_600m_pct": 1.25
+      },
+      "2020": {
+        "under_150m_pct": 52.63,
+        "under_300m_pct": 87.31,
+        "over_600m_pct": 2.31
+      },
+      "2021": {
+        "under_150m_pct": 42.73,
+        "under_300m_pct": 80.31,
+        "over_600m_pct": 3.48
+      },
+      "2022": {
+        "under_150m_pct": 46.26,
+        "under_300m_pct": 86.58,
+        "over_600m_pct": 1.98
+      },
+      "2023": {
+        "under_150m_pct": 47.6,
+        "under_300m_pct": 86.4,
+        "over_600m_pct": 2.02
+      },
+      "2024": {
+        "under_150m_pct": 44.94,
+        "under_300m_pct": 86.12,
+        "over_600m_pct": 1.9
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 64.88,
+      "2016": 65.95,
+      "2017": 64.63,
+      "2018": 62.41,
+      "2019": 60.13,
+      "2020": 58.76,
+      "2021": 56.99,
+      "2022": 55.23,
+      "2023": 54.62,
+      "2024": 53.03
+    },
+    "housing_asset_under_150m_pct": 62.81,
+    "housing_asset_under_300m_pct": 88.85,
+    "housing_asset_over_600m_pct": 1.99,
+    "housing_asset_brackets": {
+      "6천만원 이하": 2526.0,
+      "6천만원~1.5억원": 4611.0,
+      "1.5억~3억원": 2958.0,
+      "3억~6억원": 1042.0,
+      "6억원 초과": 226.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 3380404.0,
+        "youth_19_34": 634271.0,
+        "infant_0_5": 177307.0
+      },
+      "2018": {
+        "total": 3373988.0,
+        "youth_19_34": 618378.0,
+        "infant_0_5": 165098.0
+      },
+      "2019": {
+        "total": 3362553.0,
+        "youth_19_34": 606292.0,
+        "infant_0_5": 154348.0
+      },
+      "2020": {
+        "total": 3340216.0,
+        "youth_19_34": 585909.0,
+        "infant_0_5": 140064.0
+      },
+      "2021": {
+        "total": 3314183.0,
+        "youth_19_34": 564465.0,
+        "infant_0_5": 124927.0
+      },
+      "2022": {
+        "total": 3280493.0,
+        "youth_19_34": 541956.0,
+        "infant_0_5": 111035.0
+      },
+      "2023": {
+        "total": 3251158.0,
+        "youth_19_34": 523564.0,
+        "infant_0_5": 100004.0
+      },
+      "2024": {
+        "total": 3228380.0,
+        "youth_19_34": 505369.0,
+        "infant_0_5": 92285.0
+      },
+      "2025": {
+        "total": 3207383.0,
+        "youth_19_34": 490787.0,
+        "infant_0_5": 87142.0
+      }
+    },
+    "daycare_series": {}
+  },
+  {
+    "region_code": "39",
+    "region_name": "제주특별자치도",
+    "short_name": "제주",
+    "lat": 33.489,
+    "lng": 126.4983,
+    "total_population": 664792.0,
+    "youth_population": 112534.0,
+    "youth_pop_ratio": 16.93,
+    "infant_population": 21624.0,
+    "child_population": 100931.0,
+    "school_age_population": 79307.0,
+    "pop_growth_2021_2025_pct": -1.77,
+    "youth_pop_growth_2021_2025_pct": -9.27,
+    "total_inflow": 77588.0,
+    "total_outflow": 81861.0,
+    "total_net_migration": -4273.0,
+    "total_net_migration_rate": -6.43,
+    "inter_sido_inflow": 28336.0,
+    "inter_sido_outflow": 32609.0,
+    "inter_sido_net": -4273.0,
+    "daycare_count": null,
+    "daycare_per_1k_infants": null,
+    "daycare_change_2021_2025_pct": null,
+    "special_schools_count": null,
+    "special_classes_count": null,
+    "special_students_count": null,
+    "special_teachers_count": null,
+    "special_schools_per_10k_students": null,
+    "special_students_per_teacher": null,
+    "public_hospitals_count": 6,
+    "general_hospitals_per_100k": 0.9,
+    "public_hospitals_per_100k": null,
+    "pediatrics_count": 190,
+    "pediatrics_per_10k_children": 18.82,
+    "obgyn_count": 49,
+    "obgyn_per_100k": 7.37,
+    "emergency_count": null,
+    "emergency_per_1m": null,
+    "molit_sample_district": "제주특별자치도 제주시 (202501)",
+    "apt_jeonse_median_man": 27000.0,
+    "apt_jeonse_tx_count": 57,
+    "apt_wolse_deposit_man": 1000.0,
+    "apt_monthly_rent_man": 67.0,
+    "apt_wolse_tx_count": 143,
+    "students_per_teacher": 13.04,
+    "park_area_per_1k": 18.8,
+    "child_traffic_accidents": 231.0,
+    "child_traffic_accidents_per_10k": 22.89,
+    "traffic_accidents_per_1k_cars": 4.8,
+    "newlywed_couples": 13122.0,
+    "newlywed_7yr_couples": 19444.0,
+    "newlywed_early_stage_pct": 40.06,
+    "newlywed_income_mean_man": 5451.0,
+    "newlywed_income_median_man": 4812.0,
+    "newlywed_7yr_income_median_2024": 4812.0,
+    "newlywed_7yr_income_growth_2019_2024_pct": 34.79,
+    "newlywed_dual_income_pct": 53.6,
+    "newlywed_avg_births": 0.83,
+    "newlywed_births_change_2015_2024": -0.23,
+    "newlywed_3plus_household_pct": 53.74,
+    "newlywed_homeownership_pct": 49.5,
+    "newlywed_homeownership_change_2015_2024_pp": 7.5,
+    "newlywed_avg_owned_homes": 1.3,
+    "newlywed_series": {
+      "2015": {
+        "couples": 18173.0,
+        "dual_income_pct": 43.3,
+        "homeownership_pct": 42.0,
+        "avg_owned_homes": 1.3,
+        "avg_births": 1.06
+      },
+      "2016": {
+        "couples": 18469.0,
+        "dual_income_pct": 43.4,
+        "homeownership_pct": 42.4,
+        "avg_owned_homes": 1.4,
+        "avg_births": 1.04
+      },
+      "2017": {
+        "couples": 18546.0,
+        "dual_income_pct": 43.3,
+        "homeownership_pct": 43.0,
+        "avg_owned_homes": 1.4,
+        "avg_births": 1.01
+      },
+      "2018": {
+        "couples": 18387.0,
+        "dual_income_pct": 45.1,
+        "homeownership_pct": 43.2,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.97
+      },
+      "2019": {
+        "couples": 17682.0,
+        "dual_income_pct": 45.9,
+        "homeownership_pct": 43.1,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.95
+      },
+      "2020": {
+        "couples": 16868.0,
+        "dual_income_pct": 47.1,
+        "homeownership_pct": 42.5,
+        "avg_owned_homes": 1.4,
+        "avg_births": 0.93
+      },
+      "2021": {
+        "couples": 15803.0,
+        "dual_income_pct": 49.9,
+        "homeownership_pct": 44.4,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.92
+      },
+      "2022": {
+        "couples": 14929.0,
+        "dual_income_pct": 52.6,
+        "homeownership_pct": 46.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.89
+      },
+      "2023": {
+        "couples": 13831.0,
+        "dual_income_pct": 52.6,
+        "homeownership_pct": 47.6,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.86
+      },
+      "2024": {
+        "couples": 13122.0,
+        "dual_income_pct": 53.6,
+        "homeownership_pct": 49.5,
+        "avg_owned_homes": 1.3,
+        "avg_births": 0.83
+      }
+    },
+    "newlywed_7yr_income_series": {
+      "2019": {
+        "mean_man": 4268.0,
+        "median_man": 3570.0
+      },
+      "2020": {
+        "mean_man": 4373.0,
+        "median_man": 3663.0
+      },
+      "2021": {
+        "mean_man": 4544.0,
+        "median_man": 4021.0
+      },
+      "2022": {
+        "mean_man": 5058.0,
+        "median_man": 4450.0
+      },
+      "2023": {
+        "mean_man": 5221.0,
+        "median_man": 4460.0
+      },
+      "2024": {
+        "mean_man": 5451.0,
+        "median_man": 4812.0
+      }
+    },
+    "housing_asset_7yr_series": {
+      "2019": {
+        "under_150m_pct": 38.41,
+        "under_300m_pct": 83.17,
+        "over_600m_pct": 4.06
+      },
+      "2020": {
+        "under_150m_pct": 37.4,
+        "under_300m_pct": 81.06,
+        "over_600m_pct": 5.05
+      },
+      "2021": {
+        "under_150m_pct": 31.92,
+        "under_300m_pct": 74.35,
+        "over_600m_pct": 6.45
+      },
+      "2022": {
+        "under_150m_pct": 33.63,
+        "under_300m_pct": 78.52,
+        "over_600m_pct": 4.8
+      },
+      "2023": {
+        "under_150m_pct": 32.59,
+        "under_300m_pct": 78.72,
+        "over_600m_pct": 4.55
+      },
+      "2024": {
+        "under_150m_pct": 30.93,
+        "under_300m_pct": 77.82,
+        "over_600m_pct": 4.22
+      }
+    },
+    "household_size_3plus_series": {
+      "2015": 66.51,
+      "2016": 67.31,
+      "2017": 65.64,
+      "2018": 62.88,
+      "2019": 61.36,
+      "2020": 59.16,
+      "2021": 57.39,
+      "2022": 55.77,
+      "2023": 55.27,
+      "2024": 53.74
+    },
+    "housing_asset_under_150m_pct": 40.07,
+    "housing_asset_under_300m_pct": 76.09,
+    "housing_asset_over_600m_pct": 6.39,
+    "housing_asset_brackets": {
+      "6천만원 이하": 253.0,
+      "6천만원~1.5억원": 863.0,
+      "1.5억~3억원": 1003.0,
+      "3억~6억원": 488.0,
+      "6억원 초과": 178.0
+    },
+    "jeonse_index_all_2025": null,
+    "jeonse_index_apt_2025": null,
+    "jeonse_index_all_latest": null,
+    "jeonse_index_apt_latest": null,
+    "population_series": {
+      "2017": {
+        "total": 657083.0,
+        "youth_19_34": 125171.0,
+        "infant_0_5": 36646.0
+      },
+      "2018": {
+        "total": 667191.0,
+        "youth_19_34": 125982.0,
+        "infant_0_5": 35190.0
+      },
+      "2019": {
+        "total": 670989.0,
+        "youth_19_34": 126109.0,
+        "infant_0_5": 33710.0
+      },
+      "2020": {
+        "total": 674635.0,
+        "youth_19_34": 125501.0,
+        "infant_0_5": 31618.0
+      },
+      "2021": {
+        "total": 676759.0,
+        "youth_19_34": 124025.0,
+        "infant_0_5": 29363.0
+      },
+      "2022": {
+        "total": 678159.0,
+        "youth_19_34": 122380.0,
+        "infant_0_5": 27196.0
+      },
+      "2023": {
+        "total": 675252.0,
+        "youth_19_34": 119538.0,
+        "infant_0_5": 25022.0
+      },
+      "2024": {
+        "total": 670368.0,
+        "youth_19_34": 116061.0,
+        "infant_0_5": 23121.0
+      },
+      "2025": {
+        "total": 664792.0,
+        "youth_19_34": 112534.0,
+        "infant_0_5": 21624.0
+      }
+    },
+    "daycare_series": {}
+  }
+]
