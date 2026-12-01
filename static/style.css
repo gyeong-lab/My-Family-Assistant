@@ -89,7 +89,7 @@ body {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 1100;
 }
 .tab-nav-inner { display: flex; gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; }
 .tab-btn {
@@ -176,6 +176,10 @@ body {
 }
 
 .map-box {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
   height: 360px;
   border-radius: 10px;
