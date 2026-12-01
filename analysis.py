@@ -81,6 +81,10 @@ REFERENCE_METRICS: List[Tuple[str, str, str]] = [
     ("youth_20_34_net_migration_rate", "청년(20~34세) 순이동률", "‰"),
     ("youth_pop_ratio", "청년(19~34세) 인구 비중", "%"),
     ("apt_sale_median_84_man", "아파트 매매 실거래 중위가격(84㎡)", "만원"),
+    ("reb_total_sale_man", "주택종합 평균 매매가격(2026.10)", "만원"),
+    ("reb_total_jeonse_man", "주택종합 평균 전세가격(2026.10)", "만원"),
+    ("reb_rowhouse_jeonse_man", "연립다세대 평균 전세가격(2026.10)", "만원"),
+    ("reb_detached_jeonse_man", "단독주택 평균 전세가격(2026.10)", "만원"),
     ("migration_reason_job_pct", "직업 사유 전입 비중", "%"),
     ("migration_reason_housing_pct", "주택 사유 전입 비중", "%"),
 ]

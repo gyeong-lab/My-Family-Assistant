@@ -736,6 +736,66 @@ def parse_jeonse_supply_demand(raw_dir: str) -> Tuple[Dict[str, Dict[str, Any]],
     return sido_js, nat_js
 
 
+def parse_reb_housing_prices(raw_dir: str) -> Dict[str, Dict[str, Any]]:
+    """Parse 12 한국부동산원(R-ONE) monthly average price CSVs (2016.01~2026.10, 단위: 천원 -> 만원).
+    Covers 4 housing types (apt, rowhouse, detached, total) x 3 deal types (sale, jeonse, wolse).
+    """
+    short_to_code = {
+        "서울": "11", "부산": "21", "대구": "22", "인천": "23", "광주": "24",
+        "대전": "25", "울산": "26", "세종": "29", "경기": "31", "강원": "32",
+        "충북": "33", "충남": "34", "전북": "35", "전남": "36", "경북": "37",
+        "경남": "38", "제주": "39",
+    }
+    specs = [
+        (f"reb_{htype}_{deal}_2016_2026.csv", f"reb_{htype}_{deal}_man")
+        for htype in ("apt", "rowhouse", "detached", "total")
+        for deal in ("sale", "jeonse", "wolse")
+    ]
+    out: Dict[str, Dict[str, Any]] = {}
+    parsed_files = 0
+    for fname, field in specs:
+        fp = os.path.join(raw_dir, fname)
+        if not os.path.exists(fp):
+            continue
+        rows = read_csv_rows(fp)
+        if len(rows) < 4:
+            continue
+        parsed_files += 1
+        hdr = rows[0]
+        reg_cols = [i for i, h in enumerate(hdr) if h == "지역"]
+        if len(reg_cols) < 2:
+            continue
+        # Find latest non-empty date column and October columns per year for annual trend
+        last_col = len(hdr) - 1
+        year_cols: Dict[str, int] = {}
+        for idx, col_name in enumerate(hdr):
+            if "년 10월" in col_name:
+                yr = col_name.split("년")[0].strip()
+                if yr.isdigit():
+                    year_cols[yr] = idx
+
+        for r in rows[3:]:
+            vals = [r[i].strip() for i in reg_cols if i < len(r)]
+            if len(vals) < 2 or not all(v == vals[-1] for v in vals[1:]) or vals[-1] not in short_to_code:
+                continue
+            code = short_to_code[vals[-1]]
+            rec = out.setdefault(code, {})
+            latest = to_numeric_clean(r[last_col]) if last_col < len(r) else None
+            if latest is not None:
+                rec[field] = round(latest / 10.0, 1)  # 천원 -> 만원
+            if field in ("reb_apt_sale_man", "reb_apt_jeonse_man", "reb_total_sale_man", "reb_total_jeonse_man"):
+                series: Dict[str, float] = {}
+                for yr, cidx in sorted(year_cols.items()):
+                    v = to_numeric_clean(r[cidx]) if cidx < len(r) else None
+                    if v is not None:
+                        series[yr] = round(v / 10.0, 1)
+                if series:
+                    rec[f"{field}_series"] = series
+
+    logger.info("[PREPROCESS] Parsed %d REB housing price CSVs for %d sidos", parsed_files, len(out))
+    return out
+
+
 def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PROCESSED_DIR) -> Dict[str, Any]:
     """Process all 12 KOSIS CSVs and save structured JSON outputs."""
     os.makedirs(processed_dir, exist_ok=True)
@@ -748,6 +808,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     sido_sp, nat_sp = parse_special_schools(raw_dir)
     sido_nw, nat_nw = parse_newlywed_data(raw_dir)
     sido_js, nat_js = parse_jeonse_supply_demand(raw_dir)
+    sido_reb = parse_reb_housing_prices(raw_dir)
 
     # Load cached HIRA medical & MOLIT apt rent OpenAPI data if present (keyed by 행정표준코드, map to KOSIS code)
     API_TO_KOSIS = {
@@ -791,6 +852,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
         sp25 = sido_sp.get(code, {}).get("2025", {})
         nw = sido_nw.get(code, {})
         js = sido_js.get(code, {})
+        reb = sido_reb.get(code, {})
 
         total_pop = pop25.get("total")
         youth_pop = pop25.get("youth_19_34")
@@ -869,8 +931,25 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "apt_jeonse_median_man": molit_map.get(code, {}).get("apt_jeonse_median_man") or kosis_ext_map.get(code, {}).get("apt_jeonse_median_84_man") or kosis_dom_map.get(code, {}).get("reb_apt_jeonse_84_man"),
             "apt_jeonse_tx_count": molit_map.get(code, {}).get("apt_jeonse_tx_count"),
             "apt_wolse_deposit_man": molit_map.get(code, {}).get("apt_wolse_deposit_median_man"),
-            "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man"),
+            "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man") or reb.get("reb_apt_wolse_man"),
             "apt_wolse_tx_count": molit_map.get(code, {}).get("apt_wolse_tx_count"),
+            # 한국부동산원(R-ONE) 주택유형별 월평균 가격 12종 (2026.10, 만원)
+            "reb_apt_sale_man": reb.get("reb_apt_sale_man"),
+            "reb_apt_jeonse_man": reb.get("reb_apt_jeonse_man"),
+            "reb_apt_wolse_man": reb.get("reb_apt_wolse_man"),
+            "reb_rowhouse_sale_man": reb.get("reb_rowhouse_sale_man"),
+            "reb_rowhouse_jeonse_man": reb.get("reb_rowhouse_jeonse_man"),
+            "reb_rowhouse_wolse_man": reb.get("reb_rowhouse_wolse_man"),
+            "reb_detached_sale_man": reb.get("reb_detached_sale_man"),
+            "reb_detached_jeonse_man": reb.get("reb_detached_jeonse_man"),
+            "reb_detached_wolse_man": reb.get("reb_detached_wolse_man"),
+            "reb_total_sale_man": reb.get("reb_total_sale_man"),
+            "reb_total_jeonse_man": reb.get("reb_total_jeonse_man"),
+            "reb_total_wolse_man": reb.get("reb_total_wolse_man"),
+            "reb_apt_sale_series": reb.get("reb_apt_sale_man_series", {}),
+            "reb_apt_jeonse_series": reb.get("reb_apt_jeonse_man_series", {}),
+            "reb_total_sale_series": reb.get("reb_total_sale_man_series", {}),
+            "reb_total_jeonse_series": reb.get("reb_total_jeonse_man_series", {}),
             # KOSIS OpenAPI Education / Living / Safety (2024~2025) & NEIS School Info
             "students_per_teacher": kosis_dom_map.get(code, {}).get("students_per_teacher") or kosis_ext_map.get(code, {}).get("students_per_teacher"),
             "elementary_schools_count": neis_map.get(code, {}).get("elementary_schools_count"),

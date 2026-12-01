@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T17:07:02.946312",
+  "generated_at": "2026-12-01T17:15:49.401465",
   "region_count": 17,
   "source": "사용자 제공 KOSIS CSV 8종 + KOSIS(교육·공원·안전)/심평원(의료)/국토교통부(전월세)/SGIS(행정경계) OpenAPI (2015~2026.10)",
   "datasets": [
@@ -34,6 +34,54 @@
     {
       "file": "population_age_sido_2017_2026.csv",
       "size_bytes": 672000
+    },
+    {
+      "file": "reb_apt_jeonse_2016_2026.csv",
+      "size_bytes": 414042
+    },
+    {
+      "file": "reb_apt_sale_2016_2026.csv",
+      "size_bytes": 419161
+    },
+    {
+      "file": "reb_apt_wolse_2016_2026.csv",
+      "size_bytes": 165910
+    },
+    {
+      "file": "reb_detached_jeonse_2016_2026.csv",
+      "size_bytes": 70816
+    },
+    {
+      "file": "reb_detached_sale_2016_2026.csv",
+      "size_bytes": 72746
+    },
+    {
+      "file": "reb_detached_wolse_2016_2026.csv",
+      "size_bytes": 38434
+    },
+    {
+      "file": "reb_rowhouse_jeonse_2016_2026.csv",
+      "size_bytes": 69072
+    },
+    {
+      "file": "reb_rowhouse_sale_2016_2026.csv",
+      "size_bytes": 70250
+    },
+    {
+      "file": "reb_rowhouse_wolse_2016_2026.csv",
+      "size_bytes": 23746
+    },
+    {
+      "file": "reb_total_jeonse_2016_2026.csv",
+      "size_bytes": 70893
+    },
+    {
+      "file": "reb_total_sale_2016_2026.csv",
+      "size_bytes": 71629
+    },
+    {
+      "file": "reb_total_wolse_2016_2026.csv",
+      "size_bytes": 28454
     }
   ],
   "note": "제공된 공공데이터에 포함되지 않은 지표(예: 시군구별 실거래가, 대기질, 지역안전지수 등)는 임의로 생성하지 않고 결측(null) 처리하거나 제공된 실측 지표만 사용합니다."
