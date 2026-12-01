@@ -755,7 +755,6 @@ function collectRecommendInput() {
     max_wolse_deposit_man: optNum("recMaxWolseDep"),
     max_wolse_monthly_man: optNum("recMaxWolseMon"),
     annual_rate_pct: optNum("recRate") ?? 3.8,
-    max_burden_ratio_pct: optNum("recBurdenLimit"),
     child_count: Number(document.getElementById("recChildCount")?.value || 0),
     weights,
   };
