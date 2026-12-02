@@ -403,18 +403,19 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       .map((yr) => {
         const found = (mig.by_year[yr] || []).find((r) => r.region_code === selectedRegion);
         return found && found.net_migration_rate !== null && found.net_migration_rate !== undefined
-          ? { year: yr, rate: found.net_migration_rate, name: found.region_name }
+          ? { year: yr, rate: found.net_migration_rate, net: found.net_migration, name: found.region_name }
           : null;
       })
       .filter(Boolean);
     const regName = series[0]?.name || APP.regions.find((r) => r.region_code === selectedRegion)?.region_name || "선택 지역";
-    if (nrTitleEl) nrTitleEl.textContent = `${regName} ${ageLabel} 연도별 순이동률 추이 (천명당, ‰)`;
+    if (nrTitleEl) nrTitleEl.textContent = `${regName} ${ageLabel} 연도별 순이동률(‰) · 순이동(명) 추이`;
+    const fmtNet = (n) => (n !== null && n !== undefined ? `${n >= 0 ? "+" : ""}${Math.round(n).toLocaleString()}명` : "-");
     APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
       type: "bar",
       data: {
-        labels: series.map((s) => `${s.year}년`),
+        labels: series.map((s) => [`${s.year}년`, fmtNet(s.net)]),
         datasets: [{
-          label: `${regName} ${ageLabel} 순이동률 (‰)`,
+          label: `${regName} ${ageLabel} 순이동률 (‰) / 순이동 (명)`,
           data: series.map((s) => s.rate),
           backgroundColor: series.map((s) => {
             const pos = s.rate >= 0;
@@ -430,8 +431,23 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: true } },
-        scales: { y: { grid: { color: "rgba(148,163,184,0.2)" } } },
+        plugins: {
+          legend: { display: true },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const item = series[ctx.dataIndex];
+                if (!item) return "";
+                const rSign = item.rate >= 0 ? "+" : "";
+                return `순이동률: ${rSign}${item.rate}‰ | 순이동: ${fmtNet(item.net)}`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: { ticks: { font: { size: 10 }, maxRotation: 0 } },
+          y: { grid: { color: "rgba(148,163,184,0.2)" } },
+        },
       },
     });
   } else {
