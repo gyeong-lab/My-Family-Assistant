@@ -309,6 +309,11 @@ async function loadMigrationView() {
 
   const regionSubset = selectedRegion ? APP.regions.filter((r) => r.region_code === selectedRegion) : APP.regions;
   const totalYouth = regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
+  const youthLbl = document.getElementById("kpiYouthLabel");
+  if (youthLbl) {
+    const regName = (selectedRegion && regionSubset[0]?.region_name) ? regionSubset[0].region_name : "전국";
+    youthLbl.textContent = `${regName} 청년(19~34세) 인구`;
+  }
   document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
 
   const effectiveAge = ageFallback ? "total" : ageGroup;
