@@ -379,24 +379,74 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
     .filter((r) => r.net_migration_rate !== null && r.net_migration_rate !== undefined)
     .sort((a, b) => b.net_migration_rate - a.net_migration_rate);
 
+  const selectedYear = document.getElementById("migYear")?.value || "2025";
   const ageGrp = document.getElementById("migAgeGroup")?.value || "total";
   const ageLabel = ageGrp === "youth" ? "청년층(20~34세)" : (ageGrp === "infant" ? "영유아(0~4세)" : "전체 연령");
   const nrTitleEl = document.getElementById("netRateChartTitle");
-  if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰)`;
 
   destroyChart("netRate");
-  APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
-    type: "bar",
-    data: {
-      labels: sortedRate.map((r) => r.region_name),
-      datasets: [{
-        label: `${ageLabel} 순이동률 (천명당, ‰)`,
-        data: sortedRate.map((r) => r.net_migration_rate),
-        backgroundColor: sortedRate.map((r) => (r.net_migration_rate >= 0 ? "#2b6cb0" : "#e53e3e")),
-      }],
-    },
-    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false },
-  });
+  if (selectedRegion && mig.by_year) {
+    const years = Object.keys(mig.by_year).sort();
+    const series = years
+      .map((yr) => {
+        const found = (mig.by_year[yr] || []).find((r) => r.region_code === selectedRegion);
+        return found && found.net_migration_rate !== null && found.net_migration_rate !== undefined
+          ? { year: yr, rate: found.net_migration_rate, name: found.region_name }
+          : null;
+      })
+      .filter(Boolean);
+    const regName = series[0]?.name || APP.regions.find((r) => r.region_code === selectedRegion)?.region_name || "선택 지역";
+    if (nrTitleEl) nrTitleEl.textContent = `${regName} ${ageLabel} 연도별 순이동률 추이 (천명당, ‰)`;
+    APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
+      type: "bar",
+      data: {
+        labels: series.map((s) => `${s.year}년`),
+        datasets: [{
+          label: `${regName} ${ageLabel} 순이동률 (‰)`,
+          data: series.map((s) => s.rate),
+          backgroundColor: series.map((s) => {
+            const pos = s.rate >= 0;
+            if (s.year === selectedYear) return pos ? "#1d4ed8" : "#dc2626";
+            return pos ? "rgba(43, 108, 176, 0.45)" : "rgba(229, 62, 62, 0.45)";
+          }),
+          borderColor: series.map((s) => (s.year === selectedYear ? "#0f172a" : "transparent")),
+          borderWidth: series.map((s) => (s.year === selectedYear ? 1.5 : 0)),
+          borderRadius: 6,
+          maxBarThickness: 36,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true } },
+        scales: { y: { grid: { color: "rgba(148,163,184,0.2)" } } },
+      },
+    });
+  } else {
+    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰)`;
+    APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
+      type: "bar",
+      data: {
+        labels: sortedRate.map((r) => r.region_name),
+        datasets: [{
+          label: `${ageLabel} 순이동률 (천명당, ‰)`,
+          data: sortedRate.map((r) => r.net_migration_rate),
+          backgroundColor: sortedRate.map((r) => (r.net_migration_rate >= 0 ? "#2b6cb0" : "#e53e3e")),
+          borderRadius: 5,
+          barPercentage: 0.72,
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { ticks: { autoSkip: false, font: { size: 11 } } },
+          x: { grid: { color: "rgba(148,163,184,0.2)" } },
+        },
+      },
+    });
+  }
 
   // 2. 연도별 청년(19~34세) · 영유아(0~5세) 인구 추이 (지역 선택 시 해당 시도 추이 표시)
   const selRegObj = selectedRegion ? APP.regions.find((r) => r.region_code === selectedRegion) : null;
@@ -449,19 +499,44 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
     });
   }
 
-  // 3. 전입·전출 막대
+  // 3. 전입·전출 막대 (단일 지역 선택 시 연도별 추이로 표시해 막대 비대화 방지)
   destroyChart("inOut");
-  APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
-    type: "bar",
-    data: {
-      labels: filteredRows.map((r) => r.region_name),
-      datasets: [
-        { label: "총전입(명)", data: filteredRows.map((r) => r.inflow), backgroundColor: "#3a7d6b" },
-        { label: "총전출(명)", data: filteredRows.map((r) => r.outflow), backgroundColor: "#a0aec0" },
-      ],
-    },
-    options: { responsive: true, maintainAspectRatio: false },
-  });
+  if (selectedRegion && mig.by_year) {
+    const years = Object.keys(mig.by_year).sort();
+    const inOutSeries = years
+      .map((yr) => {
+        const found = (mig.by_year[yr] || []).find((r) => r.region_code === selectedRegion);
+        return found ? { year: yr, inflow: found.inflow, outflow: found.outflow } : null;
+      })
+      .filter(Boolean);
+    APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
+      type: "bar",
+      data: {
+        labels: inOutSeries.map((s) => `${s.year}년`),
+        datasets: [
+          { label: "총전입(명)", data: inOutSeries.map((s) => s.inflow), backgroundColor: "#3a7d6b", borderRadius: 5, maxBarThickness: 28 },
+          { label: "총전출(명)", data: inOutSeries.map((s) => s.outflow), backgroundColor: "#a0aec0", borderRadius: 5, maxBarThickness: 28 },
+        ],
+      },
+      options: { responsive: true, maintainAspectRatio: false },
+    });
+  } else {
+    APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
+      type: "bar",
+      data: {
+        labels: filteredRows.map((r) => r.region_name),
+        datasets: [
+          { label: "총전입(명)", data: filteredRows.map((r) => r.inflow), backgroundColor: "#3a7d6b", borderRadius: 4, maxBarThickness: 32 },
+          { label: "총전출(명)", data: filteredRows.map((r) => r.outflow), backgroundColor: "#a0aec0", borderRadius: 4, maxBarThickness: 32 },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { x: { ticks: { autoSkip: false, font: { size: 10 }, maxRotation: 45 } } },
+      },
+    });
+  }
 
   // 4. 신혼부부 소득구간별 평균 출생아 수 추이 (2015~2024)
   const ib = mig.income_births_trend;
