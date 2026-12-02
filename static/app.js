@@ -451,7 +451,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       },
     });
   } else {
-    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰ · 괄호 안 순이동 명수)`;
+    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰)`;
     const isMobile = window.innerWidth <= 640;
     const fmtNetFull = (n) => (n !== null && n !== undefined ? `${n >= 0 ? "+" : ""}${Math.round(n).toLocaleString()}명` : "-");
     const fmtNetCompact = (n) => {
