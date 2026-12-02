@@ -302,19 +302,37 @@ async function loadMigrationView() {
 
   const mig = res.data.migration;
   const ageFallback = Boolean(res.data.age_fallback_to_total);
+  const kpi = res.data.kpi_summary || {};
   const yearRows = (mig.by_year && mig.by_year[selectedYear]) ? mig.by_year[selectedYear] : APP.regions;
   const filteredRows = selectedRegion ? yearRows.filter((r) => r.region_code === selectedRegion) : yearRows;
 
-  document.getElementById("kpiRegionCount").textContent = `${filteredRows.length}개`;
-
   const regionSubset = selectedRegion ? APP.regions.filter((r) => r.region_code === selectedRegion) : APP.regions;
-  const totalYouth = regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
+  const regName = kpi.region_label || ((selectedRegion && regionSubset[0]?.region_name) ? regionSubset[0].region_name : "전국");
+
+  const youthVal = kpi.youth_population ?? regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
+  const infantVal = kpi.infant_population ?? regionSubset.reduce((acc, r) => acc + (r.infant_population || 0), 0);
+  const totalPopVal = kpi.total_population ?? regionSubset.reduce((acc, r) => acc + (r.total_population || 0), 0);
+  const newlywedVal = kpi.newlywed_couples ?? regionSubset.reduce((acc, r) => acc + (r.newlywed_couples || 0), 0);
+
+  const yrTag = (actualYr) => (actualYr && String(actualYr) !== String(selectedYear) ? ` (${actualYr} 기준)` : ` (${selectedYear})`);
   const youthLbl = document.getElementById("kpiYouthLabel");
-  if (youthLbl) {
-    const regName = (selectedRegion && regionSubset[0]?.region_name) ? regionSubset[0].region_name : "전국";
-    youthLbl.textContent = `${regName} 청년(19~34세) 인구`;
-  }
-  document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
+  if (youthLbl) youthLbl.textContent = `${regName} 청년(19~34세) 인구${yrTag(kpi.youth_year)}`;
+  document.getElementById("kpiYouthNet").textContent = fmtNum(youthVal, "명");
+
+  const infantLbl = document.getElementById("kpiInfantLabel");
+  if (infantLbl) infantLbl.textContent = `${regName} 영유아(0~5세) 인구${yrTag(kpi.infant_year)}`;
+  const infantEl = document.getElementById("kpiInfantNet");
+  if (infantEl) infantEl.textContent = fmtNum(infantVal, "명");
+
+  const totalPopLbl = document.getElementById("kpiTotalPopLabel");
+  if (totalPopLbl) totalPopLbl.textContent = `${regName} 주민등록인구${yrTag(kpi.total_pop_year)}`;
+  const totalPopEl = document.getElementById("kpiTotalPop");
+  if (totalPopEl) totalPopEl.textContent = fmtNum(totalPopVal, "명");
+
+  const nwLbl = document.getElementById("kpiNewlywedLabel");
+  if (nwLbl) nwLbl.textContent = `${regName} 신혼부부 수${yrTag(kpi.newlywed_year)}`;
+  const nwEl = document.getElementById("kpiNewlywed");
+  if (nwEl) nwEl.textContent = fmtNum(newlywedVal, "쌍");
 
   const effectiveAge = ageFallback ? "total" : ageGroup;
   const ageLabel = effectiveAge === "youth"

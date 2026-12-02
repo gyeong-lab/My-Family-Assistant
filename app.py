@@ -256,6 +256,50 @@ def api_migration():
                 age_fallback_to_total = True
         else:
             age_fallback_to_total = True
+    # Compute live KPI summary for selected year and region_code
+    all_regions = APP_STATE.get("regions", [])
+    target_regs = [r for r in all_regions if r.get("region_code") == region_code] if region_code else all_regions
+    reg_label = target_regs[0].get("region_name", "전국") if (region_code and target_regs) else "전국"
+    base_yr = str(year)[:4]
+    yr_mig_rows = mig.get("by_year", {}).get(year, [])
+    yr_mig_subset = [m for m in yr_mig_rows if m.get("region_code") == region_code] if region_code else yr_mig_rows
+
+    def _pick_series_sum(series_key: str, field_key: str, fallback_order: List[str], fallback_attr: str):
+        # Try exact base_yr first; if unavailable for all target regions, use nearest available year
+        vals = [r.get(series_key, {}).get(base_yr, {}).get(field_key) for r in target_regs]
+        if any(v is not None for v in vals):
+            return sum(v for v in vals if v is not None), base_yr
+        for fb_yr in fallback_order:
+            fb_vals = [r.get(series_key, {}).get(fb_yr, {}).get(field_key) for r in target_regs]
+            if any(v is not None for v in fb_vals):
+                return sum(v for v in fb_vals if v is not None), fb_yr
+        raw_vals = [r.get(fallback_attr) for r in target_regs]
+        return (sum(v for v in raw_vals if v is not None) if any(v is not None for v in raw_vals) else None), base_yr
+
+    tot_pop_vals = [m.get("total_population") for m in yr_mig_subset if m.get("total_population") is not None]
+    if tot_pop_vals:
+        total_pop, total_pop_yr = sum(tot_pop_vals), year
+    else:
+        total_pop, total_pop_yr = _pick_series_sum("population_series", "total", ["2025", "2024", "2017"], "total_population")
+
+    pop_fb = ["2017", "2025"] if base_yr <= "2016" else ["2025", "2024", "2017"]
+    youth_pop, youth_yr = _pick_series_sum("population_series", "youth_19_34", pop_fb, "youth_population")
+    infant_pop, infant_yr = _pick_series_sum("population_series", "infant_0_5", pop_fb, "infant_population")
+    nw_fb = ["2015", "2024"] if base_yr <= "2015" else ["2024", "2023"]
+    nw_couples, nw_yr = _pick_series_sum("newlywed_series", "couples", nw_fb, "newlywed_couples")
+
+    kpi_summary = {
+        "region_label": reg_label,
+        "total_population": total_pop,
+        "total_pop_year": total_pop_yr,
+        "youth_population": youth_pop,
+        "youth_year": youth_yr,
+        "infant_population": infant_pop,
+        "infant_year": infant_yr,
+        "newlywed_couples": nw_couples,
+        "newlywed_year": nw_yr,
+    }
+
     return api_response(
         True,
         {
@@ -264,6 +308,7 @@ def api_migration():
             "selected_region": region_code,
             "age_group": age_group,
             "age_fallback_to_total": age_fallback_to_total,
+            "kpi_summary": kpi_summary,
         },
     )
 
