@@ -375,14 +375,18 @@ function renderTab1SummaryTable(regions) {
         </tr>
       </thead>
       <tbody>
-        ${sorted.map((r) => `
+        ${sorted.map((r) => {
+          const net = r.total_net_migration;
+          const netColor = net > 0 ? "#1d4ed8" : net < 0 ? "#dc2626" : "inherit";
+          const netText = net !== null && net !== undefined ? `${net > 0 ? "+" : ""}${fmtNum(net, "명")}` : "-";
+          return `
           <tr>
             <td><strong>${r.region_name}</strong></td>
             <td>${fmtNum(r.total_population, "명")}</td>
             <td>${fmtNum(r.youth_pop_ratio, "%")}</td>
             <td>${fmtNum(r.total_inflow, "명")}</td>
             <td>${fmtNum(r.total_outflow, "명")}</td>
-            <td>${fmtNum(r.total_net_migration, "명")}</td>
+            <td style="color:${netColor}; font-weight:700;">${netText}</td>
             <td>${fmtNum(r.total_net_migration_rate, "‰")}</td>
             <td>${fmtNum(r.newlywed_couples, "쌍")}</td>
             <td>${fmtNum(r.newlywed_income_median_man, "만")}</td>
@@ -393,7 +397,8 @@ function renderTab1SummaryTable(regions) {
             <td>${fmtNum(r.park_area_per_1k, "천㎡")}</td>
             <td>${fmtNum(r.child_traffic_accidents_per_10k, "건")}</td>
           </tr>
-        `).join("")}
+        `;
+        }).join("")}
       </tbody>
     </table>
   `;
