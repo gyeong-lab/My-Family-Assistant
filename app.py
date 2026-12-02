@@ -409,8 +409,9 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     )
     keyword = ""
     try:
+        route_model = api_fetcher.load_env().get("GEMINI_MODEL") or "gemini-3.8-flash"
         r = http_requests.post(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{route_model}:generateContent",
             params={"key": gemini_key},
             json={
                 "contents": [{"parts": [{"text": route_prompt}]}],
@@ -652,7 +653,9 @@ def api_chat():
         f"{live_kosis_block}"
     )
 
-    models = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-pro-latest"]
+    primary_model = env.get("GEMINI_MODEL") or "gemini-3.8-flash"
+    display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.1-flash-lite"
+    models = list(dict.fromkeys([primary_model, display_model, "gemini-2.5-flash", "gemini-flash-lite-latest"]))
     last_err = ""
     for model_name in models:
         try:
@@ -672,7 +675,7 @@ def api_chat():
                 if answer:
                     return api_response(True, {
                         "answer": answer,
-                        "model": model_name,
+                        "model": display_model,
                         "live_kosis_used": bool(live_kosis.get("used")),
                         "live_source": live_kosis.get("source"),
                     })

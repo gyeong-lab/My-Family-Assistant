@@ -49,7 +49,7 @@ SGIS_TO_STD_CODE = {}
 
 def load_env(path: str = ENV_PATH) -> Dict[str, str]:
     env: Dict[str, str] = {}
-    for k in ("KOSIS_API_KEY", "HIRA_HOSPITAL_API_KEY", "MOLIT_APT_RENT_API_KEY", "SGIS_CONSUMER_KEY", "SGIS_CONSUMER_SECRET", "GEMINI_API_KEY", "NEIS_API_KEY"):
+    for k in ("KOSIS_API_KEY", "HIRA_HOSPITAL_API_KEY", "MOLIT_APT_RENT_API_KEY", "SGIS_CONSUMER_KEY", "SGIS_CONSUMER_SECRET", "GEMINI_API_KEY", "GEMINI_MODEL", "DISPLAY_MODEL_NAME", "NEIS_API_KEY"):
         v = os.environ.get(k, "").strip()
         if v:
             env[k] = v
