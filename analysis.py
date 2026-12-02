@@ -881,6 +881,8 @@ def analyze_sensitivity(
             "reason": reason,
         })
 
+    comparisons.sort(key=lambda x: (x.get("alt_rank") if x.get("alt_rank") is not None else 999, x.get("base_rank") or 999))
+
     # Build dynamic natural-language explanation
     cond_notes = []
     if base_input.get("housing_mode") != alt_input.get("housing_mode"):

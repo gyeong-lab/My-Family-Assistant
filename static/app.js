@@ -1317,7 +1317,9 @@ function renderRecommendResults(data) {
 
 function renderSensitivityTable(sens) {
   const el = document.getElementById("sensitivityContainer");
-  const rows = sens.comparisons || [];
+  const rows = [...(sens.comparisons || [])].sort(
+    (a, b) => (a.alt_rank ?? 999) - (b.alt_rank ?? 999) || (a.base_rank ?? 999) - (b.base_rank ?? 999)
+  );
   const explanation = sens.explanation || "";
   const wChanges = sens.weight_changes || [];
   const weightChips = wChanges.length
