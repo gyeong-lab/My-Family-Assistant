@@ -417,7 +417,8 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     # 1. Ask Gemini if external KOSIS search is needed & extract a concise Korean search keyword
     route_prompt = (
         "사용자의 질문이 현재 웹앱에 이미 로드된 7개 분야(주거·육아·교육·의료·경제·생활·안전), "
-        "17개 시도 점수, 추천/가중치/대출/부담률/순이동/신혼부부 통계만으로 답할 수 있는지 판단하세요.\n"
+        "17개 시도 점수, 추천/가중치/대출/부담률/순이동/신혼부부 통계, "
+        "전국 연도별 청년·영유아 인구 추이(2017~2025), 신혼부부 소득구간별 평균 출생아 수 추이(2015~2024)만으로 답할 수 있는지 판단하세요.\n"
         "만약 보유 데이터에 없는 새로운 공공통계(예: 혼인건수, 이혼율, 사교육비, 빈집, 행복주택, 범죄율 등)를 묻는다면 "
         "JSON으로 {\"needs_kosis\": true, \"keyword\": \"2~6자 한글 통계검색어\"} 를 출력하세요.\n"
         "보유 데이터나 추천 규칙 질문이면 {\"needs_kosis\": false, \"keyword\": \"\"} 를 출력하세요.\n"
@@ -636,6 +637,10 @@ def api_chat():
             "지역안전등급평균": r.get("safety_grade_avg"),
         })
     domain_spec = {d: [m[1] for m in ms] for d, ms in analysis.DOMAIN_METRICS.items()}
+    national_trends = {
+        "신혼부부_소득구간별_평균출생아수_추이_2015_2024": APP_STATE.get("housing", {}).get("national", {}).get("income_births_trend", {}),
+        "전국_연도별_청년_영유아_인구추이_2017_2025": APP_STATE.get("migration", {}).get("national_trend", []),
+    }
     user_ctx = body.get("context") or {}
     live_kosis = _live_kosis_lookup(question, env.get("KOSIS_API_KEY", ""), api_key)
     live_kosis_block = ""
@@ -664,6 +669,7 @@ def api_chat():
         "자녀 1명 이상일 때 자녀 연령대가 '초등 학령기(elementary)'면 교육 가중치 ×1.15배, '청소년(teen)'이면 교육 가중치 ×1.25배 자동 반영 후 합계 100% 정규화.\n"
         "- 예산·대출·부담률 필터: 대표 주거비(시도별 주택종합 평균 전세·매매·월세) 기준으로 예산 상한, 은행 대출 가능 금액(필요 대출금 = max(0, 대표주거비 - 보유자금)), 희망 주거비 부담률 상한(%) 초과 시 '예산 미충족'으로 분리.\n\n"
         f"[7개 분야별 실제 평가 지표]\n{json.dumps(domain_spec, ensure_ascii=False)}\n\n"
+        f"[전국 시계열 통계 (대시보드 탭 1 차트 실측 데이터)]\n{json.dumps(national_trends, ensure_ascii=False)}\n\n"
         f"[17개 시도 공공데이터 및 분야별 점수]\n{json.dumps(compact_regions, ensure_ascii=False)}\n\n"
         f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False)}"
         f"{live_kosis_block}"
