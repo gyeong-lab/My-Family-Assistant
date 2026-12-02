@@ -301,6 +301,7 @@ async function loadMigrationView() {
   if (!res.ok || !res.data?.migration) return;
 
   const mig = res.data.migration;
+  const ageFallback = Boolean(res.data.age_fallback_to_total);
   const yearRows = (mig.by_year && mig.by_year[selectedYear]) ? mig.by_year[selectedYear] : APP.regions;
   const filteredRows = selectedRegion ? yearRows.filter((r) => r.region_code === selectedRegion) : yearRows;
 
@@ -310,7 +311,10 @@ async function loadMigrationView() {
   const totalYouth = regionSubset.reduce((acc, r) => acc + (r.youth_population || 0), 0);
   document.getElementById("kpiYouthNet").textContent = fmtNum(totalYouth, "명");
 
-  const ageLabel = ageGroup === "youth" ? "청년층(20~34세)" : (ageGroup === "infant" ? "영유아(0~4세)" : "전체 연령");
+  const effectiveAge = ageFallback ? "total" : ageGroup;
+  const ageLabel = effectiveAge === "youth"
+    ? "청년층(20~34세)"
+    : (effectiveAge === "infant" ? "영유아(0~4세)" : (ageFallback ? `전체 연령 (${selectedYear} 월간은 연령별 미제공)` : "전체 연령"));
   const inLbl = document.getElementById("kpiTopInflowLabel");
   const outLbl = document.getElementById("kpiTopOutflowLabel");
   if (inLbl) inLbl.textContent = `${ageLabel} 순유입 최상위`;
@@ -324,7 +328,7 @@ async function loadMigrationView() {
     document.getElementById("kpiTopOutflow").textContent = `${last.region_name} (${fmtNum(last.net_migration, "명")})`;
   }
 
-  renderMigrationCharts(mig, filteredRows, yearRows, selectedRegion);
+  renderMigrationCharts(mig, filteredRows, yearRows, selectedRegion, ageFallback);
   renderTab1SummaryTable(regionSubset);
   // 지도도 선택 연도·지역에 맞춰 함께 갱신
   const mapSource = regionSubset.map((r) => {
@@ -372,7 +376,7 @@ function renderTab1SummaryTable(regions) {
   `;
 }
 
-function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = "") {
+function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = "", ageFallback = false) {
   console.log("[CHART] 인구이동 차트 업데이트");
   // 1. 순이동률 순위 (지역 필터 반영)
   const sortedRate = [...filteredRows]
@@ -381,7 +385,10 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
 
   const selectedYear = document.getElementById("migYear")?.value || "2025";
   const ageGrp = document.getElementById("migAgeGroup")?.value || "total";
-  const ageLabel = ageGrp === "youth" ? "청년층(20~34세)" : (ageGrp === "infant" ? "영유아(0~4세)" : "전체 연령");
+  const effectiveAge = ageFallback ? "total" : ageGrp;
+  const ageLabel = effectiveAge === "youth"
+    ? "청년층(20~34세)"
+    : (effectiveAge === "infant" ? "영유아(0~4세)" : (ageFallback ? `전체 연령 (${selectedYear} 월간은 연령별 미제공)` : "전체 연령"));
   const nrTitleEl = document.getElementById("netRateChartTitle");
 
   destroyChart("netRate");
