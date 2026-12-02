@@ -416,12 +416,12 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
 
     # 1. Ask Gemini if external KOSIS search is needed & extract a concise Korean search keyword
     route_prompt = (
-        "사용자의 질문이 현재 웹앱에 이미 로드된 7개 분야(주거·육아·교육·의료·경제·생활·안전), "
-        "17개 시도 점수, 추천/가중치/대출/부담률/순이동/신혼부부 통계, "
-        "전국 연도별 청년·영유아 인구 추이(2017~2025), 신혼부부 소득구간별 평균 출생아 수 추이(2015~2024)만으로 답할 수 있는지 판단하세요.\n"
-        "만약 보유 데이터에 없는 새로운 공공통계(예: 혼인건수, 이혼율, 사교육비, 빈집, 행복주택, 범죄율 등)를 묻는다면 "
+        "사용자의 질문이 현재 웹앱에 이미 로드된 데이터(7개 분야 주거·육아·교육·의료·경제·생활·안전 모든 지표 및 출처, "
+        "17개 시도 점수 및 연도별 순이동 2016~2026.10, 가족유형 프리셋 8종, 추천/가중치/대출/부담률 규칙, "
+        "전국 연도별 청년·영유아 인구 추이 2017~2025, 신혼부부 소득구간별 평균 출생아 수 추이 2015~2024)만으로 답할 수 있는지 판단하세요.\n"
+        "만약 보유 데이터에 전혀 없는 새로운 외부 공공통계(예: 혼인건수, 이혼율, 사교육비 금액, 빈집, 행복주택, 범죄율 등)를 묻는다면 "
         "JSON으로 {\"needs_kosis\": true, \"keyword\": \"2~6자 한글 통계검색어\"} 를 출력하세요.\n"
-        "보유 데이터나 추천 규칙 질문이면 {\"needs_kosis\": false, \"keyword\": \"\"} 를 출력하세요.\n"
+        "웹앱에 이미 표시되는 데이터나 차트·표·추천 규칙 질문이면 반드시 {\"needs_kosis\": false, \"keyword\": \"\"} 를 출력하세요.\n"
         f"질문: {question}"
     )
     keyword = ""
@@ -613,7 +613,7 @@ def api_chat():
     if not api_key:
         return api_response(False, error=".env 파일에 GEMINI_API_KEY가 설정되어 있지 않습니다.", status_code=400)
 
-    # Build grounded statistical context from APP_STATE (no hallucinated numbers)
+    # Build grounded statistical context from APP_STATE (cover all tabs, charts, tables, and presets)
     norm_map, _ = analysis.normalize_metrics_across_regions(APP_STATE.get("regions", []))
     compact_regions = []
     for r in APP_STATE.get("regions", []):
@@ -622,24 +622,67 @@ def api_chat():
         compact_regions.append({
             "시도": r.get("region_name"),
             "7개분야점수": d_scores,
-            "총인구순이동": r.get("total_net_migration"),
-            "순이동률(‰)": r.get("total_net_migration_rate"),
+            "총인구": r.get("total_population"),
+            "청년인구(19~34세)": r.get("youth_population"),
+            "영유아인구(0~5세)": r.get("infant_population"),
             "청년비중(%)": r.get("youth_pop_ratio"),
+            "총전입(2025)": r.get("total_inflow"),
+            "총전출(2025)": r.get("total_outflow"),
+            "총인구순이동(2025)": r.get("total_net_migration"),
+            "순이동률(‰)": r.get("total_net_migration_rate"),
+            "신혼부부수": r.get("newlywed_couples"),
             "신혼소득중앙값(만)": r.get("newlywed_income_median_man"),
-            "주택종합평균전세(만)": r.get("reb_total_jeonse_man"),
-            "주택종합평균월세(만)": r.get("reb_total_wolse_man"),
+            "주택소유율(%)": r.get("newlywed_homeownership_pct"),
+            "맞벌이비율(%)": r.get("newlywed_dual_income_pct"),
+            "신혼평균출생아": r.get("newlywed_avg_births"),
+            "아파트매매(만)": r.get("reb_apt_sale_man"),
+            "아파트전세(만)": r.get("reb_apt_jeonse_man"),
+            "아파트월세(만)": r.get("reb_apt_wolse_man"),
+            "주택종합매매(만)": r.get("reb_total_sale_man"),
+            "주택종합전세(만)": r.get("reb_total_jeonse_man"),
+            "주택종합월세(만)": r.get("reb_total_wolse_man"),
             "3억이하주택(%)": r.get("housing_asset_under_300m_pct"),
             "비노후주택비율(%)": r.get("non_old_housing_pct"),
+            "어린이집수": r.get("daycare_count"),
+            "영유아천명당어린이집": r.get("daycare_per_1k_infants"),
+            "10km2당어린이집밀집도": r.get("daycare_per_10km2"),
+            "유치원수": r.get("kindergarten_count"),
+            "영유아천명당유치원": r.get("kindergartens_per_1k_infants"),
+            "10km2당유치원밀집도": r.get("kindergartens_per_10km2"),
+            "만명당육아종합지원센터": r.get("childcare_centers_per_10k_infants"),
+            "초중고학교수": r.get("total_schools_count"),
+            "10km2당학교밀집도": r.get("schools_per_10km2"),
+            "학급당학생수": r.get("students_per_class"),
+            "교원1인당학생수": r.get("students_per_teacher"),
+            "학령인구천명당학원": r.get("academies_per_1k_students"),
+            "사교육참여율(%)": r.get("private_edu_participation_pct"),
             "인구천명당병상수": r.get("beds_per_1k"),
             "인구만명당의원수": r.get("clinics_per_10k"),
+            "소아과수": r.get("pediatrics_count"),
             "아동만명당소아과": r.get("pediatrics_per_10k_children"),
+            "도시공원면적(천명당)": r.get("park_area_per_1k"),
+            "도서관(10만명당)": r.get("libraries_per_100k"),
             "대중교통10분이내(%)": r.get("transit_within_10m_pct"),
+            "대형소매점(천명당)": r.get("large_retail_per_capita"),
+            "문화시설(10만명당)": r.get("culture_facilities_per_100k"),
+            "음식점(만명당)": r.get("restaurants_per_10k"),
             "지역안전등급평균": r.get("safety_grade_avg"),
+            "분야별안전등급": r.get("safety_grades"),
+            "어린이교통사고(만명당)": r.get("child_traffic_accidents_per_10k"),
+            "자동차천대당사고": r.get("traffic_accidents_per_1k_cars"),
         })
     domain_spec = {d: [m[1] for m in ms] for d, ms in analysis.DOMAIN_METRICS.items()}
+    mig_by_year = APP_STATE.get("migration", {}).get("by_year", {})
+    yearly_mig_compact = {
+        yr: {row["region_name"]: {"순이동": row.get("net_migration"), "순이동률": row.get("net_migration_rate")} for row in rows}
+        for yr, rows in sorted(mig_by_year.items())
+    }
     national_trends = {
         "신혼부부_소득구간별_평균출생아수_추이_2015_2024": APP_STATE.get("housing", {}).get("national", {}).get("income_births_trend", {}),
         "전국_연도별_청년_영유아_인구추이_2017_2025": APP_STATE.get("migration", {}).get("national_trend", []),
+        "연도별_시도별_인구이동_2016_2026": yearly_mig_compact,
+        "가족유형_프리셋_8종": analysis.FAMILY_PRESETS,
+        "지표별_출처_연도_단위": analysis.METRIC_METADATA,
     }
     user_ctx = body.get("context") or {}
     live_kosis = _live_kosis_lookup(question, env.get("KOSIS_API_KEY", ""), api_key)
