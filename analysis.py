@@ -614,8 +614,23 @@ def recommend_regions(
     if err:
         return {"error": err}
 
+    preferred_zone = str(user_input.get("preferred_zone") or "all")
+    capital_codes = {"11", "23", "31"}
+    def _is_capital(reg: Dict[str, Any]) -> bool:
+        return reg.get("region_code") in capital_codes or any(k in str(reg.get("region_name", "")) for k in ("서울", "인천", "경기"))
+
+    if preferred_zone == "capital":
+        pool_regions = [r for r in all_regions if _is_capital(r)]
+    elif preferred_zone == "non_capital":
+        pool_regions = [r for r in all_regions if not _is_capital(r)]
+    else:
+        pool_regions = list(all_regions)
+
+    if not pool_regions:
+        return {"error": "선택한 거주 권역에 해당하는 분석 대상 지역이 없습니다."}
+
     target_codes = user_input.get("target_region_codes") or []
-    norm_by_region, bounds = normalize_metrics_across_regions(all_regions)
+    norm_by_region, bounds = normalize_metrics_across_regions(pool_regions)
 
     housing_mode = user_input.get("housing_mode", "jeonse")
     annual_rate = safe_float(user_input.get("annual_rate_pct"))
@@ -626,7 +641,7 @@ def recommend_regions(
     results_unmet: List[Dict[str, Any]] = []
     results_insufficient: List[Dict[str, Any]] = []
 
-    for region in all_regions:
+    for region in pool_regions:
         code = region["region_code"]
         if target_codes and code not in target_codes:
             continue
@@ -671,7 +686,7 @@ def recommend_regions(
             "final_score": round(final_score, 2) if final_score is not None else None,
             "data_coverage_pct": round(coverage_pct, 1),
             "domain_scores": d_scores,
-            "score_breakdown": build_score_breakdown(region, norm_by_region[code], d_scores, bounds, len(all_regions)),
+            "score_breakdown": build_score_breakdown(region, norm_by_region[code], d_scores, bounds, len(pool_regions)),
             "reference_indicators": build_reference_indicators(region),
             "weighted_contributions": weighted_contributions,
             "budget": budget_info,
@@ -723,6 +738,8 @@ def recommend_regions(
         calc_logs.append(f"[4. TOP {item['rank']} {item['region_name']}] 최종 {item['final_score']}점 ({contribs})")
 
     return sanitize_for_json({
+        "preferred_zone": preferred_zone,
+        "pool_count": len(pool_regions),
         "normalized_weights": {k: round(v * 100, 1) for k, v in norm_weights.items()},
         "recommended": results_met,
         "top5": results_met[:5],

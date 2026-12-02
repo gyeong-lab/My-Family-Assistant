@@ -284,6 +284,14 @@
           <fieldset class="input-section">
             <legend>주거 조건</legend>
             <div class="form-group">
+              <label for="recPreferredZone">희망 거주 권역</label>
+              <select id="recPreferredZone">
+                <option value="all">전국 전체 (17개 시도 비교)</option>
+                <option value="capital">수도권만 (서울 · 인천 · 경기 내 비교)</option>
+                <option value="non_capital">비수도권만 (지방 14개 시도 내 비교)</option>
+              </select>
+            </div>
+            <div class="form-group">
               <label for="recHousingMode">희망 주거 형태</label>
               <select id="recHousingMode">
                 <option value="jeonse">전세</option>

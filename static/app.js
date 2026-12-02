@@ -1141,6 +1141,7 @@ function collectRecommendInput() {
     monthly_income_man: Number(document.getElementById("recIncome").value || 0),
     own_funds_man: Number(document.getElementById("recFunds").value || 0),
     max_loan_man: optNum("recMaxLoan"),
+    preferred_zone: document.getElementById("recPreferredZone")?.value || "all",
     housing_mode: document.getElementById("recHousingMode").value,
     max_jeonse_man: optNum("recMaxJeonse"),
     max_sale_man: optNum("recMaxSale"),
@@ -1182,10 +1183,13 @@ async function runRecommendation() {
 }
 
 function renderRecommendResults(data) {
+  const zoneTag = data.preferred_zone === "capital"
+    ? "[수도권(서울·인천·경기) 내 상대 비교] "
+    : (data.preferred_zone === "non_capital" ? "[비수도권(14개 시도) 내 상대 비교] " : "[전국 17개 시도 비교] ");
   const wStr = Object.entries(data.normalized_weights || {})
     .map(([k, v]) => `${DOMAIN_LABELS[k]} ${v}%`)
     .join(" · ");
-  document.getElementById("recWeightSummary").textContent = wStr;
+  document.getElementById("recWeightSummary").textContent = zoneTag + wStr;
 
   const top5 = data.top5 || [];
   const top5El = document.getElementById("top5Container");
@@ -1355,6 +1359,7 @@ function resetRecommendForm() {
   document.getElementById("recIncome").value = 550;
   document.getElementById("recFunds").value = 15000;
   if (document.getElementById("recMaxLoan")) document.getElementById("recMaxLoan").value = 40000;
+  if (document.getElementById("recPreferredZone")) document.getElementById("recPreferredZone").value = "all";
   document.getElementById("recHousingMode").value = "jeonse";
   syncHousingBudgetFromFundsAndLoan();
   if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
