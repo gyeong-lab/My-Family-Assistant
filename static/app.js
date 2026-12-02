@@ -91,6 +91,12 @@ function setupEventListeners() {
     loadCorrelation();
   });
 
+  document.getElementById("tab1TableYear")?.addEventListener("change", (e) => {
+    const yr = e.target.value;
+    const regions = APP.lastRegionSubset || APP.regions;
+    renderTab1SummaryTable(regions, APP.lastMigration, yr);
+  });
+
   document.getElementById("compareSearch").addEventListener("input", renderCompareRegionPool);
   document.getElementById("btnRunCompare").addEventListener("click", runRegionCompare);
 
@@ -183,8 +189,15 @@ function updateDataStatusUI() {
 function populateMigrationFilters(filters) {
   const yearSel = document.getElementById("migYear");
   const years = filters.years && filters.years.length ? filters.years : ["2025"];
-  yearSel.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+  const optHtml = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+  yearSel.innerHTML = optHtml;
   if (years.map(String).includes("2025")) yearSel.value = "2025";
+
+  const tblYearSel = document.getElementById("tab1TableYear");
+  if (tblYearSel) {
+    tblYearSel.innerHTML = optHtml;
+    if (years.map(String).includes("2025")) tblYearSel.value = "2025";
+  }
 
   const regSel = document.getElementById("migRegion");
   regSel.innerHTML = `<option value="">전국 전체</option>` +
@@ -333,8 +346,13 @@ async function loadMigrationView() {
     document.getElementById("kpiTopOutflow").textContent = `${last.region_name} (${fmtNum(last.net_migration, "명")})`;
   }
 
+  APP.lastMigration = mig;
+  APP.lastRegionSubset = regionSubset;
+  const tblYearSel = document.getElementById("tab1TableYear");
+  if (tblYearSel && selectedYear) tblYearSel.value = selectedYear;
+
   renderMigrationCharts(mig, filteredRows, yearRows, selectedRegion, ageFallback);
-  renderTab1SummaryTable(regionSubset);
+  renderTab1SummaryTable(regionSubset, mig, selectedYear);
   // 지도도 선택 연도·지역에 맞춰 함께 갱신
   const mapSource = regionSubset.map((r) => {
     const yr = yearRows.find((y) => y.region_code === r.region_code);
@@ -343,41 +361,87 @@ async function loadMigrationView() {
   renderKoreaMap(mapSource);
 }
 
-function renderTab1SummaryTable(regions) {
+function renderTab1SummaryTable(regions, mig = null, targetYear = null) {
   const el = document.getElementById("tab1SummaryTable");
   if (!el || !regions?.length) return;
-  const sorted = [...regions].sort((a, b) => (b.total_net_migration ?? -9e9) - (a.total_net_migration ?? -9e9));
+
+  const yr = String(targetYear || document.getElementById("tab1TableYear")?.value || "2025");
+  const baseYr = yr.slice(0, 4);
+  const lblEl = document.getElementById("tab1TableYearLabel");
+  if (lblEl) lblEl.textContent = yr;
+
+  const migRows = (mig?.by_year && mig.by_year[yr]) ? mig.by_year[yr] : [];
+  const migMap = Object.fromEntries(migRows.map((m) => [m.region_code, m]));
+
+  const rows = regions.map((r) => {
+    const m = migMap[r.region_code] || {};
+    const popSer = r.population_series?.[baseYr] || {};
+    const nwSer = r.newlywed_series?.[baseYr] || {};
+    const incSer = r.newlywed_7yr_income_series?.[baseYr] || {};
+    const rebJeonse = r.reb_apt_jeonse_series?.[baseYr];
+
+    const totPop = m.total_population ?? popSer.total ?? (baseYr === "2025" ? r.total_population : null);
+    const youthRatio = (popSer.youth_19_34 && popSer.total)
+      ? +((popSer.youth_19_34 / popSer.total) * 100).toFixed(2)
+      : (baseYr === "2025" ? r.youth_pop_ratio : null);
+    const inflow = m.inflow ?? (yr === "2025" ? r.total_inflow : null);
+    const outflow = m.outflow ?? (yr === "2025" ? r.total_outflow : null);
+    const netMig = m.net_migration ?? (yr === "2025" ? r.total_net_migration : null);
+    const netRate = m.net_migration_rate ?? (yr === "2025" ? r.total_net_migration_rate : null);
+
+    return {
+      region_name: r.region_name,
+      totPop,
+      youthRatio,
+      inflow,
+      outflow,
+      netMig,
+      netRate,
+      couples: nwSer.couples ?? (Number(baseYr) >= 2024 ? r.newlywed_couples : null),
+      incomeMed: incSer.median_man ?? (Number(baseYr) >= 2024 ? r.newlywed_income_median_man : null),
+      homeown: nwSer.homeownership_pct ?? (Number(baseYr) >= 2024 ? r.newlywed_homeownership_pct : null),
+      jeonse: rebJeonse ?? (Number(baseYr) >= 2025 ? r.apt_jeonse_median_man : null),
+      pediatrics: r.pediatrics_count,
+      studentsPerTeacher: r.students_per_teacher,
+      parkArea: r.park_area_per_1k,
+      childAccidents: r.child_traffic_accidents_per_10k,
+    };
+  });
+
+  const sorted = rows.sort((a, b) => (b.netMig ?? -9e9) - (a.netMig ?? -9e9));
+  const nwNote = Number(baseYr) >= 2025 ? " (2024 최신)" : "";
   el.innerHTML = `
     <table class="data-table">
       <thead>
         <tr>
-          <th>시도</th><th>총인구</th><th>청년비중</th><th>총전입(2025)</th><th>총전출(2025)</th><th>순이동(2025)</th><th>순이동률</th>
-          <th>신혼부부수</th><th>소득중앙값</th><th>주택소유율</th><th>대표전세중앙값</th>
-          <th>소아과수</th><th>교원1인당학생</th><th>도시공원(천명당)</th><th>어린이사고(만명당)</th>
+          <th>시도</th><th>총인구(${yr})</th><th>청년비중(${baseYr})</th><th>총전입(${yr})</th><th>총전출(${yr})</th><th>순이동(${yr})</th><th>순이동률(${yr})</th>
+          <th>신혼부부수${nwNote}</th><th>소득중앙값${nwNote}</th><th>주택소유율${nwNote}</th><th>아파트전세(${baseYr})</th>
+          <th>소아과수(최신)</th><th>교원1인당학생(최신)</th><th>도시공원(최신)</th><th>어린이사고(최신)</th>
         </tr>
       </thead>
       <tbody>
         ${sorted.map((r) => `
           <tr>
             <td><strong>${r.region_name}</strong></td>
-            <td>${fmtNum(r.total_population, "명")}</td>
-            <td>${fmtNum(r.youth_pop_ratio, "%")}</td>
-            <td>${fmtNum(r.total_inflow, "명")}</td>
-            <td>${fmtNum(r.total_outflow, "명")}</td>
-            <td>${fmtNum(r.total_net_migration, "명")}</td>
-            <td>${fmtNum(r.total_net_migration_rate, "‰")}</td>
-            <td>${fmtNum(r.newlywed_couples, "쌍")}</td>
-            <td>${fmtNum(r.newlywed_income_median_man, "만")}</td>
-            <td>${fmtNum(r.newlywed_homeownership_pct, "%")}</td>
-            <td>${fmtNum(r.apt_jeonse_median_man, "만")}</td>
-            <td>${fmtNum(r.pediatrics_count, "개")}</td>
-            <td>${fmtNum(r.students_per_teacher, "명")}</td>
-            <td>${fmtNum(r.park_area_per_1k, "천㎡")}</td>
-            <td>${fmtNum(r.child_traffic_accidents_per_10k, "건")}</td>
+            <td>${fmtNum(r.totPop, "명")}</td>
+            <td>${fmtNum(r.youthRatio, "%")}</td>
+            <td>${fmtNum(r.inflow, "명")}</td>
+            <td>${fmtNum(r.outflow, "명")}</td>
+            <td>${fmtNum(r.netMig, "명")}</td>
+            <td>${fmtNum(r.netRate, "‰")}</td>
+            <td>${fmtNum(r.couples, "쌍")}</td>
+            <td>${fmtNum(r.incomeMed, "만")}</td>
+            <td>${fmtNum(r.homeown, "%")}</td>
+            <td>${fmtNum(r.jeonse, "만")}</td>
+            <td>${fmtNum(r.pediatrics, "개")}</td>
+            <td>${fmtNum(r.studentsPerTeacher, "명")}</td>
+            <td>${fmtNum(r.parkArea, "천㎡")}</td>
+            <td>${fmtNum(r.childAccidents, "건")}</td>
           </tr>
         `).join("")}
       </tbody>
     </table>
+    <small class="muted-note" style="display:block; margin-top:8px;">※ 연도별 시계열이 제공되는 지표(인구이동 2016~2026.10 · 인구/청년비중 2017~2025 · 신혼부부 2015~2024 · 소득 2019~2024 · 아파트전세 2016~2026)는 선택 연도에 맞춰 자동 전환되며, 단일 기준 환경 지표(소아과·교원·공원·사고)는 최신(2024~2025) 실측값이 표시됩니다.</small>
   `;
 }
 
