@@ -1252,17 +1252,36 @@ function renderRecommendResults(data) {
 function renderSensitivityTable(sens) {
   const el = document.getElementById("sensitivityContainer");
   const rows = sens.comparisons || [];
+  const explanation = sens.explanation || "";
+  const wChanges = sens.weight_changes || [];
+  const weightChips = wChanges.length
+    ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">` +
+      wChanges.map((w) => {
+        const up = w.diff_pp > 0;
+        const bg = up ? "#eff6ff" : "#fef2f2";
+        const fg = up ? "#1d4ed8" : "#dc2626";
+        const sign = up ? "+" : "";
+        return `<span style="font-size:0.78rem; padding:3px 9px; border-radius:999px; background:${bg}; color:${fg}; font-weight:600;">${w.label} ${sign}${w.diff_pp}%p (${w.base_pct}%→${w.alt_pct}%)</span>`;
+      }).join("") +
+      `</div>`
+    : "";
+  const summaryBox = explanation
+    ? `<div class="detail-strip" style="margin:0 0 12px; line-height:1.5;">${weightChips}<strong>변동 원인 요약:</strong> ${explanation}</div>`
+    : "";
+
   el.innerHTML = `
+    ${summaryBox}
     <table class="data-table">
-      <thead><tr><th>지역</th><th>이전 순위</th><th>현재 순위</th><th>순위 변화</th><th>점수 변화</th></tr></thead>
+      <thead><tr><th>지역</th><th>이전 순위</th><th>현재 순위</th><th>순위 변화</th><th>점수 변화</th><th>주요 변동 요인</th></tr></thead>
       <tbody>
         ${rows.slice(0, 8).map((r) => `
           <tr>
-            <td>${r.region_name}</td>
+            <td><strong>${r.region_name}</strong></td>
             <td>${r.base_rank ?? "-"}</td>
             <td>${r.alt_rank ?? "-"}</td>
             <td>${r.rank_diff > 0 ? `+${r.rank_diff} 상승` : r.rank_diff < 0 ? `${r.rank_diff} 하락` : "변동 없음"}</td>
             <td>${r.score_diff !== null ? (r.score_diff >= 0 ? `+${r.score_diff}` : r.score_diff) : "-"}</td>
+            <td><small class="muted-note">${r.reason || "-"}</small></td>
           </tr>
         `).join("")}
       </tbody>

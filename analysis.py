@@ -794,12 +794,64 @@ def analyze_sensitivity(
     if "error" in alt_res:
         return {"error": f"변경 조건 오류: {alt_res['error']}"}
 
+    base_w = base_res.get("normalized_weights", {})
+    alt_w = alt_res.get("normalized_weights", {})
+    domain_ko = {
+        "housing": "주거",
+        "childcare": "육아",
+        "education": "교육",
+        "medical": "의료",
+        "economy": "경제",
+        "living": "생활",
+        "safety": "안전",
+    }
+    weight_changes = []
+    for d, label in domain_ko.items():
+        bw = float(base_w.get(d, 0.0))
+        aw = float(alt_w.get(d, 0.0))
+        diff = round(aw - bw, 1)
+        if abs(diff) >= 0.5:
+            weight_changes.append({
+                "domain": d,
+                "label": label,
+                "base_pct": bw,
+                "alt_pct": aw,
+                "diff_pp": diff,
+            })
+    weight_changes.sort(key=lambda x: abs(x["diff_pp"]), reverse=True)
+
     base_map = {item["region_code"]: item for item in base_res["recommended"]}
     alt_map = {item["region_code"]: item for item in alt_res["recommended"]}
 
     comparisons = []
     for code, b_item in base_map.items():
         a_item = alt_map.get(code)
+        rank_diff = (b_item["rank"] - a_item["rank"]) if (a_item and a_item.get("rank")) else None
+        score_diff = (
+            round(a_item["final_score"] - b_item["final_score"], 2)
+            if (a_item and a_item.get("final_score") is not None and b_item.get("final_score") is not None)
+            else None
+        )
+        # Identify top contributing domain to the score change
+        reason = "변동 없음"
+        if a_item and score_diff is not None and abs(score_diff) >= 0.01 and weight_changes:
+            d_scores = a_item.get("domain_scores", {})
+            contribs = []
+            for wc in weight_changes:
+                d = wc["domain"]
+                sc = d_scores.get(d)
+                if sc is not None:
+                    contribs.append((wc["label"], wc["diff_pp"], round((wc["diff_pp"] / 100.0) * sc, 2)))
+            if contribs:
+                best = max(contribs, key=lambda x: abs(x[2]))
+                sign_w = "+" if best[1] > 0 else ""
+                sign_c = "+" if best[2] > 0 else ""
+                reason = f"{best[0]} 비중 {sign_w}{best[1]}%p ({sign_c}{best[2]}점 기여)"
+        elif base_input.get("housing_mode") != alt_input.get("housing_mode"):
+            reason = f"주거형태 변경 ({base_input.get('housing_mode')} → {alt_input.get('housing_mode')})"
+        elif score_diff == 0 or score_diff is None:
+            reason = "조건 동일" if not weight_changes else "상쇄로 변동 미미"
+
         comparisons.append({
             "region_code": code,
             "region_name": b_item["region_name"],
@@ -807,16 +859,53 @@ def analyze_sensitivity(
             "base_score": b_item.get("final_score"),
             "alt_rank": a_item.get("rank") if a_item else None,
             "alt_score": a_item.get("final_score") if a_item else None,
-            "rank_diff": (b_item["rank"] - a_item["rank"]) if (a_item and a_item.get("rank")) else None,
-            "score_diff": (
-                round(a_item["final_score"] - b_item["final_score"], 2)
-                if (a_item and a_item.get("final_score") is not None and b_item.get("final_score") is not None)
-                else None
-            ),
+            "rank_diff": rank_diff,
+            "score_diff": score_diff,
+            "reason": reason,
         })
+
+    # Build dynamic natural-language explanation
+    cond_notes = []
+    if base_input.get("housing_mode") != alt_input.get("housing_mode"):
+        mode_ko = {"jeonse": "전세", "sale": "매매", "wolse": "월세"}
+        cond_notes.append(f"주거형태({mode_ko.get(base_input.get('housing_mode'), '')} → {mode_ko.get(alt_input.get('housing_mode'), '')})")
+    if base_input.get("child_count") != alt_input.get("child_count") or base_input.get("child_age_group") != alt_input.get("child_age_group"):
+        cond_notes.append("자녀 조건 변경에 따른 자동 가중치 보정")
+
+    if weight_changes:
+        up_list = [f"{w['label']}(+{w['diff_pp']}%p)" for w in weight_changes if w["diff_pp"] > 0]
+        dn_list = [f"{w['label']}({w['diff_pp']}%p)" for w in weight_changes if w["diff_pp"] < 0]
+        parts = []
+        if up_list:
+            parts.append(f"{', '.join(up_list)} 중요도가 높아지고")
+        if dn_list:
+            parts.append(f"{', '.join(dn_list)} 비중이 낮아지면서")
+        risers = [c for c in comparisons if (c.get("rank_diff") or 0) > 0]
+        risers.sort(key=lambda x: (x["rank_diff"], x.get("score_diff") or 0), reverse=True)
+        fallers = [c for c in comparisons if (c.get("rank_diff") or 0) < 0]
+        fallers.sort(key=lambda x: (x["rank_diff"], x.get("score_diff") or 0))
+        top1 = alt_res["top5"][0] if alt_res.get("top5") else None
+        msg = " ".join(parts)
+        if cond_notes:
+            msg = f"[{', '.join(cond_notes)}] " + msg
+        if risers:
+            r_txt = ", ".join(f"{r['region_name']}(+{r['rank_diff']}위, {r['score_diff']:+.2f}점)" for r in risers[:2])
+            msg += f" {r_txt} 순위가 상승했습니다."
+        elif top1:
+            msg += f" 1위 지역은 {top1['region_name']}({top1['final_score']}점)입니다."
+        if fallers:
+            f_txt = ", ".join(f"{f['region_name']}({f['rank_diff']}위, {f['score_diff']:+.2f}점)" for f in fallers[:2])
+            msg += f" 반면 {f_txt} 등은 하락했습니다."
+        explanation = msg.strip()
+    elif cond_notes:
+        explanation = f"{', '.join(cond_notes)} 조건이 반영되어 추천 순위가 재계산되었습니다."
+    else:
+        explanation = "이전 조건과 중요도·예산 조건이 동일하여 순위 및 점수 변동이 없습니다."
 
     return sanitize_for_json({
         "base_top5": base_res["top5"],
         "alt_top5": alt_res["top5"],
         "comparisons": comparisons,
+        "weight_changes": weight_changes,
+        "explanation": explanation,
     })
