@@ -451,11 +451,22 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       },
     });
   } else {
-    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰)`;
+    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률(‰) · 순이동(명) 순위`;
+    const isMobile = window.innerWidth <= 640;
+    const fmtNetFull = (n) => (n !== null && n !== undefined ? `${n >= 0 ? "+" : ""}${Math.round(n).toLocaleString()}명` : "-");
+    const fmtNetCompact = (n) => {
+      if (n === null || n === undefined) return "-";
+      const sign = n >= 0 ? "+" : "-";
+      const abs = Math.abs(n);
+      if (abs >= 10000) return `${sign}${(abs / 10000).toFixed(1)}만`;
+      return `${sign}${Math.round(abs).toLocaleString()}`;
+    };
     APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
       type: "bar",
       data: {
-        labels: sortedRate.map((r) => r.region_name),
+        labels: sortedRate.map((r) => isMobile
+          ? `${r.short_name || r.region_name} (${fmtNetCompact(r.net_migration)})`
+          : `${r.region_name} (${fmtNetFull(r.net_migration)})`),
         datasets: [{
           label: `${ageLabel} 순이동률 (천명당, ‰)`,
           data: sortedRate.map((r) => r.net_migration_rate),
@@ -468,8 +479,20 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const r = sortedRate[ctx.dataIndex];
+                if (!r) return "";
+                const rSign = r.net_migration_rate >= 0 ? "+" : "";
+                return `순이동률: ${rSign}${r.net_migration_rate}‰ | 순이동: ${fmtNetFull(r.net_migration)}`;
+              },
+            },
+          },
+        },
         scales: {
-          y: { ticks: { autoSkip: false, font: { size: 11 } } },
+          y: { ticks: { autoSkip: false, font: { size: isMobile ? 10 : 11 } } },
           x: { grid: { color: "rgba(148,163,184,0.2)" } },
         },
       },
