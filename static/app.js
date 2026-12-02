@@ -408,7 +408,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       })
       .filter(Boolean);
     const regName = series[0]?.name || APP.regions.find((r) => r.region_code === selectedRegion)?.region_name || "선택 지역";
-    if (nrTitleEl) nrTitleEl.textContent = `${regName} ${ageLabel} 연도별 순이동률(‰) · 순이동(명) 추이`;
+    if (nrTitleEl) nrTitleEl.textContent = `${regName} ${ageLabel} 연도별 순이동률 추이 (천명당, ‰)`;
     const fmtNet = (n) => (n !== null && n !== undefined ? `${n >= 0 ? "+" : ""}${Math.round(n).toLocaleString()}명` : "-");
     APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
       type: "bar",
@@ -451,7 +451,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       },
     });
   } else {
-    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률(‰) · 순이동(명) 순위`;
+    if (nrTitleEl) nrTitleEl.textContent = `지역별 ${ageLabel} 순이동률 순위 (천명당, ‰ · 괄호 안 순이동 명수)`;
     const isMobile = window.innerWidth <= 640;
     const fmtNetFull = (n) => (n !== null && n !== undefined ? `${n >= 0 ? "+" : ""}${Math.round(n).toLocaleString()}명` : "-");
     const fmtNetCompact = (n) => {
