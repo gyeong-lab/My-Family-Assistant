@@ -279,13 +279,12 @@ def api_migration():
         raw_vals = [r.get(fallback_attr) for r in target_regs]
         return (sum(v for v in raw_vals if v is not None) if any(v is not None for v in raw_vals) else None), base_yr
 
+    pop_fb = ["2017", "2025"] if base_yr <= "2016" else ["2025", "2024", "2017"]
     tot_pop_vals = [m.get("total_population") for m in yr_mig_subset if m.get("total_population") is not None]
     if tot_pop_vals:
         total_pop, total_pop_yr = sum(tot_pop_vals), year
     else:
-        total_pop, total_pop_yr = _pick_series_sum("population_series", "total", ["2025", "2024", "2017"], "total_population")
-
-    pop_fb = ["2017", "2025"] if base_yr <= "2016" else ["2025", "2024", "2017"]
+        total_pop, total_pop_yr = _pick_series_sum("population_series", "total", pop_fb, "total_population")
     youth_pop, youth_yr = _pick_series_sum("population_series", "youth_19_34", pop_fb, "youth_population")
     infant_pop, infant_yr = _pick_series_sum("population_series", "infant_0_5", pop_fb, "infant_population")
     nw_fb = ["2015", "2024"] if base_yr <= "2015" else ["2024", "2023"]
