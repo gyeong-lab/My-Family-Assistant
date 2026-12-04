@@ -1437,8 +1437,30 @@ async function loadDataManagementView() {
   if (badge) badge.textContent = `${csvs.length}종`;
   const csvEl = document.getElementById("rawCsvTableContainer");
   if (csvEl) {
-    csvEl.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>CSV 파일명</th><th>크기</th><th>상태</th></tr></thead><tbody>` +
-      csvs.map((f, i) => `<tr><td>${i + 1}</td><td>${f.file}</td><td>${(f.size_bytes / 1024).toFixed(1)} KB</td><td>정상 로드</td></tr>`).join("") +
+    const csvDescMap = {
+      "migration_sido_2016_2026.csv": "시도별 국내인구이동 통계 (2016~2026.10)",
+      "population_age_sido_2017_2026.csv": "시도별·연령별 주민등록인구 통계 (2017~2026)",
+      "newlywed_sido_total_multi.csv": "시도별 초혼 신혼부부 총괄 현황 (주택소유율·맞벌이·출생아수, 2015~2024)",
+      "newlywed_income_7yr_multi.csv": "7년 이내 신혼부부 소득 수준 현황 (2019~2024)",
+      "newlywed_housing_asset_7yr_multi.csv": "7년 이내 신혼부부 주택자산 가액 분포 (2019~2024)",
+      "newlywed_income_births_2015_2024.csv": "신혼부부 소득구간별 평균 출생아 수 추이 (2015~2024)",
+      "newlywed_household_size_multi.csv": "신혼부부 가구원수별 현황 (2015~2024)",
+      "newlywed_marriage_year_7yr_multi.csv": "7년 이내 신혼부부 혼인연차별 현황",
+      "reb_apt_jeonse_2016_2026.csv": "한국부동산원(R-ONE) 아파트 전세가격 (2016~2026)",
+      "reb_apt_sale_2016_2026.csv": "한국부동산원(R-ONE) 아파트 매매가격 (2016~2026)",
+      "reb_apt_wolse_2016_2026.csv": "한국부동산원(R-ONE) 아파트 월세가격 (2016~2026)",
+      "reb_detached_jeonse_2016_2026.csv": "한국부동산원(R-ONE) 단독주택 전세가격 (2016~2026)",
+      "reb_detached_sale_2016_2026.csv": "한국부동산원(R-ONE) 단독주택 매매가격 (2016~2026)",
+      "reb_detached_wolse_2016_2026.csv": "한국부동산원(R-ONE) 단독주택 월세가격 (2016~2026)",
+      "reb_rowhouse_jeonse_2016_2026.csv": "한국부동산원(R-ONE) 연립다세대 전세가격 (2016~2026)",
+      "reb_rowhouse_sale_2016_2026.csv": "한국부동산원(R-ONE) 연립다세대 매매가격 (2016~2026)",
+      "reb_rowhouse_wolse_2016_2026.csv": "한국부동산원(R-ONE) 연립다세대 월세가격 (2016~2026)",
+      "reb_total_jeonse_2016_2026.csv": "한국부동산원(R-ONE) 주택종합 전세가격 (2016~2026)",
+      "reb_total_sale_2016_2026.csv": "한국부동산원(R-ONE) 주택종합 매매가격 (2016~2026)",
+      "reb_total_wolse_2016_2026.csv": "한국부동산원(R-ONE) 주택종합 월세가격 (2016~2026)",
+    };
+    csvEl.innerHTML = `<table class="data-table"><thead><tr><th>#</th><th>CSV 파일명</th><th>데이터 내용</th><th>크기</th><th>상태</th></tr></thead><tbody>` +
+      csvs.map((f, i) => `<tr><td>${i + 1}</td><td>${f.file}</td><td>${csvDescMap[f.file] || "사용자 업로드 원천 CSV"}</td><td>${(f.size_bytes / 1024).toFixed(1)} KB</td><td>정상 로드</td></tr>`).join("") +
       `</tbody></table>`;
   }
 }
