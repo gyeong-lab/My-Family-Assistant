@@ -91,87 +91,138 @@
       "11": {
         "inflow": 534652.0,
         "outflow": 535893.0,
-        "net_migration": -1241.0
+        "net_migration": 550.0,
+        "official_rate_pct": 0.0,
+        "mid_pop": 2377459.0,
+        "net_migration_rate": 0.23
       },
       "21": {
         "inflow": 144098.0,
         "outflow": 152618.0,
-        "net_migration": -8520.0
+        "net_migration": -8350.0,
+        "official_rate_pct": -1.1,
+        "mid_pop": 727836.5,
+        "net_migration_rate": -11.47
       },
       "22": {
         "inflow": 99096.0,
         "outflow": 104357.0,
-        "net_migration": -5261.0
+        "net_migration": -5551.0,
+        "official_rate_pct": -1.1,
+        "mid_pop": 519069.5,
+        "net_migration_rate": -10.69
       },
       "23": {
         "inflow": 133943.0,
         "outflow": 130838.0,
-        "net_migration": 3105.0
+        "net_migration": 3328.0,
+        "official_rate_pct": 0.5,
+        "mid_pop": 654548.0,
+        "net_migration_rate": 5.08
       },
       "24": {
         "inflow": 67280.0,
         "outflow": 71590.0,
-        "net_migration": -4310.0
+        "net_migration": -4452.0,
+        "official_rate_pct": -1.4,
+        "mid_pop": 323521.5,
+        "net_migration_rate": -13.76
       },
       "25": {
         "inflow": 77646.0,
         "outflow": 79290.0,
-        "net_migration": -1644.0
+        "net_migration": -1616.0,
+        "official_rate_pct": -0.5,
+        "mid_pop": 339966.5,
+        "net_migration_rate": -4.75
       },
       "26": {
         "inflow": 50580.0,
         "outflow": 53391.0,
-        "net_migration": -2811.0
+        "net_migration": -3065.0,
+        "official_rate_pct": -1.2,
+        "mid_pop": 259422.5,
+        "net_migration_rate": -11.81
       },
       "29": {
         "inflow": 19141.0,
         "outflow": 11180.0,
-        "net_migration": 7961.0
+        "net_migration": 8315.0,
+        "official_rate_pct": 18.0,
+        "mid_pop": 46145.0,
+        "net_migration_rate": 180.19
       },
       "31": {
         "inflow": 586764.0,
         "outflow": 539435.0,
-        "net_migration": 47329.0
+        "net_migration": 47147.0,
+        "official_rate_pct": 1.7,
+        "mid_pop": 2734841.5,
+        "net_migration_rate": 17.24
       },
       "33": {
         "inflow": 65272.0,
         "outflow": 67104.0,
-        "net_migration": -1832.0
+        "net_migration": -1993.0,
+        "official_rate_pct": -0.6,
+        "mid_pop": 319896.5,
+        "net_migration_rate": -6.23
       },
       "34": {
         "inflow": 94324.0,
         "outflow": 92983.0,
-        "net_migration": 1341.0
+        "net_migration": 1265.0,
+        "official_rate_pct": 0.3,
+        "mid_pop": 410201.0,
+        "net_migration_rate": 3.08
       },
       "36": {
         "inflow": 65304.0,
         "outflow": 73033.0,
-        "net_migration": -7729.0
+        "net_migration": -8213.0,
+        "official_rate_pct": -2.5,
+        "mid_pop": 333544.5,
+        "net_migration_rate": -24.62
       },
       "37": {
         "inflow": 99001.0,
         "outflow": 108568.0,
-        "net_migration": -9567.0
+        "net_migration": -9767.0,
+        "official_rate_pct": -1.9,
+        "mid_pop": 503829.5,
+        "net_migration_rate": -19.39
       },
       "38": {
         "inflow": 127501.0,
         "outflow": 133926.0,
-        "net_migration": -6425.0
+        "net_migration": -7052.0,
+        "official_rate_pct": -1.1,
+        "mid_pop": 656818.0,
+        "net_migration_rate": -10.74
       },
       "39": {
         "inflow": 28050.0,
         "outflow": 25569.0,
-        "net_migration": 2481.0
+        "net_migration": 2507.0,
+        "official_rate_pct": 2.0,
+        "mid_pop": 122826.0,
+        "net_migration_rate": 20.41
       },
       "32": {
         "inflow": 64824.0,
         "outflow": 70055.0,
-        "net_migration": -5231.0
+        "net_migration": -5196.0,
+        "official_rate_pct": -1.8,
+        "mid_pop": 290837.0,
+        "net_migration_rate": -17.87
       },
       "35": {
         "inflow": 69313.0,
         "outflow": 76959.0,
-        "net_migration": -7646.0
+        "net_migration": -7857.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 348970.0,
+        "net_migration_rate": -22.51
       }
     }
   },
@@ -267,87 +318,138 @@
       "11": {
         "inflow": 530931.0,
         "outflow": 515498.0,
-        "net_migration": 15433.0
+        "net_migration": 17754.0,
+        "official_rate_pct": 0.8,
+        "mid_pop": 2323103.5,
+        "net_migration_rate": 7.64
       },
       "21": {
         "inflow": 140754.0,
         "outflow": 150259.0,
-        "net_migration": -9505.0
+        "net_migration": -9277.0,
+        "official_rate_pct": -1.3,
+        "mid_pop": 705708.0,
+        "net_migration_rate": -13.15
       },
       "22": {
         "inflow": 97786.0,
         "outflow": 103457.0,
-        "net_migration": -5671.0
+        "net_migration": -5906.0,
+        "official_rate_pct": -1.2,
+        "mid_pop": 509974.0,
+        "net_migration_rate": -11.58
       },
       "23": {
         "inflow": 125409.0,
         "outflow": 124158.0,
-        "net_migration": 1251.0
+        "net_migration": 1258.0,
+        "official_rate_pct": 0.2,
+        "mid_pop": 644001.0,
+        "net_migration_rate": 1.95
       },
       "24": {
         "inflow": 65121.0,
         "outflow": 69936.0,
-        "net_migration": -4815.0
+        "net_migration": -5094.0,
+        "official_rate_pct": -1.6,
+        "mid_pop": 317784.0,
+        "net_migration_rate": -16.03
       },
       "25": {
         "inflow": 75392.0,
         "outflow": 78720.0,
-        "net_migration": -3328.0
+        "net_migration": -3326.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 334215.5,
+        "net_migration_rate": -9.95
       },
       "26": {
         "inflow": 44852.0,
         "outflow": 50113.0,
-        "net_migration": -5261.0
+        "net_migration": -5628.0,
+        "official_rate_pct": -2.2,
+        "mid_pop": 251476.5,
+        "net_migration_rate": -22.38
       },
       "29": {
         "inflow": 22865.0,
         "outflow": 14218.0,
-        "net_migration": 8647.0
+        "net_migration": 9096.0,
+        "official_rate_pct": 17.5,
+        "mid_pop": 51838.5,
+        "net_migration_rate": 175.47
       },
       "31": {
         "inflow": 568992.0,
         "outflow": 530291.0,
-        "net_migration": 38701.0
+        "net_migration": 37533.0,
+        "official_rate_pct": 1.4,
+        "mid_pop": 2728750.0,
+        "net_migration_rate": 13.75
       },
       "33": {
         "inflow": 63178.0,
         "outflow": 65551.0,
-        "net_migration": -2373.0
+        "net_migration": -2235.0,
+        "official_rate_pct": -0.7,
+        "mid_pop": 315344.0,
+        "net_migration_rate": -7.09
       },
       "34": {
         "inflow": 92020.0,
         "outflow": 89471.0,
-        "net_migration": 2549.0
+        "net_migration": 2653.0,
+        "official_rate_pct": 0.7,
+        "mid_pop": 405048.5,
+        "net_migration_rate": 6.55
       },
       "36": {
         "inflow": 63080.0,
         "outflow": 70296.0,
-        "net_migration": -7216.0
+        "net_migration": -7595.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 326379.5,
+        "net_migration_rate": -23.27
       },
       "37": {
         "inflow": 95049.0,
         "outflow": 105092.0,
-        "net_migration": -10043.0
+        "net_migration": -10187.0,
+        "official_rate_pct": -2.1,
+        "mid_pop": 488264.5,
+        "net_migration_rate": -20.86
       },
       "38": {
         "inflow": 123326.0,
         "outflow": 131456.0,
-        "net_migration": -8130.0
+        "net_migration": -8804.0,
+        "official_rate_pct": -1.4,
+        "mid_pop": 640609.0,
+        "net_migration_rate": -13.74
       },
       "39": {
         "inflow": 28398.0,
         "outflow": 25793.0,
-        "net_migration": 2605.0
+        "net_migration": 2630.0,
+        "official_rate_pct": 2.1,
+        "mid_pop": 124164.5,
+        "net_migration_rate": 21.18
       },
       "32": {
         "inflow": 62507.0,
         "outflow": 67044.0,
-        "net_migration": -4537.0
+        "net_migration": -4531.0,
+        "official_rate_pct": -1.6,
+        "mid_pop": 285866.0,
+        "net_migration_rate": -15.85
       },
       "35": {
         "inflow": 65381.0,
         "outflow": 73688.0,
-        "net_migration": -8307.0
+        "net_migration": -8341.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 341553.5,
+        "net_migration_rate": -24.42
       }
     }
   },
@@ -443,87 +545,138 @@
       "11": {
         "inflow": 540130.0,
         "outflow": 517838.0,
-        "net_migration": 22292.0
+        "net_migration": 24941.0,
+        "official_rate_pct": 1.1,
+        "mid_pop": 2284923.0,
+        "net_migration_rate": 10.92
       },
       "21": {
         "inflow": 133275.0,
         "outflow": 144181.0,
-        "net_migration": -10906.0
+        "net_migration": -10723.0,
+        "official_rate_pct": -1.6,
+        "mid_pop": 684688.5,
+        "net_migration_rate": -15.66
       },
       "22": {
         "inflow": 98136.0,
         "outflow": 104590.0,
-        "net_migration": -6454.0
+        "net_migration": -6805.0,
+        "official_rate_pct": -1.4,
+        "mid_pop": 500921.0,
+        "net_migration_rate": -13.58
       },
       "23": {
         "inflow": 132696.0,
         "outflow": 130969.0,
-        "net_migration": 1727.0
+        "net_migration": 1735.0,
+        "official_rate_pct": 0.3,
+        "mid_pop": 634102.5,
+        "net_migration_rate": 2.74
       },
       "24": {
         "inflow": 68709.0,
         "outflow": 72442.0,
-        "net_migration": -3733.0
+        "net_migration": -3920.0,
+        "official_rate_pct": -1.3,
+        "mid_pop": 312576.0,
+        "net_migration_rate": -12.54
       },
       "25": {
         "inflow": 76980.0,
         "outflow": 80557.0,
-        "net_migration": -3577.0
+        "net_migration": -3413.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 328068.5,
+        "net_migration_rate": -10.4
       },
       "26": {
         "inflow": 42314.0,
         "outflow": 48400.0,
-        "net_migration": -6086.0
+        "net_migration": -6464.0,
+        "official_rate_pct": -2.7,
+        "mid_pop": 242296.0,
+        "net_migration_rate": -26.68
       },
       "29": {
         "inflow": 24240.0,
         "outflow": 15643.0,
-        "net_migration": 8597.0
+        "net_migration": 8974.0,
+        "official_rate_pct": 15.5,
+        "mid_pop": 57830.5,
+        "net_migration_rate": 155.18
       },
       "31": {
         "inflow": 610910.0,
         "outflow": 561150.0,
-        "net_migration": 49760.0
+        "net_migration": 49020.0,
+        "official_rate_pct": 1.8,
+        "mid_pop": 2729535.0,
+        "net_migration_rate": 17.96
       },
       "33": {
         "inflow": 69954.0,
         "outflow": 71184.0,
-        "net_migration": -1230.0
+        "net_migration": -1386.0,
+        "official_rate_pct": -0.4,
+        "mid_pop": 311207.0,
+        "net_migration_rate": -4.45
       },
       "34": {
         "inflow": 95008.0,
         "outflow": 95571.0,
-        "net_migration": -563.0
+        "net_migration": -596.0,
+        "official_rate_pct": -0.1,
+        "mid_pop": 399589.0,
+        "net_migration_rate": -1.49
       },
       "36": {
         "inflow": 62472.0,
         "outflow": 71460.0,
-        "net_migration": -8988.0
+        "net_migration": -9369.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 318618.0,
+        "net_migration_rate": -29.41
       },
       "37": {
         "inflow": 93790.0,
         "outflow": 105559.0,
-        "net_migration": -11769.0
+        "net_migration": -11885.0,
+        "official_rate_pct": -2.5,
+        "mid_pop": 472951.0,
+        "net_migration_rate": -25.13
       },
       "38": {
         "inflow": 116424.0,
         "outflow": 127541.0,
-        "net_migration": -11117.0
+        "net_migration": -11763.0,
+        "official_rate_pct": -1.9,
+        "mid_pop": 624067.5,
+        "net_migration_rate": -18.85
       },
       "39": {
         "inflow": 28277.0,
         "outflow": 26969.0,
-        "net_migration": 1308.0
+        "net_migration": 1381.0,
+        "official_rate_pct": 1.1,
+        "mid_pop": 125080.0,
+        "net_migration_rate": 11.04
       },
       "32": {
         "inflow": 62043.0,
         "outflow": 70020.0,
-        "net_migration": -7977.0
+        "net_migration": -8033.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 279773.0,
+        "net_migration_rate": -28.71
       },
       "35": {
         "inflow": 67124.0,
         "outflow": 78408.0,
-        "net_migration": -11284.0
+        "net_migration": -11694.0,
+        "official_rate_pct": -3.5,
+        "mid_pop": 332785.0,
+        "net_migration_rate": -35.14
       }
     }
   },
@@ -619,87 +772,138 @@
       "11": {
         "inflow": 553590.0,
         "outflow": 516887.0,
-        "net_migration": 36703.0
+        "net_migration": 40212.0,
+        "official_rate_pct": 1.8,
+        "mid_pop": 2273127.5,
+        "net_migration_rate": 17.69
       },
       "21": {
         "inflow": 137377.0,
         "outflow": 147016.0,
-        "net_migration": -9639.0
+        "net_migration": -9420.0,
+        "official_rate_pct": -1.4,
+        "mid_pop": 668655.0,
+        "net_migration_rate": -14.09
       },
       "22": {
         "inflow": 96790.0,
         "outflow": 107949.0,
-        "net_migration": -11159.0
+        "net_migration": -11578.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 492861.0,
+        "net_migration_rate": -23.49
       },
       "23": {
         "inflow": 133112.0,
         "outflow": 132627.0,
-        "net_migration": 485.0
+        "net_migration": 673.0,
+        "official_rate_pct": 0.1,
+        "mid_pop": 628581.5,
+        "net_migration_rate": 1.07
       },
       "24": {
         "inflow": 71090.0,
         "outflow": 73910.0,
-        "net_migration": -2820.0
+        "net_migration": -3036.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 310871.5,
+        "net_migration_rate": -9.77
       },
       "25": {
         "inflow": 79814.0,
         "outflow": 83997.0,
-        "net_migration": -4183.0
+        "net_migration": -4192.0,
+        "official_rate_pct": -1.3,
+        "mid_pop": 323780.5,
+        "net_migration_rate": -12.95
       },
       "26": {
         "inflow": 46541.0,
         "outflow": 51775.0,
-        "net_migration": -5234.0
+        "net_migration": -5597.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 234971.5,
+        "net_migration_rate": -23.82
       },
       "29": {
         "inflow": 24279.0,
         "outflow": 17697.0,
-        "net_migration": 6582.0
+        "net_migration": 6842.0,
+        "official_rate_pct": 10.8,
+        "mid_pop": 63139.0,
+        "net_migration_rate": 108.36
       },
       "31": {
         "inflow": 606646.0,
         "outflow": 559857.0,
-        "net_migration": 46789.0
+        "net_migration": 45776.0,
+        "official_rate_pct": 1.7,
+        "mid_pop": 2754437.5,
+        "net_migration_rate": 16.62
       },
       "33": {
         "inflow": 68892.0,
         "outflow": 71656.0,
-        "net_migration": -2764.0
+        "net_migration": -2793.0,
+        "official_rate_pct": -0.9,
+        "mid_pop": 308754.5,
+        "net_migration_rate": -9.05
       },
       "34": {
         "inflow": 86447.0,
         "outflow": 90354.0,
-        "net_migration": -3907.0
+        "net_migration": -4054.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 394294.5,
+        "net_migration_rate": -10.28
       },
       "36": {
         "inflow": 64947.0,
         "outflow": 74112.0,
-        "net_migration": -9165.0
+        "net_migration": -9587.0,
+        "official_rate_pct": -3.1,
+        "mid_pop": 312416.5,
+        "net_migration_rate": -30.69
       },
       "37": {
         "inflow": 95240.0,
         "outflow": 106635.0,
-        "net_migration": -11395.0
+        "net_migration": -11644.0,
+        "official_rate_pct": -2.5,
+        "mid_pop": 461430.0,
+        "net_migration_rate": -25.23
       },
       "38": {
         "inflow": 118756.0,
         "outflow": 131812.0,
-        "net_migration": -13056.0
+        "net_migration": -14056.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 610250.0,
+        "net_migration_rate": -23.03
       },
       "39": {
         "inflow": 26851.0,
         "outflow": 27359.0,
-        "net_migration": -508.0
+        "net_migration": -556.0,
+        "official_rate_pct": -0.4,
+        "mid_pop": 125543.5,
+        "net_migration_rate": -4.43
       },
       "32": {
         "inflow": 63979.0,
         "outflow": 69554.0,
-        "net_migration": -5575.0
+        "net_migration": -5459.0,
+        "official_rate_pct": -2.0,
+        "mid_pop": 275168.0,
+        "net_migration_rate": -19.84
       },
       "35": {
         "inflow": 64992.0,
         "outflow": 76146.0,
-        "net_migration": -11154.0
+        "net_migration": -11531.0,
+        "official_rate_pct": -3.6,
+        "mid_pop": 324583.0,
+        "net_migration_rate": -35.53
       }
     }
   },
@@ -795,87 +999,138 @@
       "11": {
         "inflow": 614152.0,
         "outflow": 580123.0,
-        "net_migration": 34029.0
+        "net_migration": 37228.0,
+        "official_rate_pct": 1.6,
+        "mid_pop": 2270893.5,
+        "net_migration_rate": 16.39
       },
       "21": {
         "inflow": 161537.0,
         "outflow": 167176.0,
-        "net_migration": -5639.0
+        "net_migration": -5340.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 657231.0,
+        "net_migration_rate": -8.12
       },
       "22": {
         "inflow": 111806.0,
         "outflow": 118692.0,
-        "net_migration": -6886.0
+        "net_migration": -7172.0,
+        "official_rate_pct": -1.5,
+        "mid_pop": 485373.5,
+        "net_migration_rate": -14.78
       },
       "23": {
         "inflow": 142325.0,
         "outflow": 147269.0,
-        "net_migration": -4944.0
+        "net_migration": -4873.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 621232.0,
+        "net_migration_rate": -7.84
       },
       "24": {
         "inflow": 77372.0,
         "outflow": 80401.0,
-        "net_migration": -3029.0
+        "net_migration": -3209.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 310198.5,
+        "net_migration_rate": -10.34
       },
       "25": {
         "inflow": 88260.0,
         "outflow": 90034.0,
-        "net_migration": -1774.0
+        "net_migration": -1688.0,
+        "official_rate_pct": -0.5,
+        "mid_pop": 320837.5,
+        "net_migration_rate": -5.26
       },
       "26": {
         "inflow": 46532.0,
         "outflow": 52897.0,
-        "net_migration": -6365.0
+        "net_migration": -6794.0,
+        "official_rate_pct": -3.0,
+        "mid_pop": 228074.0,
+        "net_migration_rate": -29.79
       },
       "29": {
         "inflow": 23394.0,
         "outflow": 19636.0,
-        "net_migration": 3758.0
+        "net_migration": 3862.0,
+        "official_rate_pct": 5.8,
+        "mid_pop": 66043.0,
+        "net_migration_rate": 58.48
       },
       "31": {
         "inflow": 678024.0,
         "outflow": 616390.0,
-        "net_migration": 61634.0
+        "net_migration": 61942.0,
+        "official_rate_pct": 2.2,
+        "mid_pop": 2789197.5,
+        "net_migration_rate": 22.21
       },
       "33": {
         "inflow": 77806.0,
         "outflow": 80537.0,
-        "net_migration": -2731.0
+        "net_migration": -2998.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 305732.0,
+        "net_migration_rate": -9.81
       },
       "34": {
         "inflow": 96776.0,
         "outflow": 101678.0,
-        "net_migration": -4902.0
+        "net_migration": -5172.0,
+        "official_rate_pct": -1.3,
+        "mid_pop": 387996.0,
+        "net_migration_rate": -13.33
       },
       "36": {
         "inflow": 67937.0,
         "outflow": 79996.0,
-        "net_migration": -12059.0
+        "net_migration": -12712.0,
+        "official_rate_pct": -4.2,
+        "mid_pop": 304913.5,
+        "net_migration_rate": -41.69
       },
       "37": {
         "inflow": 98835.0,
         "outflow": 116975.0,
-        "net_migration": -18140.0
+        "net_migration": -18637.0,
+        "official_rate_pct": -4.2,
+        "mid_pop": 447394.0,
+        "net_migration_rate": -41.66
       },
       "38": {
         "inflow": 122578.0,
         "outflow": 140512.0,
-        "net_migration": -17934.0
+        "net_migration": -18919.0,
+        "official_rate_pct": -3.2,
+        "mid_pop": 594226.0,
+        "net_migration_rate": -31.84
       },
       "39": {
         "inflow": 28486.0,
         "outflow": 29044.0,
-        "net_migration": -558.0
+        "net_migration": -577.0,
+        "official_rate_pct": -0.5,
+        "mid_pop": 125331.0,
+        "net_migration_rate": -4.6
       },
       "32": {
         "inflow": 67231.0,
         "outflow": 71677.0,
-        "net_migration": -4446.0
+        "net_migration": -4655.0,
+        "official_rate_pct": -1.7,
+        "mid_pop": 272312.0,
+        "net_migration_rate": -17.09
       },
       "35": {
         "inflow": 72185.0,
         "outflow": 82199.0,
-        "net_migration": -10014.0
+        "net_migration": -10286.0,
+        "official_rate_pct": -3.2,
+        "mid_pop": 317741.5,
+        "net_migration_rate": -32.37
       }
     }
   },
@@ -971,87 +1226,138 @@
       "11": {
         "inflow": 572560.0,
         "outflow": 557139.0,
-        "net_migration": 15421.0
+        "net_migration": 18081.0,
+        "official_rate_pct": 0.8,
+        "mid_pop": 2247755.5,
+        "net_migration_rate": 8.04
       },
       "21": {
         "inflow": 157032.0,
         "outflow": 163696.0,
-        "net_migration": -6664.0
+        "net_migration": -6386.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 644262.5,
+        "net_migration_rate": -9.91
       },
       "22": {
         "inflow": 103243.0,
         "outflow": 114060.0,
-        "net_migration": -10817.0
+        "net_migration": -11183.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 474785.5,
+        "net_migration_rate": -23.55
       },
       "23": {
         "inflow": 143686.0,
         "outflow": 140811.0,
-        "net_migration": 2875.0
+        "net_migration": 3079.0,
+        "official_rate_pct": 0.5,
+        "mid_pop": 612597.5,
+        "net_migration_rate": 5.03
       },
       "24": {
         "inflow": 75694.0,
         "outflow": 78286.0,
-        "net_migration": -2592.0
+        "net_migration": -2690.0,
+        "official_rate_pct": -0.9,
+        "mid_pop": 307924.0,
+        "net_migration_rate": -8.74
       },
       "25": {
         "inflow": 86398.0,
         "outflow": 86590.0,
-        "net_migration": -192.0
+        "net_migration": 31.0,
+        "official_rate_pct": 0.0,
+        "mid_pop": 318199.0,
+        "net_migration_rate": 0.1
       },
       "26": {
         "inflow": 46722.0,
         "outflow": 52538.0,
-        "net_migration": -5816.0
+        "net_migration": -6288.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 219580.5,
+        "net_migration_rate": -28.64
       },
       "29": {
         "inflow": 24037.0,
         "outflow": 19331.0,
-        "net_migration": 4706.0
+        "net_migration": 4821.0,
+        "official_rate_pct": 7.1,
+        "mid_pop": 67854.0,
+        "net_migration_rate": 71.05
       },
       "31": {
         "inflow": 670018.0,
         "outflow": 613222.0,
-        "net_migration": 56796.0
+        "net_migration": 56843.0,
+        "official_rate_pct": 2.0,
+        "mid_pop": 2813739.5,
+        "net_migration_rate": 20.2
       },
       "33": {
         "inflow": 75219.0,
         "outflow": 77661.0,
-        "net_migration": -2442.0
+        "net_migration": -2676.0,
+        "official_rate_pct": -0.9,
+        "mid_pop": 301100.5,
+        "net_migration_rate": -8.89
       },
       "34": {
         "inflow": 95606.0,
         "outflow": 98398.0,
-        "net_migration": -2792.0
+        "net_migration": -2865.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 380172.5,
+        "net_migration_rate": -7.54
       },
       "36": {
         "inflow": 65766.0,
         "outflow": 75747.0,
-        "net_migration": -9981.0
+        "net_migration": -10545.0,
+        "official_rate_pct": -3.6,
+        "mid_pop": 295015.0,
+        "net_migration_rate": -35.74
       },
       "37": {
         "inflow": 102904.0,
         "outflow": 111261.0,
-        "net_migration": -8357.0
+        "net_migration": -8574.0,
+        "official_rate_pct": -2.0,
+        "mid_pop": 431947.0,
+        "net_migration_rate": -19.85
       },
       "38": {
         "inflow": 119285.0,
         "outflow": 136421.0,
-        "net_migration": -17136.0
+        "net_migration": -18183.0,
+        "official_rate_pct": -3.2,
+        "mid_pop": 573647.5,
+        "net_migration_rate": -31.7
       },
       "39": {
         "inflow": 27339.0,
         "outflow": 28134.0,
-        "net_migration": -795.0
+        "net_migration": -984.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 124360.0,
+        "net_migration_rate": -7.91
       },
       "32": {
         "inflow": 67351.0,
         "outflow": 71664.0,
-        "net_migration": -4313.0
+        "net_migration": -4262.0,
+        "official_rate_pct": -1.6,
+        "mid_pop": 268305.0,
+        "net_migration_rate": -15.88
       },
       "35": {
         "inflow": 70359.0,
         "outflow": 78260.0,
-        "net_migration": -7901.0
+        "net_migration": -8219.0,
+        "official_rate_pct": -2.6,
+        "mid_pop": 310878.5,
+        "net_migration_rate": -26.44
       }
     }
   },
@@ -1147,87 +1453,138 @@
       "11": {
         "inflow": 518388.0,
         "outflow": 477382.0,
-        "net_migration": 41006.0
+        "net_migration": 46198.0,
+        "official_rate_pct": 2.1,
+        "mid_pop": 2227515.0,
+        "net_migration_rate": 20.74
       },
       "21": {
         "inflow": 141421.0,
         "outflow": 147395.0,
-        "net_migration": -5974.0
+        "net_migration": -5451.0,
+        "official_rate_pct": -0.9,
+        "mid_pop": 629616.0,
+        "net_migration_rate": -8.66
       },
       "22": {
         "inflow": 94401.0,
         "outflow": 101770.0,
-        "net_migration": -7369.0
+        "net_migration": -7172.0,
+        "official_rate_pct": -1.5,
+        "mid_pop": 463263.5,
+        "net_migration_rate": -15.48
       },
       "23": {
         "inflow": 130445.0,
         "outflow": 123365.0,
-        "net_migration": 7080.0
+        "net_migration": 7116.0,
+        "official_rate_pct": 1.2,
+        "mid_pop": 608970.0,
+        "net_migration_rate": 11.69
       },
       "24": {
         "inflow": 66933.0,
         "outflow": 71190.0,
-        "net_migration": -4257.0
+        "net_migration": -4321.0,
+        "official_rate_pct": -1.4,
+        "mid_pop": 304296.5,
+        "net_migration_rate": -14.2
       },
       "25": {
         "inflow": 82824.0,
         "outflow": 82333.0,
-        "net_migration": 491.0
+        "net_migration": 663.0,
+        "official_rate_pct": 0.2,
+        "mid_pop": 315935.0,
+        "net_migration_rate": 2.1
       },
       "26": {
         "inflow": 41331.0,
         "outflow": 45867.0,
-        "net_migration": -4536.0
+        "net_migration": -5095.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 211415.5,
+        "net_migration_rate": -24.1
       },
       "29": {
         "inflow": 20994.0,
         "outflow": 17796.0,
-        "net_migration": 3198.0
+        "net_migration": 3139.0,
+        "official_rate_pct": 4.5,
+        "mid_pop": 69474.5,
+        "net_migration_rate": 45.18
       },
       "31": {
         "inflow": 566187.0,
         "outflow": 547471.0,
-        "net_migration": 18716.0
+        "net_migration": 16829.0,
+        "official_rate_pct": 0.6,
+        "mid_pop": 2810169.5,
+        "net_migration_rate": 5.99
       },
       "33": {
         "inflow": 69084.0,
         "outflow": 69635.0,
-        "net_migration": -551.0
+        "net_migration": -656.0,
+        "official_rate_pct": -0.2,
+        "mid_pop": 296838.0,
+        "net_migration_rate": -2.21
       },
       "34": {
         "inflow": 89698.0,
         "outflow": 90003.0,
-        "net_migration": -305.0
+        "net_migration": -381.0,
+        "official_rate_pct": -0.1,
+        "mid_pop": 373734.5,
+        "net_migration_rate": -1.02
       },
       "36": {
         "inflow": 58156.0,
         "outflow": 65215.0,
-        "net_migration": -7059.0
+        "net_migration": -7601.0,
+        "official_rate_pct": -2.6,
+        "mid_pop": 286932.5,
+        "net_migration_rate": -26.49
       },
       "37": {
         "inflow": 88752.0,
         "outflow": 99815.0,
-        "net_migration": -11063.0
+        "net_migration": -11718.0,
+        "official_rate_pct": -2.8,
+        "mid_pop": 418684.5,
+        "net_migration_rate": -27.99
       },
       "38": {
         "inflow": 107049.0,
         "outflow": 125031.0,
-        "net_migration": -17982.0
+        "net_migration": -19479.0,
+        "official_rate_pct": -3.5,
+        "mid_pop": 551999.0,
+        "net_migration_rate": -35.29
       },
       "39": {
         "inflow": 25627.0,
         "outflow": 26682.0,
-        "net_migration": -1055.0
+        "net_migration": -1179.0,
+        "official_rate_pct": -1.0,
+        "mid_pop": 122843.0,
+        "net_migration_rate": -9.6
       },
       "32": {
         "inflow": 61870.0,
         "outflow": 63981.0,
-        "net_migration": -2111.0
+        "net_migration": -2226.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 264631.5,
+        "net_migration_rate": -8.41
       },
       "35": {
         "inflow": 63714.0,
         "outflow": 71943.0,
-        "net_migration": -8229.0
+        "net_migration": -8666.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 304039.0,
+        "net_migration_rate": -28.5
       }
     }
   },
@@ -1323,87 +1680,138 @@
       "11": {
         "inflow": 514841.0,
         "outflow": 479780.0,
-        "net_migration": 35061.0
+        "net_migration": 40049.0,
+        "official_rate_pct": 1.8,
+        "mid_pop": 2216593.0,
+        "net_migration_rate": 18.07
       },
       "21": {
         "inflow": 135148.0,
         "outflow": 141224.0,
-        "net_migration": -6076.0
+        "net_migration": -5437.0,
+        "official_rate_pct": -0.9,
+        "mid_pop": 614432.0,
+        "net_migration_rate": -8.85
       },
       "22": {
         "inflow": 100240.0,
         "outflow": 107360.0,
-        "net_migration": -7120.0
+        "net_migration": -7274.0,
+        "official_rate_pct": -1.6,
+        "mid_pop": 455303.0,
+        "net_migration_rate": -15.98
       },
       "23": {
         "inflow": 137802.0,
         "outflow": 129912.0,
-        "net_migration": 7890.0
+        "net_migration": 7850.0,
+        "official_rate_pct": 1.3,
+        "mid_pop": 606143.5,
+        "net_migration_rate": 12.95
       },
       "24": {
         "inflow": 61036.0,
         "outflow": 66758.0,
-        "net_migration": -5722.0
+        "net_migration": -5873.0,
+        "official_rate_pct": -2.0,
+        "mid_pop": 298656.0,
+        "net_migration_rate": -19.66
       },
       "25": {
         "inflow": 77595.0,
         "outflow": 76899.0,
-        "net_migration": 696.0
+        "net_migration": 1070.0,
+        "official_rate_pct": 0.3,
+        "mid_pop": 313991.5,
+        "net_migration_rate": 3.41
       },
       "26": {
         "inflow": 42702.0,
         "outflow": 45638.0,
-        "net_migration": -2936.0
+        "net_migration": -3481.0,
+        "official_rate_pct": -1.7,
+        "mid_pop": 204591.5,
+        "net_migration_rate": -17.01
       },
       "29": {
         "inflow": 18871.0,
         "outflow": 17596.0,
-        "net_migration": 1275.0
+        "net_migration": 1136.0,
+        "official_rate_pct": 1.6,
+        "mid_pop": 69462.5,
+        "net_migration_rate": 16.35
       },
       "31": {
         "inflow": 571380.0,
         "outflow": 554154.0,
-        "net_migration": 17226.0
+        "net_migration": 15191.0,
+        "official_rate_pct": 0.5,
+        "mid_pop": 2781135.5,
+        "net_migration_rate": 5.46
       },
       "33": {
         "inflow": 69366.0,
         "outflow": 69639.0,
-        "net_migration": -273.0
+        "net_migration": -326.0,
+        "official_rate_pct": -0.1,
+        "mid_pop": 293530.0,
+        "net_migration_rate": -1.11
       },
       "34": {
         "inflow": 91248.0,
         "outflow": 89823.0,
-        "net_migration": 1425.0
+        "net_migration": 1390.0,
+        "official_rate_pct": 0.4,
+        "mid_pop": 369606.0,
+        "net_migration_rate": 3.76
       },
       "36": {
         "inflow": 56010.0,
         "outflow": 61876.0,
-        "net_migration": -5866.0
+        "net_migration": -6434.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 280682.5,
+        "net_migration_rate": -22.92
       },
       "37": {
         "inflow": 88279.0,
         "outflow": 96988.0,
-        "net_migration": -8709.0
+        "net_migration": -9176.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 402971.5,
+        "net_migration_rate": -22.77
       },
       "38": {
         "inflow": 101718.0,
         "outflow": 115865.0,
-        "net_migration": -14147.0
+        "net_migration": -15529.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 531671.5,
+        "net_migration_rate": -29.21
       },
       "39": {
         "inflow": 24427.0,
         "outflow": 26396.0,
-        "net_migration": -1969.0
+        "net_migration": -2163.0,
+        "official_rate_pct": -1.8,
+        "mid_pop": 120612.5,
+        "net_migration_rate": -17.93
       },
       "32": {
         "inflow": 58390.0,
         "outflow": 62091.0,
-        "net_migration": -3701.0
+        "net_migration": -3797.0,
+        "official_rate_pct": -1.5,
+        "mid_pop": 260357.5,
+        "net_migration_rate": -14.58
       },
       "35": {
         "inflow": 61125.0,
         "outflow": 68179.0,
-        "net_migration": -7054.0
+        "net_migration": -7196.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 297280.5,
+        "net_migration_rate": -24.21
       }
     }
   },
@@ -1499,87 +1907,138 @@
       "11": {
         "inflow": 516289.0,
         "outflow": 493362.0,
-        "net_migration": 22927.0
+        "net_migration": 28010.0,
+        "official_rate_pct": 1.3,
+        "mid_pop": 2189893.0,
+        "net_migration_rate": 12.79
       },
       "21": {
         "inflow": 138286.0,
         "outflow": 145635.0,
-        "net_migration": -7349.0
+        "net_migration": -6735.0,
+        "official_rate_pct": -1.1,
+        "mid_pop": 596214.5,
+        "net_migration_rate": -11.3
       },
       "22": {
         "inflow": 104063.0,
         "outflow": 110445.0,
-        "net_migration": -6382.0
+        "net_migration": -6523.0,
+        "official_rate_pct": -1.5,
+        "mid_pop": 442788.0,
+        "net_migration_rate": -14.73
       },
       "23": {
         "inflow": 134647.0,
         "outflow": 127068.0,
-        "net_migration": 7579.0
+        "net_migration": 7745.0,
+        "official_rate_pct": 1.3,
+        "mid_pop": 600389.0,
+        "net_migration_rate": 12.9
       },
       "24": {
         "inflow": 64156.0,
         "outflow": 69336.0,
-        "net_migration": -5180.0
+        "net_migration": -5325.0,
+        "official_rate_pct": -1.8,
+        "mid_pop": 291458.0,
+        "net_migration_rate": -18.27
       },
       "25": {
         "inflow": 82715.0,
         "outflow": 82312.0,
-        "net_migration": 403.0
+        "net_migration": 900.0,
+        "official_rate_pct": 0.3,
+        "mid_pop": 311159.5,
+        "net_migration_rate": 2.89
       },
       "26": {
         "inflow": 44210.0,
         "outflow": 45201.0,
-        "net_migration": -991.0
+        "net_migration": -1520.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 198822.5,
+        "net_migration_rate": -7.65
       },
       "29": {
         "inflow": 19776.0,
         "outflow": 18296.0,
-        "net_migration": 1480.0
+        "net_migration": 1371.0,
+        "official_rate_pct": 2.0,
+        "mid_pop": 68705.5,
+        "net_migration_rate": 19.95
       },
       "31": {
         "inflow": 589845.0,
         "outflow": 562340.0,
-        "net_migration": 27505.0
+        "net_migration": 25735.0,
+        "official_rate_pct": 0.9,
+        "mid_pop": 2746230.0,
+        "net_migration_rate": 9.37
       },
       "33": {
         "inflow": 70215.0,
         "outflow": 71860.0,
-        "net_migration": -1645.0
+        "net_migration": -1721.0,
+        "official_rate_pct": -0.6,
+        "mid_pop": 288902.5,
+        "net_migration_rate": -5.96
       },
       "34": {
         "inflow": 94214.0,
         "outflow": 92541.0,
-        "net_migration": 1673.0
+        "net_migration": 1538.0,
+        "official_rate_pct": 0.4,
+        "mid_pop": 366024.5,
+        "net_migration_rate": 4.2
       },
       "36": {
         "inflow": 58291.0,
         "outflow": 64690.0,
-        "net_migration": -6399.0
+        "net_migration": -7066.0,
+        "official_rate_pct": -2.6,
+        "mid_pop": 273649.5,
+        "net_migration_rate": -25.82
       },
       "37": {
         "inflow": 96786.0,
         "outflow": 105079.0,
-        "net_migration": -8293.0
+        "net_migration": -8708.0,
+        "official_rate_pct": -2.2,
+        "mid_pop": 390282.5,
+        "net_migration_rate": -22.31
       },
       "38": {
         "inflow": 110937.0,
         "outflow": 121780.0,
-        "net_migration": -10843.0
+        "net_migration": -12516.0,
+        "official_rate_pct": -2.4,
+        "mid_pop": 513430.5,
+        "net_migration_rate": -24.38
       },
       "39": {
         "inflow": 24872.0,
         "outflow": 27163.0,
-        "net_migration": -2291.0
+        "net_migration": -2533.0,
+        "official_rate_pct": -2.2,
+        "mid_pop": 117448.5,
+        "net_migration_rate": -21.57
       },
       "32": {
         "inflow": 60898.0,
         "outflow": 65598.0,
-        "net_migration": -4700.0
+        "net_migration": -4755.0,
+        "official_rate_pct": -1.9,
+        "mid_pop": 254007.5,
+        "net_migration_rate": -18.72
       },
       "35": {
         "inflow": 65132.0,
         "outflow": 72626.0,
-        "net_migration": -7494.0
+        "net_migration": -7897.0,
+        "official_rate_pct": -2.7,
+        "mid_pop": 289833.0,
+        "net_migration_rate": -27.25
       }
     }
   },
@@ -1675,87 +2134,138 @@
       "11": {
         "inflow": 514124.0,
         "outflow": 489048.0,
-        "net_migration": 25076.0
+        "net_migration": 30172.0,
+        "official_rate_pct": 1.4,
+        "mid_pop": 2154104.0,
+        "net_migration_rate": 14.01
       },
       "21": {
         "inflow": 135267.0,
         "outflow": 142013.0,
-        "net_migration": -6746.0
+        "net_migration": -6214.0,
+        "official_rate_pct": -1.1,
+        "mid_pop": 576776.0,
+        "net_migration_rate": -10.77
       },
       "22": {
         "inflow": 95587.0,
         "outflow": 100915.0,
-        "net_migration": -5328.0
+        "net_migration": -5319.0,
+        "official_rate_pct": -1.2,
+        "mid_pop": 429707.5,
+        "net_migration_rate": -12.38
       },
       "23": {
         "inflow": 134463.0,
         "outflow": 125629.0,
-        "net_migration": 8834.0
+        "net_migration": 8821.0,
+        "official_rate_pct": 1.5,
+        "mid_pop": 593343.5,
+        "net_migration_rate": 14.87
       },
       "24": {
         "inflow": 62373.0,
         "outflow": 69344.0,
-        "net_migration": -6971.0
+        "net_migration": -7081.0,
+        "official_rate_pct": -2.5,
+        "mid_pop": 283183.0,
+        "net_migration_rate": -25.01
       },
       "25": {
         "inflow": 86834.0,
         "outflow": 84266.0,
-        "net_migration": 2568.0
+        "net_migration": 3256.0,
+        "official_rate_pct": 1.1,
+        "mid_pop": 308509.0,
+        "net_migration_rate": 10.55
       },
       "26": {
         "inflow": 44174.0,
         "outflow": 45083.0,
-        "net_migration": -909.0
+        "net_migration": -1476.0,
+        "official_rate_pct": -0.8,
+        "mid_pop": 193799.5,
+        "net_migration_rate": -7.62
       },
       "29": {
         "inflow": 19154.0,
         "outflow": 18013.0,
-        "net_migration": 1141.0
+        "net_migration": 921.0,
+        "official_rate_pct": 1.4,
+        "mid_pop": 68155.5,
+        "net_migration_rate": 13.51
       },
       "31": {
         "inflow": 565775.0,
         "outflow": 548620.0,
-        "net_migration": 17155.0
+        "net_migration": 15367.0,
+        "official_rate_pct": 0.6,
+        "mid_pop": 2706592.5,
+        "net_migration_rate": 5.68
       },
       "33": {
         "inflow": 73260.0,
         "outflow": 71685.0,
-        "net_migration": 1575.0
+        "net_migration": 1643.0,
+        "official_rate_pct": 0.6,
+        "mid_pop": 284548.0,
+        "net_migration_rate": 5.77
       },
       "34": {
         "inflow": 90061.0,
         "outflow": 90341.0,
-        "net_migration": -280.0
+        "net_migration": -441.0,
+        "official_rate_pct": -0.1,
+        "mid_pop": 361321.0,
+        "net_migration_rate": -1.22
       },
       "36": {
         "inflow": 57414.0,
         "outflow": 62169.0,
-        "net_migration": -4755.0
+        "net_migration": -5398.0,
+        "official_rate_pct": -2.0,
+        "mid_pop": 266377.0,
+        "net_migration_rate": -20.26
       },
       "37": {
         "inflow": 91574.0,
         "outflow": 101638.0,
-        "net_migration": -10064.0
+        "net_migration": -10756.0,
+        "official_rate_pct": -2.9,
+        "mid_pop": 376524.5,
+        "net_migration_rate": -28.57
       },
       "38": {
         "inflow": 111697.0,
         "outflow": 120560.0,
-        "net_migration": -8863.0
+        "net_migration": -10430.0,
+        "official_rate_pct": -2.1,
+        "mid_pop": 497096.5,
+        "net_migration_rate": -20.98
       },
       "39": {
         "inflow": 24089.0,
         "outflow": 26454.0,
-        "net_migration": -2365.0
+        "net_migration": -2663.0,
+        "official_rate_pct": -2.3,
+        "mid_pop": 113937.5,
+        "net_migration_rate": -23.37
       },
       "32": {
         "inflow": 61086.0,
         "outflow": 65118.0,
-        "net_migration": -4032.0
+        "net_migration": -4102.0,
+        "official_rate_pct": -1.7,
+        "mid_pop": 246887.5,
+        "net_migration_rate": -16.61
       },
       "35": {
         "inflow": 64003.0,
         "outflow": 70039.0,
-        "net_migration": -6036.0
+        "net_migration": -6300.0,
+        "official_rate_pct": -2.2,
+        "mid_pop": 282097.5,
+        "net_migration_rate": -22.33
       }
     }
   }

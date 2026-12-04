@@ -703,6 +703,57 @@ def fetch_kosis_migration_multiyear(api_key: str) -> Dict[str, Dict[str, Dict[st
                     rec["net_migration"] += val
         except Exception as exc:
             logger.warning("[KOSIS-MIG] chunk %s-%s failed: %s", s_yr, e_yr, exc)
+
+    # Override youth (19~34) net_migration and official mid-year denominator from 101/DT_1YL20642
+    try:
+        r_yl = session.get(
+            url,
+            params={
+                "method": "getList",
+                "apiKey": api_key,
+                "itmId": "ALL",
+                "objL1": "ALL",
+                "objL2": "ALL",
+                "format": "json",
+                "jsonVD": "Y",
+                "prdSe": "Y",
+                "startPrdDe": "2016",
+                "endPrdDe": "2025",
+                "orgId": "101",
+                "tblId": "DT_1YL20642",
+            },
+            timeout=30,
+        )
+        yl_rows = r_yl.json() if r_yl.status_code == 200 else []
+        if isinstance(yl_rows, list):
+            for row in yl_rows:
+                code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+                yr = str(row.get("PRD_DE") or "").strip()
+                c2 = (row.get("C2_NM") or "").strip()
+                if not code or not yr:
+                    continue
+                try:
+                    val = float(str(row.get("DT")).replace(",", ""))
+                except Exception:
+                    continue
+                rec = out.setdefault(yr, {}).setdefault("youth", {}).setdefault(code, {"inflow": 0.0, "outflow": 0.0, "net_migration": 0.0})
+                if c2 == "청년순이동(19~34세)":
+                    rec["net_migration"] = val
+                elif c2 == "청년연앙인구(19~34세)":
+                    rec["mid_pop"] = val
+                elif c2 == "청년순이동률(19~34세)":
+                    rec["official_rate_pct"] = val
+            # Compute precise per-1,000 rate using official 19~34 mid-year pop (or official_rate_pct * 10)
+            for yr, grp_map in out.items():
+                for code, rec in grp_map.get("youth", {}).items():
+                    mp = rec.get("mid_pop")
+                    if mp and mp > 0:
+                        rec["net_migration_rate"] = round(rec["net_migration"] / mp * 1000.0, 2)
+                    elif rec.get("official_rate_pct") is not None:
+                        rec["net_migration_rate"] = round(rec["official_rate_pct"] * 10.0, 2)
+    except Exception as exc:
+        logger.warning("[KOSIS-MIG] DT_1YL20642 failed: %s", exc)
+
     return out
 
 

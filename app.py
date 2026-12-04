@@ -245,10 +245,13 @@ def api_migration():
                         new_row["inflow"] = ad["inflow"]
                         new_row["outflow"] = ad["outflow"]
                         new_row["net_migration"] = ad["net_migration"]
-                        pop_ser = rinfo.get("population_series", {}).get(yr_key, {})
-                        denom = (pop_ser.get("youth_19_34") if age_group == "youth" else pop_ser.get("infant_0_5")) or rinfo.get("total_population")
-                        if denom and denom > 0:
-                            new_row["net_migration_rate"] = round(ad["net_migration"] / denom * 1000.0, 2)
+                        if ad.get("net_migration_rate") is not None:
+                            new_row["net_migration_rate"] = ad["net_migration_rate"]
+                        else:
+                            pop_ser = rinfo.get("population_series", {}).get(yr_key, {})
+                            denom = ad.get("mid_pop") or (pop_ser.get("youth_19_34") if age_group == "youth" else pop_ser.get("infant_0_5")) or rinfo.get("total_population")
+                            if denom and denom > 0:
+                                new_row["net_migration_rate"] = round(ad["net_migration"] / denom * 1000.0, 2)
                     updated_rows.append(new_row)
                 by_year[yr_key] = updated_rows
             mig["by_year"] = by_year

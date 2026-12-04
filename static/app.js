@@ -336,7 +336,7 @@ async function loadMigrationView() {
 
   const effectiveAge = ageFallback ? "total" : ageGroup;
   const ageLabel = effectiveAge === "youth"
-    ? "청년층(20~34세)"
+    ? "청년층(19~34세)"
     : (effectiveAge === "infant" ? "영유아(0~4세)" : (ageFallback ? `전체 연령 (${selectedYear} 월간은 연령별 미제공)` : "전체 연령"));
   const inLbl = document.getElementById("kpiTopInflowLabel");
   const outLbl = document.getElementById("kpiTopOutflowLabel");
@@ -415,7 +415,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
   const ageGrp = document.getElementById("migAgeGroup")?.value || "total";
   const effectiveAge = ageFallback ? "total" : ageGrp;
   const ageLabel = effectiveAge === "youth"
-    ? "청년층(20~34세)"
+    ? "청년층(19~34세)"
     : (effectiveAge === "infant" ? "영유아(0~4세)" : (ageFallback ? `전체 연령 (${selectedYear} 월간은 연령별 미제공)` : "전체 연령"));
   const nrTitleEl = document.getElementById("netRateChartTitle");
 
