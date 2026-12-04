@@ -206,8 +206,17 @@ async function loadMapGeoJSON() {
   try {
     const res = await fetchJson("/api/map?level=sido");
     if (!res.ok) return;
-
+    APP.geojson = res.data?.geojson || null;
     const regions = res.data?.regions || APP.regions || [];
+    renderKoreaMap(regions);
+  } catch (err) {
+    console.error("[ERROR] 지도 렌더링 오류:", err);
+  }
+}
+
+function renderKoreaMap(regions) {
+  if (!APP.map || !regions) return;
+  try {
     const regionMap = {};
     const regionByCode = {};
     regions.forEach((r) => {
@@ -217,8 +226,8 @@ async function loadMapGeoJSON() {
 
     if (APP.geoLayer) APP.map.removeLayer(APP.geoLayer);
 
-    if (res.data?.geojson) {
-      APP.geoLayer = L.geoJSON(res.data.geojson, {
+    if (APP.geojson) {
+      APP.geoLayer = L.geoJSON(APP.geojson, {
         style: (feat) => {
           const code = feat.properties?.region_code || feat.properties?.adm_cd || "";
           const name = feat.properties?.adm_nm || feat.properties?.name || "";
