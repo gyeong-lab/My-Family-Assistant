@@ -783,7 +783,7 @@ def parse_reb_housing_prices(raw_dir: str) -> Dict[str, Dict[str, Any]]:
             latest = to_numeric_clean(r[last_col]) if last_col < len(r) else None
             if latest is not None:
                 rec[field] = round(latest / 10.0, 1)  # 천원 -> 만원
-            if field in ("reb_apt_sale_man", "reb_apt_jeonse_man", "reb_total_sale_man", "reb_total_jeonse_man"):
+            if field in ("reb_apt_sale_man", "reb_apt_jeonse_man", "reb_total_sale_man", "reb_total_jeonse_man", "reb_total_wolse_man"):
                 series: Dict[str, float] = {}
                 for yr, cidx in sorted(year_cols.items()):
                     v = to_numeric_clean(r[cidx]) if cidx < len(r) else None
@@ -846,9 +846,11 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
         code = sido["code"]
         name = sido["name"]
         pop25 = sido_pop.get(code, {}).get("2025", {})
+        pop24 = sido_pop.get(code, {}).get("2024", {})
         pop21 = sido_pop.get(code, {}).get("2021", {})
         mig25 = sido_mig.get(code, {}).get("2025", {})
         dc25 = sido_dc.get(code, {}).get("2025")
+        dc24 = sido_dc.get(code, {}).get("2024")
         dc21 = sido_dc.get(code, {}).get("2021")
         med25 = sido_med.get(code, {}).get("2025", {})
         sp25 = sido_sp.get(code, {}).get("2025", {})
@@ -860,6 +862,12 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
         youth_pop = pop25.get("youth_19_34")
         infant_pop = pop25.get("infant_0_5")
         child_pop = pop25.get("child_0_17")
+        school_pop = pop25.get("school_6_17")
+        # 2024 common baseline denominators for 7-domain indicators
+        total_pop_24 = pop24.get("total") or total_pop
+        infant_pop_24 = pop24.get("infant_0_5") or infant_pop
+        child_pop_24 = pop24.get("child_0_17") or child_pop
+        school_pop_24 = pop24.get("school_6_17") or school_pop
         school_pop = pop25.get("school_6_17")
 
         pop21_tot = pop21.get("total")
@@ -892,37 +900,37 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "inter_sido_inflow": mig25.get("inter_sido_in"),
             "inter_sido_outflow": mig25.get("inter_sido_out"),
             "inter_sido_net": mig25.get("inter_sido_net"),
-            # Childcare (2025 KOSIS e-지방지표 101/DT_1YL20951 + 112/DT_15407_NN003 + 101/DT_1B08024)
-            "daycare_count": kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25,
-            "daycare_per_1k_infants": kosis_red_map.get("daycare_per_1k_infants", {}).get(code, {}).get("val") or safe_div(kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25, infant_pop, 1000.0),
+            # Childcare (2024 common baseline KOSIS 101/DT_1YL20951 + 112/DT_15407_NN003 + 101/DT_1B08024)
+            "daycare_count": kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc24 or dc25,
+            "daycare_per_1k_infants": kosis_dom_map.get(code, {}).get("daycare_per_1k_infants") or safe_div(kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc24, infant_pop_24, 1000.0),
             "daycare_per_10km2": safe_div(
-                kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc25,
-                (total_pop / kosis_ext_map[code]["pop_density_km2"]) if (total_pop and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                kosis_ext_map.get(code, {}).get("daycare_count_kosis_2025") or dc24,
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
                 10.0,
             ),
             "kindergarten_count": kosis_ext_map.get(code, {}).get("kindergarten_count"),
-            "kindergartens_per_1k_infants": safe_div(kosis_ext_map.get(code, {}).get("kindergarten_count"), infant_pop, 1000.0),
+            "kindergartens_per_1k_infants": safe_div(kosis_ext_map.get(code, {}).get("kindergarten_count"), infant_pop_24, 1000.0),
             "kindergartens_per_10km2": safe_div(
                 kosis_ext_map.get(code, {}).get("kindergarten_count"),
-                (total_pop / kosis_ext_map[code]["pop_density_km2"]) if (total_pop and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
                 10.0,
             ),
             "childcare_support_centers": kosis_ext_map.get(code, {}).get("childcare_support_centers"),
-            "childcare_centers_per_10k_infants": safe_div(kosis_ext_map.get(code, {}).get("childcare_support_centers"), infant_pop, 10000.0),
+            "childcare_centers_per_10k_infants": safe_div(kosis_ext_map.get(code, {}).get("childcare_support_centers"), infant_pop_24, 10000.0),
             "daycare_change_2021_2025_pct": safe_div((dc25 - dc21) if (dc25 is not None and dc21) else None, dc21, 100.0),
-            # Education (2025 KOSIS 101/DT_1YL15001 + NEIS schoolInfo)
+            # Education (2024 common baseline KOSIS + NEIS schoolInfo)
             "special_schools_count": sp25.get("schools"),
             "special_classes_count": sp25.get("classes"),
             "special_students_count": sp25.get("students"),
             "special_teachers_count": sp25.get("teachers"),
-            "special_schools_per_10k_students": safe_div(sp25.get("schools"), school_pop, 10000.0),
+            "special_schools_per_10k_students": safe_div(sp25.get("schools"), school_pop_24, 10000.0),
             "special_students_per_teacher": safe_div(sp25.get("students"), sp25.get("teachers"), 1.0),
-            "students_per_class": kosis_red_map.get("students_per_class", {}).get(code, {}).get("val"),
+            "students_per_class": kosis_dom_map.get(code, {}).get("students_per_class") or kosis_red_map.get("students_per_class", {}).get(code, {}).get("val"),
             "academies_per_1k": kosis_ext_map.get(code, {}).get("academies_per_1k"),
-            "academies_per_1k_students": safe_div(kosis_ext_map.get(code, {}).get("academy_count"), school_pop, 1000.0),
+            "academies_per_1k_students": safe_div(kosis_ext_map.get(code, {}).get("academy_count"), school_pop_24, 1000.0),
             "academy_count": kosis_ext_map.get(code, {}).get("academy_count"),
             "private_edu_participation_pct": kosis_ext_map.get(code, {}).get("private_edu_participation_pct"),
-            "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 1000.0),
+            "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop_24, 1000.0),
             # Medical (KOSIS 354/DT_HIRA47 소아청소년과 의원 + 411/DT_41104_411 응급의료기관)
             "public_hospitals_count": hira_map.get(code, {}).get("total_general_hospitals") or med25.get("public_hospitals"),
             "tertiary_hosp_count": hira_map.get(code, {}).get("tertiary_hosp_count"),
@@ -956,9 +964,9 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "apt_wolse_deposit_man": molit_map.get(code, {}).get("apt_wolse_deposit_median_man"),
             "apt_monthly_rent_man": molit_map.get(code, {}).get("apt_wolse_monthly_median_man") or reb.get("reb_apt_wolse_man"),
             "apt_wolse_tx_count": molit_map.get(code, {}).get("apt_wolse_tx_count"),
-            # 한국부동산원(R-ONE) 주택유형별 월평균 가격 12종 (2026.10, 만원)
-            "reb_apt_sale_man": reb.get("reb_apt_sale_man"),
-            "reb_apt_jeonse_man": reb.get("reb_apt_jeonse_man"),
+            # 한국부동산원(R-ONE) 주택유형별 월평균 가격 (2024 공통 기준 우선 적용, 시계열 별도 보존)
+            "reb_apt_sale_man": reb.get("reb_apt_sale_man_series", {}).get("2024") or reb.get("reb_apt_sale_man"),
+            "reb_apt_jeonse_man": reb.get("reb_apt_jeonse_man_series", {}).get("2024") or reb.get("reb_apt_jeonse_man"),
             "reb_apt_wolse_man": reb.get("reb_apt_wolse_man"),
             "reb_rowhouse_sale_man": reb.get("reb_rowhouse_sale_man"),
             "reb_rowhouse_jeonse_man": reb.get("reb_rowhouse_jeonse_man"),
@@ -966,9 +974,9 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "reb_detached_sale_man": reb.get("reb_detached_sale_man"),
             "reb_detached_jeonse_man": reb.get("reb_detached_jeonse_man"),
             "reb_detached_wolse_man": reb.get("reb_detached_wolse_man"),
-            "reb_total_sale_man": reb.get("reb_total_sale_man"),
-            "reb_total_jeonse_man": reb.get("reb_total_jeonse_man"),
-            "reb_total_wolse_man": reb.get("reb_total_wolse_man"),
+            "reb_total_sale_man": reb.get("reb_total_sale_man_series", {}).get("2024") or reb.get("reb_total_sale_man"),
+            "reb_total_jeonse_man": reb.get("reb_total_jeonse_man_series", {}).get("2024") or reb.get("reb_total_jeonse_man"),
+            "reb_total_wolse_man": reb.get("reb_total_wolse_man_series", {}).get("2024") or reb.get("reb_total_wolse_man"),
             "reb_apt_sale_series": reb.get("reb_apt_sale_man_series", {}),
             "reb_apt_jeonse_series": reb.get("reb_apt_jeonse_man_series", {}),
             "reb_total_sale_series": reb.get("reb_total_sale_man_series", {}),
@@ -982,7 +990,7 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "schools_per_1k_students": safe_div(neis_map.get(code, {}).get("total_schools_count"), school_pop, 1000.0),
             "schools_per_10km2": safe_div(
                 neis_map.get(code, {}).get("total_schools_count"),
-                (total_pop / kosis_ext_map[code]["pop_density_km2"]) if (total_pop and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
                 10.0,
             ),
             "elementary_schools_per_1k_students": safe_div(neis_map.get(code, {}).get("elementary_schools_count"), school_pop, 1000.0),

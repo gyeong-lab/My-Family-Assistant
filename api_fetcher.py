@@ -324,7 +324,7 @@ def fetch_kosis_domain_indicators(api_key: str) -> Dict[str, Dict[str, Any]]:
                     "jsonVD": "Y",
                     "prdSe": "Y",
                     "startPrdDe": "2024",
-                    "endPrdDe": "2025",
+                    "endPrdDe": "2024",
                     "orgId": "101",
                     "tblId": tbl_id,
                 },
@@ -459,16 +459,16 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
             rec[f"{prefix}_84_man"] = round(val * 84.0, 1)
             rec[f"{prefix}_period"] = prd
 
-    # 5. DT_15407_NN003: 어린이집 현황(시·도) (2025)
-    for row in _query("112", "DT_15407_NN003", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 5. DT_15407_NN003: 어린이집 현황(시·도) (2024)
+    for row in _query("112", "DT_15407_NN003", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         val = _f(row.get("DT"))
         if code and val is not None:
             out.setdefault(code, {})["daycare_count_kosis_2025"] = int(val)
 
-    # 6. DT_HIRA47: 시도별 표시과목별 의원 현황 (2026.2Q 최신)
+    # 6. DT_HIRA47: 시도별 표시과목별 의원 현황 (2024.4Q)
     best_hira: Dict[Tuple[str, str], Tuple[str, float]] = {}
-    for row in _query("354", "DT_HIRA47", "Q", "202601", "202603", {"objL1": "ALL", "objL2": "ALL"}):
+    for row in _query("354", "DT_HIRA47", "Q", "202404", "202404", {"objL1": "ALL", "objL2": "ALL"}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C2_NM") or "").strip())
         subj = (row.get("C1_NM") or "").strip()
         val = _f(row.get("DT"))
@@ -492,7 +492,7 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         ("DT_1YL21281", "park_area_per_1k", "인구천명당 도시공원조성면적"),
     ]:
         best_y: Dict[str, Tuple[str, float]] = {}
-        for row in _query("101", tbl, "Y", "2024", "2025", {"objL1": "ALL", "objL2": ""}):
+        for row in _query("101", tbl, "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
             code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
             itm = row.get("ITM_NM") or ""
             val = _f(row.get("DT"))
@@ -510,7 +510,7 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         "실업률": "unemployment_rate",
         "경제활동참가율": "labor_participation_rate",
     }
-    for row in _query("101", "DT_1DA7004S", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    for row in _query("101", "DT_1DA7004S", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = (row.get("ITM_NM") or "").strip()
         val = _f(row.get("DT"))
@@ -535,8 +535,8 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
             rec["safety_grades"] = grades
             rec["safety_grade_avg"] = round(sum(grades.values()) / len(grades), 2)
 
-    # 11. DT_1YL20971: 인구 천명당 의료기관병상수 (2025)
-    for row in _query("101", "DT_1YL20971", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 11. DT_1YL20971: 인구 천명당 의료기관병상수 (2024)
+    for row in _query("101", "DT_1YL20971", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = row.get("ITM_NM") or ""
         val = _f(row.get("DT"))
@@ -548,8 +548,8 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         elif "총병상수" in itm:
             rec["total_beds"] = int(val)
 
-    # 12. DT_1YL202004: 노후주택비율 (30년 이상 노후주택 비율 -> 비노후 신축·준신축 비율, 2025)
-    for row in _query("101", "DT_1YL202004", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 12. DT_1YL202004: 노후주택비율 (30년 이상 노후주택 비율 -> 비노후 신축·준신축 비율, 2024)
+    for row in _query("101", "DT_1YL202004", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = row.get("ITM_NM") or ""
         val = _f(row.get("DT"))
@@ -558,8 +558,8 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
             rec["old_housing_pct"] = round(val, 2)
             rec["non_old_housing_pct"] = round(100.0 - val, 2)
 
-    # 13. DT_MLTM_5721: 시도별 대중교통 접근시간 (10분 이내 접근 비율 = 역세권·대중교통 접근성, 2025)
-    for row in _query("116", "DT_MLTM_5721", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 13. DT_MLTM_5721: 시도별 대중교통 접근시간 (10분 이내 접근 비율 = 역세권·대중교통 접근성, 2024)
+    for row in _query("116", "DT_MLTM_5721", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = (row.get("ITM_NM") or "").strip()
         val = _f(row.get("DT"))
@@ -576,8 +576,8 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and c2 == "음식점업" and itm == "사업체수" and val is not None:
             out.setdefault(code, {})["restaurant_count"] = int(val)
 
-    # 15. DT_1K41005: 시도별 대형소매점(백화점·대형마트) 판매액 (2026.09, 백만원)
-    for row in _query("101", "DT_1K41005", "M", "202609", "202609", {"objL1": "ALL", "objL2": ""}):
+    # 15. DT_1K41005: 시도별 대형소매점(백화점·대형마트) 판매액 (2024.12, 백만원)
+    for row in _query("101", "DT_1K41005", "M", "202412", "202412", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = (row.get("ITM_NM") or "").strip()
         val = _f(row.get("DT"))
@@ -592,8 +592,8 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and "인구십만명당" in itm and val is not None:
             out.setdefault(code, {})["culture_facilities_per_100k"] = round(val, 2)
 
-    # 17. DT_1YL21191: 인구 천명당 사설학원수 (2025)
-    for row in _query("101", "DT_1YL21191", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 17. DT_1YL21191: 인구 천명당 사설학원수 (2024)
+    for row in _query("101", "DT_1YL21191", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = row.get("ITM_NM") or ""
         val = _f(row.get("DT"))
@@ -605,9 +605,9 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         elif "사설학원수" in itm:
             rec["academy_count"] = int(val)
 
-    # 18. DT_1YL21201: 유치원 수 (2026년 최신 우선)
+    # 18. DT_1YL21201: 유치원 수 (2024)
     best_kg: Dict[str, Tuple[str, int]] = {}
-    for row in _query("101", "DT_1YL21201", "Y", "2025", "2026", {"objL1": "ALL", "objL2": ""}):
+    for row in _query("101", "DT_1YL21201", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         val = _f(row.get("DT"))
         prd = str(row.get("PRD_DE") or "")
@@ -617,9 +617,9 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         out.setdefault(code, {})["kindergarten_count"] = val
         out[code]["kindergarten_year"] = prd
 
-    # 19. DT_15407_NN010: 육아종합지원센터 (시도+시군구 합계, 2025)
+    # 19. DT_15407_NN010: 육아종합지원센터 (시도+시군구 합계, 2024)
     cc_map = {**KOSIS_NAME_TO_CODE, "경기 남부": "31", "경기 북부": "31"}
-    for row in _query("112", "DT_15407_NN010", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    for row in _query("112", "DT_15407_NN010", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         c1 = (row.get("C1_NM") or "").strip()
         code = cc_map.get(c1)
         val = _f(row.get("DT"))
@@ -627,16 +627,16 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
             rec = out.setdefault(code, {})
             rec["childcare_support_centers"] = int((rec.get("childcare_support_centers") or 0) + val)
 
-    # 20. DT_1PE107: 학교급 및 시도별 사교육 참여율 (2025, 평균)
-    for row in _query("101", "DT_1PE107", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 20. DT_1PE107: 학교급 및 시도별 사교육 참여율 (2024, 평균)
+    for row in _query("101", "DT_1PE107", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         itm = (row.get("ITM_NM") or "").replace(" ", "")
         val = _f(row.get("DT"))
         if code and itm == "평균" and val is not None:
             out.setdefault(code, {})["private_edu_participation_pct"] = round(val, 2)
 
-    # 21. DT_1B08024: 인구밀도 (명/㎢, 2025 -> 시도별 면적 및 학교 밀집도 산출)
-    for row in _query("101", "DT_1B08024", "Y", "2025", "2025", {"objL1": "ALL", "objL2": ""}):
+    # 21. DT_1B08024: 인구밀도 (명/㎢, 2024 -> 시도별 면적 및 학교/어린이집 밀집도 산출)
+    for row in _query("101", "DT_1B08024", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
         code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
         val = _f(row.get("DT"))
         if code and val is not None:
