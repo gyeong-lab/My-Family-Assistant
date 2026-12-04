@@ -828,6 +828,8 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
     kosis_red_map = json.load(open(kosis_red_path, encoding="utf-8")) if os.path.exists(kosis_red_path) else {}
     kosis_ext_map = json.load(open(kosis_ext_path, encoding="utf-8")) if os.path.exists(kosis_ext_path) else {}
     neis_map = json.load(open(neis_path, encoding="utf-8")) if os.path.exists(neis_path) else {}
+    mig_age_path = os.path.join(raw_dir, "api_cache", "kosis_migration_by_age_year.json")
+    mig_age_2025 = (json.load(open(mig_age_path, encoding="utf-8")).get("2025", {}).get("youth", {}) if os.path.exists(mig_age_path) else {})
     hira_map = {
         API_TO_KOSIS.get(k, k): (
             {} if (v.get("pediatrics_count") == 0 and v.get("obgyn_count") == 0 and v.get("general_hosp_count") == 0) else v
@@ -997,9 +999,9 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "child_traffic_accidents": kosis_dom_map.get(code, {}).get("child_traffic_accidents"),
             "child_traffic_accidents_per_10k": safe_div(kosis_dom_map.get(code, {}).get("child_traffic_accidents"), child_pop, 10000.0),
             "traffic_accidents_per_1k_cars": kosis_dom_map.get(code, {}).get("traffic_accidents_per_1k_cars"),
-            # Youth Migration & Migration Reasons (KOSIS 101/DT_1B26001_A04, 101/DT_1B26B23)
-            "youth_20_34_net_migration": kosis_ext_map.get(code, {}).get("youth_20_34_net_migration"),
-            "youth_20_34_net_migration_rate": safe_div(kosis_ext_map.get(code, {}).get("youth_20_34_net_migration"), youth_pop, 1000.0),
+            # Youth Migration (19~34 official KOSIS 101/DT_1YL20642) & Migration Reasons
+            "youth_20_34_net_migration": (mig_age_2025.get(code, {}).get("net_migration") if mig_age_2025.get(code, {}).get("net_migration") is not None else kosis_ext_map.get(code, {}).get("youth_20_34_net_migration")),
+            "youth_20_34_net_migration_rate": (mig_age_2025.get(code, {}).get("net_migration_rate") if mig_age_2025.get(code, {}).get("net_migration_rate") is not None else safe_div(kosis_ext_map.get(code, {}).get("youth_20_34_net_migration"), youth_pop, 1000.0)),
             "migration_reason_job_pct": kosis_ext_map.get(code, {}).get("migration_reason_job_pct"),
             "migration_reason_housing_pct": kosis_ext_map.get(code, {}).get("migration_reason_housing_pct"),
             "migration_reason_family_pct": kosis_ext_map.get(code, {}).get("migration_reason_family_pct"),

@@ -107,7 +107,7 @@ REFERENCE_METRICS: List[Tuple[str, str, str]] = [
     ("newlywed_couples", "신혼부부 수(초혼 5년이내)", "쌍"),
     ("newlywed_avg_births", "신혼부부 평균 출생아 수", "명"),
     ("total_net_migration_rate", "총인구 순이동률(참고)", "‰"),
-    ("youth_20_34_net_migration_rate", "청년(20~34세) 순이동률", "‰"),
+    ("youth_20_34_net_migration_rate", "청년(19~34세) 순이동률", "‰"),
     ("youth_pop_ratio", "청년(19~34세) 인구 비중", "%"),
     ("apt_sale_median_84_man", "아파트 매매 실거래 중위가격(84㎡)", "만원"),
     ("reb_total_sale_man", "주택종합 평균 매매가격(2026.10)", "만원"),
