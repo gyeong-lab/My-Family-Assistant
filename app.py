@@ -461,6 +461,12 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     if not kosis_key or not gemini_key:
         return {"used": False}
 
+    # Fast local pre-filter: skip extra LLM round-trip when question clearly targets dashboard data
+    ext_hints = ("혼인건수", "이혼", "사교육비", "빈집", "행복주택", "임대주택", "전세사기", "범죄율", "실업급여", "출산지원", "양육수당", "물가", "미세먼지", "kosis", "dt_")
+    q_low = question.lower()
+    if not any(h in q_low for h in ext_hints):
+        return {"used": False}
+
     # 1. Ask Gemini if external KOSIS search is needed & extract a concise Korean search keyword
     route_prompt = (
         "사용자의 질문이 현재 웹앱에 이미 로드된 데이터(7개 분야 주거·육아·교육·의료·경제·생활·안전 모든 지표 및 출처, "
@@ -473,7 +479,7 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
     )
     keyword = ""
     try:
-        route_model = api_fetcher.load_env().get("GEMINI_MODEL") or "gemini-3.8-flash"
+        route_model = api_fetcher.load_env().get("DISPLAY_MODEL_NAME") or "gemini-3.1-flash-lite"
         r = http_requests.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{route_model}:generateContent",
             params={"key": gemini_key},
@@ -481,7 +487,7 @@ def _live_kosis_lookup(question: str, kosis_key: str, gemini_key: str) -> Dict[s
                 "contents": [{"parts": [{"text": route_prompt}]}],
                 "generationConfig": {"temperature": 0.0, "maxOutputTokens": 80, "responseMimeType": "application/json"},
             },
-            timeout=10,
+            timeout=6,
         )
         if r.status_code == 200:
             txt = "".join(
@@ -759,16 +765,16 @@ def api_chat():
         "- 자녀 수·연령대 자동 가중치 보정: 자녀 2명 이상이면 육아 가중치 ×(1 + 0.15×min(자녀수-1,4)), 의료 가중치 ×(1 + 0.10×min(자녀수-1,4)) 상향. "
         "자녀 1명 이상일 때 자녀 연령대가 '초등 학령기(elementary)'면 교육 가중치 ×1.15배, '청소년(teen)'이면 교육 가중치 ×1.25배 자동 반영 후 합계 100% 정규화.\n"
         "- 예산·대출·부담률 필터: 대표 주거비(시도별 주택종합 평균 전세·매매·월세) 기준으로 예산 상한, 은행 대출 가능 금액(필요 대출금 = max(0, 대표주거비 - 보유자금)), 희망 주거비 부담률 상한(%) 초과 시 '예산 미충족'으로 분리.\n\n"
-        f"[7개 분야별 실제 평가 지표]\n{json.dumps(domain_spec, ensure_ascii=False)}\n\n"
-        f"[전국 시계열 통계 (대시보드 탭 1 차트 실측 데이터)]\n{json.dumps(national_trends, ensure_ascii=False)}\n\n"
-        f"[17개 시도 공공데이터 및 분야별 점수]\n{json.dumps(compact_regions, ensure_ascii=False)}\n\n"
-        f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False)}"
+        f"[7개 분야별 실제 평가 지표]\n{json.dumps(domain_spec, ensure_ascii=False, separators=(',', ':'))}\n\n"
+        f"[전국 시계열 통계 (대시보드 탭 1 차트 실측 데이터)]\n{json.dumps(national_trends, ensure_ascii=False, separators=(',', ':'))}\n\n"
+        f"[17개 시도 공공데이터 및 분야별 점수]\n{json.dumps(compact_regions, ensure_ascii=False, separators=(',', ':'))}\n\n"
+        f"[현재 사용자 화면 컨텍스트]\n{json.dumps(user_ctx, ensure_ascii=False, separators=(',', ':'))}"
         f"{live_kosis_block}"
     )
 
-    primary_model = env.get("GEMINI_MODEL") or "gemini-3.8-flash"
     display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.1-flash-lite"
-    models = list(dict.fromkeys([primary_model, display_model, "gemini-2.5-flash", "gemini-flash-lite-latest"]))
+    primary_model = env.get("GEMINI_MODEL") or "gemini-3.1-flash-lite"
+    models = list(dict.fromkeys([display_model, "gemini-flash-lite-latest", primary_model]))
     last_err = ""
     for model_name in models:
         try:
@@ -777,9 +783,9 @@ def api_chat():
                 params={"key": api_key},
                 json={
                     "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
-                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048},
+                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1200},
                 },
-                timeout=20,
+                timeout=14,
             )
             if resp.status_code == 200:
                 cands = resp.json().get("candidates", [])
