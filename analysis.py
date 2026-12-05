@@ -721,6 +721,13 @@ def recommend_regions(
     for idx, item in enumerate(results_met, start=1):
         item["rank"] = idx
 
+    combined_ranked = sorted(results_met + results_unmet, key=lambda x: x["final_score"], reverse=True)
+    top5_items = []
+    for idx, item in enumerate(combined_ranked[:5], start=1):
+        entry = dict(item)
+        entry["rank"] = idx
+        top5_items.append(entry)
+
     logger.info(
         f"[RECOMMEND] 추천 산출 완료: 예산충족={len(results_met)}개, "
         f"예산미충족={len(results_unmet)}개, 데이터부족={len(results_insufficient)}개"
@@ -729,23 +736,24 @@ def recommend_regions(
     calc_logs = [
         f"[1. 가중치 정규화] 자녀수={child_count}명(연령대={child_age_group}) 보정 반영 -> "
         + ", ".join(f"{DOMAIN_LABELS[k]} {round(v*100,1)}%" for k, v in norm_weights.items()),
-        f"[2. 표준화] 전국 {len(all_regions)}개 시도 고정 기준 T-점수(50+12Z, 15~90점) 산출 완료",
+        f"[2. 표준화] 전국 {len(pool_regions)}개 시도 기준 T-점수(50+12Z, 15~90점) 산출 완료",
         f"[3. 예산·부담률 필터] 주거형태={housing_mode}, 예산충족={len(results_met)}개, 예산초과={len(results_unmet)}개, 데이터부족={len(results_insufficient)}개",
     ]
-    for item in results_met[:5]:
+    for item in top5_items:
         contribs = ", ".join(
             f"{DOMAIN_LABELS[d]}={item['weighted_contributions'][d]}"
             for d in DOMAIN_METRICS.keys()
             if item["weighted_contributions"].get(d) is not None
         )
-        calc_logs.append(f"[4. TOP {item['rank']} {item['region_name']}] 최종 {item['final_score']}점 ({contribs})")
+        budget_tag = "" if item.get("budget", {}).get("budget_met", True) else " [예산조건 미충족]"
+        calc_logs.append(f"[4. TOP {item['rank']} {item['region_name']}{budget_tag}] 최종 {item['final_score']}점 ({contribs})")
 
     return sanitize_for_json({
         "preferred_zone": preferred_zone,
         "pool_count": len(pool_regions),
         "normalized_weights": {k: round(v * 100, 1) for k, v in norm_weights.items()},
         "recommended": results_met,
-        "top5": results_met[:5],
+        "top5": top5_items,
         "budget_unmet": results_unmet,
         "insufficient_data": results_insufficient,
         "metric_bounds": bounds,

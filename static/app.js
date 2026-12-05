@@ -1207,18 +1207,30 @@ function renderRecommendResults(data) {
   if (!top5.length) {
     top5El.innerHTML = `<p class="muted-note">예산 조건을 충족하는 지역이 없습니다. 아래 예산 미충족 지역을 참고하세요.</p>`;
   } else {
-    top5El.innerHTML = top5.map((item) => `
-      <div class="rank-card rank-${item.rank}">
-        <span class="rank-badge">추천 ${item.rank}위</span>
+    top5El.innerHTML = top5.map((item) => {
+      const unmet = item.budget?.budget_met === false;
+      const unmetBadge = unmet
+        ? `<span style="display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; background:#fee2e2; color:#dc2626; font-size:0.74rem; font-weight:700;">예산조건 미충족</span>`
+        : "";
+      const unmetNote = unmet
+        ? `<div class="rank-meta" style="color:#b91c1c; font-weight:600;">※ ${item.budget?.over_budget_man ? `예산 초과 +${fmtNum(item.budget.over_budget_man, "만원")}` : "주거비 부담률 상한 초과"}</div>`
+        : "";
+      return `
+      <div class="rank-card rank-${item.rank}"${unmet ? ' style="border-color:#fca5a5; background:#fffafa;"' : ""}>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+          <span class="rank-badge">추천 ${item.rank}위</span>${unmetBadge}
+        </div>
         <h4 class="rank-title">${item.region_name}</h4>
         <div class="rank-score">${fmtNum(item.final_score, "점")}</div>
         <div class="rank-meta">예상 주거비: ${fmtNum(item.budget?.expected_price_man, "만원")} · 월 부담률: ${fmtNum(item.budget?.burden_ratio_pct, "%")}</div>
+        ${unmetNote}
         <div class="rank-meta">데이터 충족률: ${item.data_coverage_pct}%</div>
         <ul class="sw-list">
           ${(item.strengths || []).map((s) => `<li>${s}</li>`).join("")}
         </ul>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   // Stacked bar chart
