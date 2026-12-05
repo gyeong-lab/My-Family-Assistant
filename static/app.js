@@ -323,7 +323,7 @@ async function loadMigrationView() {
   const totalPopVal = kpi.total_population ?? regionSubset.reduce((acc, r) => acc + (r.total_population || 0), 0);
   const newlywedVal = kpi.newlywed_couples ?? regionSubset.reduce((acc, r) => acc + (r.newlywed_couples || 0), 0);
 
-  const yrTag = (actualYr) => (actualYr && String(actualYr) !== String(selectedYear) ? ` (${actualYr} 기준)` : ` (${selectedYear})`);
+  const yrTag = (actualYr) => (actualYr ? ` (${actualYr})` : ` (${selectedYear})`);
   const youthLbl = document.getElementById("kpiYouthLabel");
   if (youthLbl) youthLbl.textContent = `${regName} 청년(19~34세) 인구${yrTag(kpi.youth_year)}`;
   document.getElementById("kpiYouthNet").textContent = fmtNum(youthVal, "명");
