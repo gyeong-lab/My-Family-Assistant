@@ -18,17 +18,17 @@
           <svg viewBox="0 0 48 48" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="mfaLogoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0f294a"/>
-                <stop offset="55%" stop-color="#0b6bcb"/>
-                <stop offset="100%" stop-color="#00b4d8"/>
+                <stop offset="0%" stop-color="#2e1065"/>
+                <stop offset="55%" stop-color="#6d28d9"/>
+                <stop offset="100%" stop-color="#c084fc"/>
               </linearGradient>
             </defs>
             <rect width="48" height="48" rx="13" fill="url(#mfaLogoGrad)"/>
             <path d="M11 23L24 11.5L37 23" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M15.5 21V35C15.5 36.1 16.4 37 17.5 37H30.5C31.6 37 32.5 36.1 32.5 35V21" stroke="rgba(255,255,255,0.88)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="24" cy="24.5" r="2.8" fill="#7dd3fc"/>
-            <path d="M19.5 33C19.5 30.6 21.5 29 24 29C26.5 29 28.5 30.6 28.5 33" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="36.5" cy="12" r="2.5" fill="#38bdf8"/>
+            <circle cx="24" cy="24.5" r="2.8" fill="#e9d5ff"/>
+            <path d="M19.5 33C19.5 30.6 21.5 29 24 29C26.5 29 28.5 30.6 28.5 33" stroke="#e9d5ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="36.5" cy="12" r="2.5" fill="#f472b6"/>
           </svg>
         </div>
         <div>
@@ -44,9 +44,13 @@
   </header>
 
   <section class="hero-banner">
-    <div class="container">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <span class="hero-vertical-tag" aria-hidden="true">PUBLIC DATA · YOUTH &amp; FAMILY SETTLEMENT</span>
+    <div class="container hero-content">
       <h2>우리 가족에게 가장 잘 맞는 지역을 찾아보세요.</h2>
       <p>실제 공공데이터를 기반으로 청년 인구이동, 주거비, 육아, 교육, 의료, 경제, 생활 및 안전 환경을 객관적인 통계 공식으로 비교합니다.</p>
+      <a href="#mainDashboard" class="hero-scroll-hint">SCROLL ↓</a>
       <div id="awaitingDataAlert" class="alert-box hidden">
         <strong>공공데이터 대기 상태:</strong> 현재 <code>data/raw/</code> 및 <code>data/geo/</code>에 분석용 원자료가 배치되지 않았습니다.
         데이터를 배치하고 전처리(<code>python data_processor.py</code>)를 실행하면 모든 지도·차트·추천 기능이 실제 수치로 자동 활성화됩니다.
@@ -54,12 +58,14 @@
     </div>
   </section>
 
-  <nav class="tab-nav" aria-label="메인 메뉴">
-    <div class="container tab-nav-inner">
-      <button class="tab-btn active" data-tab="tab-migration">1. 청년 인구이동 현황</button>
-      <button class="tab-btn" data-tab="tab-compare">2. 지역별 정주 환경 비교</button>
-      <button class="tab-btn" data-tab="tab-recommend">3. 우리 가족 맞춤형 지역 추천</button>
-      <button class="tab-btn" data-tab="tab-data">4. 데이터 관리</button>
+  <nav class="tab-nav" id="mainDashboard" aria-label="메인 메뉴">
+    <div class="container tab-nav-wrap">
+      <div class="tab-nav-inner">
+        <button class="tab-btn active" data-tab="tab-migration">1. 청년 인구이동 현황</button>
+        <button class="tab-btn" data-tab="tab-compare">2. 지역별 정주 환경 비교</button>
+        <button class="tab-btn" data-tab="tab-recommend">3. 우리 가족 맞춤형 지역 추천</button>
+        <button class="tab-btn" data-tab="tab-data">4. 데이터 관리</button>
+      </div>
     </div>
   </nav>
 
