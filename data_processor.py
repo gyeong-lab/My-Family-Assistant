@@ -954,7 +954,12 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "labor_participation_rate": kosis_ext_map.get(code, {}).get("labor_participation_rate"),
             # Living (KOSIS 도시공원 + 행안부 공공도서관)
             "library_count": kosis_red_map.get("library_count", {}).get(code, {}).get("val"),
-            "libraries_per_10k": safe_div(kosis_red_map.get("library_count", {}).get(code, {}).get("val"), total_pop, 10000.0),
+            "libraries_per_10k": safe_div(kosis_red_map.get("library_count", {}).get(code, {}).get("val"), total_pop_24, 10000.0),
+            "libraries_per_10km2": safe_div(
+                kosis_red_map.get("library_count", {}).get(code, {}).get("val"),
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                10.0,
+            ),
             # MOLIT Apt Rent OpenAPI sample + REB(한국부동산원) KOSIS 84m2 매매/전세 실거래 중위가격
             "molit_sample_district": molit_map.get(code, {}).get("sample_district"),
             "apt_sale_median_man": kosis_ext_map.get(code, {}).get("apt_sale_median_84_man"),
@@ -999,9 +1004,21 @@ def build_all_datasets(raw_dir: str = DATA_RAW_DIR, processed_dir: str = DATA_PR
             "old_housing_pct": kosis_ext_map.get(code, {}).get("old_housing_pct"),
             "non_old_housing_pct": kosis_ext_map.get(code, {}).get("non_old_housing_pct"),
             "transit_within_10m_pct": kosis_ext_map.get(code, {}).get("transit_within_10m_pct"),
-            "restaurants_per_10k": safe_div(kosis_ext_map.get(code, {}).get("restaurant_count"), total_pop, 10000.0),
-            "large_retail_per_capita": safe_div(kosis_ext_map.get(code, {}).get("large_retail_sales_m"), total_pop, 1000.0),
+            "restaurants_per_10k": safe_div(kosis_ext_map.get(code, {}).get("restaurant_count"), total_pop_24, 10000.0),
+            "restaurants_per_10km2": safe_div(
+                kosis_ext_map.get(code, {}).get("restaurant_count"),
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                10.0,
+            ),
+            "large_retail_per_capita": safe_div(kosis_ext_map.get(code, {}).get("large_retail_sales_m"), total_pop_24, 1000.0),
             "culture_facilities_per_100k": kosis_ext_map.get(code, {}).get("culture_facilities_per_100k"),
+            "culture_facilities_per_10km2": safe_div(
+                (kosis_ext_map.get(code, {}).get("culture_facilities_per_100k") * total_pop_24 / 100000.0)
+                if (kosis_ext_map.get(code, {}).get("culture_facilities_per_100k") is not None and total_pop_24)
+                else None,
+                (total_pop_24 / kosis_ext_map[code]["pop_density_km2"]) if (total_pop_24 and kosis_ext_map.get(code, {}).get("pop_density_km2")) else None,
+                10.0,
+            ),
             "park_area_per_1k": kosis_dom_map.get(code, {}).get("park_area_per_1k") or kosis_ext_map.get(code, {}).get("park_area_per_1k"),
             "safety_grade_avg": kosis_ext_map.get(code, {}).get("safety_grade_avg"),
             "safety_grades": kosis_ext_map.get(code, {}).get("safety_grades"),
