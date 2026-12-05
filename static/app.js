@@ -1036,6 +1036,8 @@ function renderCompareTable(compared) {
     ["[의료] 인구 만명당 전체 의원 수(2024)", (c) => fmtNum(c.raw.clinics_per_10k, "개")],
     ["[의료] 아동 만명당 소아청소년과(2024)", (c) => fmtNum(c.raw.pediatrics_per_10k_children, "개")],
     ["[경제] 신혼부부 소득 중앙값(2024)", (c) => fmtNum(c.raw.newlywed_income_median_man, "만원")],
+    ["[경제] 15~64세 고용률(2024)", (c) => fmtNum(c.raw.employment_rate, "%")],
+    ["[경제] 소비자물가지수(2020=100, 2024)", (c) => fmtNum(c.raw.cpi_index, "")],
     ["[생활] 인구 천명당 도시공원면적", (c) => fmtNum(c.raw.park_area_per_1k, "천㎡")],
     ["[생활] 인구 만명당 공공도서관 수", (c) => fmtNum(c.raw.libraries_per_10k, "개")],
     ["[생활] 10분 이내 대중교통 접근 비율(2024)", (c) => fmtNum(c.raw.transit_within_10m_pct, "%")],

@@ -52,6 +52,8 @@ DOMAIN_METRICS: Dict[str, List[Tuple[str, str, bool]]] = {
     ],
     "economy": [
         ("newlywed_income_median_man", "비교 가능 지역별 소득(신혼부부 중앙값, 만원)", True),
+        ("employment_rate", "15~64세 고용률(%)", True),
+        ("cpi_index", "소비자물가지수 총지수(2020=100, 낮을수록 물가부담↓)", False),
     ],
     "living": [
         ("park_area_per_1k", "인구 천명당 도시공원 조성면적(천㎡)", True),
@@ -89,6 +91,7 @@ METRIC_METADATA: Dict[str, Dict[str, str]] = {
     "employment_rate": {"raw_name": "15~64세 고용률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2024", "unit": "%"},
     "unemployment_rate": {"raw_name": "실업률(시도)", "source": "국가데이터처 KOSIS (101/DT_1DA7004S)", "year": "2024", "unit": "%"},
     "newlywed_income_median_man": {"raw_name": "초혼 신혼부부 소득 중앙값", "source": "국가데이터처 KOSIS", "year": "2024", "unit": "만원"},
+    "cpi_index": {"raw_name": "소비자물가지수(총지수, 2020=100)", "source": "국가데이터처 KOSIS (101/DT_1J22003)", "year": "2024", "unit": "지수"},
     "non_old_housing_pct": {"raw_name": "100 - 30년 이상 노후주택비율(시도)", "source": "국가데이터처 KOSIS (101/DT_1YL202004)", "year": "2024", "unit": "%"},
     "elementary_schools_per_1k_students": {"raw_name": "초등학교 수 ÷ 학령인구(6~17세)×1,000", "source": "나이스(NEIS) schoolInfo · 행정안전부 주민등록인구", "year": "2024 (학교수 현행)", "unit": "개/천명"},
     "transit_within_10m_pct": {"raw_name": "대중교통 10분 이내(5분미만+5~10분) 접근 비율(시도)", "source": "국토교통부 KOSIS (116/DT_MLTM_5721)", "year": "2024", "unit": "%"},

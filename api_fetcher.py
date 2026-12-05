@@ -642,6 +642,13 @@ def fetch_kosis_10_tables(api_key: str) -> Dict[str, Dict[str, Any]]:
         if code and val is not None:
             out.setdefault(code, {})["pop_density_km2"] = round(val, 2)
 
+    # 22. DT_1J22003: 시도별 소비자물가지수 총지수 (2020=100, 2024)
+    for row in _query("101", "DT_1J22003", "Y", "2024", "2024", {"objL1": "ALL", "objL2": ""}):
+        code = KOSIS_NAME_TO_CODE.get((row.get("C1_NM") or "").strip())
+        val = _f(row.get("DT"))
+        if code and val is not None:
+            out.setdefault(code, {})["cpi_index"] = round(val, 2)
+
     return out
 
 
