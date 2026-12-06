@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import Flask, jsonify, redirect, render_template, request, send_file, session, url_for
 from werkzeug.exceptions import HTTPException
 
 import analysis
@@ -26,6 +26,8 @@ logger = logging.getLogger("my_family_assistant.app")
 
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "my-family-assistant-secret-key-2026")
+SITE_PASSWORD = os.getenv("SITE_PASSWORD", "1234")
 
 APP_STATE: Dict[str, Any] = {
     "ready": False,
@@ -55,6 +57,48 @@ def api_response(ok: bool, data: Any = None, error: str = None, status_code: int
         "error": error,
     }
     return jsonify(payload), status_code
+
+
+@app.before_request
+def require_site_password():
+    """사이트 전체 접속 시 세션 기반 비밀번호 인증을 확인합니다."""
+    path = request.path or "/"
+    if path in {"/health", "/login", "/logout", "/favicon.ico"} or path.startswith("/static/"):
+        return None
+    if session.get("site_authenticated"):
+        return None
+    if path.startswith("/api/"):
+        return api_response(False, error="비밀번호 인증이 필요합니다.", status_code=401)
+    return render_template("login.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "GET":
+        if session.get("site_authenticated"):
+            return redirect(url_for("index"))
+        return render_template("login.html")
+
+    payload = request.get_json(silent=True) or {}
+    password = request.form.get("password")
+    if password is None:
+        password = payload.get("password", "")
+
+    if str(password) == SITE_PASSWORD:
+        session["site_authenticated"] = True
+        if request.is_json:
+            return api_response(True, {"authenticated": True})
+        return redirect(url_for("index"))
+
+    if request.is_json:
+        return api_response(False, error="비밀번호가 올바르지 않습니다.", status_code=401)
+    return render_template("login.html", error="비밀번호가 올바르지 않습니다."), 401
+
+
+@app.route("/logout", methods=["GET", "POST"])
+def logout():
+    session.pop("site_authenticated", None)
+    return redirect(url_for("login"))
 
 
 @app.route("/")

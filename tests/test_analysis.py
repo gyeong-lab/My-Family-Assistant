@@ -211,9 +211,26 @@ def test_flask_routes_awaiting_data():
     assert r_health.status_code == 200
     assert r_health.get_json()["ok"] is True
 
+    # 비인증 상태에서는 API가 401을 반환하고, "/"는 로그인 화면을 렌더링해야 함
+    r_meta_unauth = client.get("/api/metadata")
+    assert r_meta_unauth.status_code == 401
+
+    r_home_login = client.get("/")
+    assert r_home_login.status_code == 200
+    assert "접속 비밀번호" in r_home_login.get_data(as_text=True)
+
+    # 잘못된 비밀번호는 401
+    r_bad_login = client.post("/login", data={"password": "0000"})
+    assert r_bad_login.status_code == 401
+
+    # 올바른 비밀번호(1234) 입력 후 인증 성공
+    r_login = client.post("/login", data={"password": "1234"}, follow_redirects=False)
+    assert r_login.status_code == 302
+
     r_meta = client.get("/api/metadata")
     assert r_meta.status_code == 200
     assert "presets" in r_meta.get_json()["data"]
 
     r_home = client.get("/")
     assert r_home.status_code == 200
+    assert "우리 가족 정착도우미" in r_home.get_data(as_text=True)
