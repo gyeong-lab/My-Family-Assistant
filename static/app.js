@@ -1078,6 +1078,22 @@ function populateRecommendPresets() {
     .join("") + `<option value="custom">직접 설정</option>`;
 }
 
+function updatePresetSummaryBox() {
+  const box = document.getElementById("presetDescBox");
+  if (!box) return;
+  const key = document.getElementById("recPreset")?.value || "balanced";
+  const preset = APP.presets?.[key];
+  const currentWeights = DOMAIN_ORDER.map((d) => {
+    const v = document.getElementById(`wSlider_${d}`)?.value ?? 0;
+    return `${DOMAIN_LABELS[d]} <strong>${v}%</strong>`;
+  }).join(" · ");
+  if (preset) {
+    box.innerHTML = `<div style="margin-bottom:4px;"><strong>${preset.label}:</strong> ${preset.description}</div><div style="color:var(--navy);">${currentWeights}</div>`;
+  } else {
+    box.innerHTML = `<div style="margin-bottom:4px;"><strong>사용자 직접 조절:</strong> 아래 슬라이더로 각 분야 중요도를 조절했습니다.</div><div style="color:var(--navy);">${currentWeights}</div>`;
+  }
+}
+
 function buildWeightSliders() {
   const container = document.getElementById("weightSliders");
   const defaultWeights = APP.presets.balanced?.weights || {
@@ -1087,30 +1103,38 @@ function buildWeightSliders() {
     <div class="slider-item">
       <div class="slider-head">
         <span>${DOMAIN_LABELS[d]}</span>
-        <span id="wVal_${d}">${defaultWeights[d] ?? 15}</span>
+        <strong id="wVal_${d}" style="color:var(--sage); font-size:0.9rem;">${defaultWeights[d] ?? 15}%</strong>
       </div>
-      <input type="range" id="wSlider_${d}" min="0" max="50" value="${defaultWeights[d] ?? 15}" data-domain="${d}" />
+      <input type="range" id="wSlider_${d}" min="0" max="100" value="${defaultWeights[d] ?? 15}" data-domain="${d}" />
     </div>
   `).join("");
 
   container.querySelectorAll("input[type='range']").forEach((sl) => {
     sl.addEventListener("input", () => {
-      document.getElementById(`wVal_${sl.dataset.domain}`).textContent = sl.value;
+      document.getElementById(`wVal_${sl.dataset.domain}`).textContent = `${sl.value}%`;
       document.getElementById("recPreset").value = "custom";
+      updatePresetSummaryBox();
       console.log(`[WEIGHT] 가중치 변경: ${sl.dataset.domain}=${sl.value}`);
     });
   });
+  updatePresetSummaryBox();
 }
 
 function applyPresetWeights() {
   const key = document.getElementById("recPreset").value;
   const preset = APP.presets[key];
-  if (!preset) return;
+  if (!preset) {
+    updatePresetSummaryBox();
+    return;
+  }
   DOMAIN_ORDER.forEach((d) => {
     const val = preset.weights[d] ?? 0;
-    document.getElementById(`wSlider_${d}`).value = val;
-    document.getElementById(`wVal_${d}`).textContent = val;
+    const sl = document.getElementById(`wSlider_${d}`);
+    const vl = document.getElementById(`wVal_${d}`);
+    if (sl) sl.value = val;
+    if (vl) vl.textContent = `${val}%`;
   });
+  updatePresetSummaryBox();
   console.log(`[WEIGHT] 프리셋 적용: ${preset.label}`);
 }
 
