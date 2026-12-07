@@ -25,6 +25,7 @@ body {
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
+  word-break: keep-all;
 }
 
 .container {
@@ -466,13 +467,27 @@ body {
 
 @media (max-width: 640px) {
   .container { padding: 0 12px; }
+  main.container { padding-bottom: 76px; }
   .site-header { padding: 12px 0; }
   .brand { gap: 10px; }
   .brand-logo { width: 38px; height: 38px; font-size: 13px; border-radius: 10px; flex-shrink: 0; }
   .brand-title { font-size: 1.05rem; line-height: 1.3; }
   .brand-sub { display: block; margin-left: 0; font-size: 0.86rem; }
   .brand-desc { font-size: 0.78rem; }
-  .hero-banner { min-height: calc(100dvh - 68px); padding: 36px 0 28px; }
+  .tab-nav-inner {
+    flex-wrap: wrap;
+    justify-content: stretch;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .tab-btn {
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+  .tab-panel, .card, #quizHeroCard { scroll-margin-top: 104px; }
+  .hero-banner { min-height: auto; padding: 34px 0 38px; }
   .hero-vertical-tag { display: none; }
   .hero-banner h2 { font-size: 1.42rem; }
   .hero-banner p { font-size: 0.88rem; }
