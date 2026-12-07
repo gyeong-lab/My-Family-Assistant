@@ -505,22 +505,33 @@ def compute_domain_scores(
     norm_metrics: Dict[str, Optional[float]]
 ) -> Tuple[Dict[str, Optional[float]], float]:
     """
-    각 분야 내부의 유효 지표들을 동일 가중평균하여 분야별 점수(0~100)를 계산합니다.
+    각 분야 내부의 유효 지표들을 가중평균하여 분야별 점수(0~100)를 계산합니다.
+    육아 분야는 생활권 면적 밀집도(10㎢당 어린이집·유치원) 비중을 높이고, 영유아 수 대비 지표 비중은 낮춰 반영합니다.
     전체 필수 지표 대비 확보된 지표 비율(데이터 충족률 %)도 함께 반환합니다.
     """
+    metric_weights: Dict[str, float] = {
+        "daycare_per_10km2": 2.5,
+        "kindergartens_per_10km2": 1.5,
+        "childcare_centers_per_10k_infants": 1.0,
+        "daycare_per_1k_infants": 0.5,
+        "kindergartens_per_1k_infants": 0.5,
+    }
     domain_scores: Dict[str, Optional[float]] = {}
     total_possible = 0
     total_available = 0
 
     for domain, metrics in DOMAIN_METRICS.items():
-        scores = []
+        weighted_sum = 0.0
+        weight_sum = 0.0
         for key, _, _ in metrics:
             total_possible += 1
             s = norm_metrics.get(key)
             if s is not None:
                 total_available += 1
-                scores.append(s)
-        domain_scores[domain] = (sum(scores) / len(scores)) if scores else None
+                w = metric_weights.get(key, 1.0)
+                weighted_sum += s * w
+                weight_sum += w
+        domain_scores[domain] = (weighted_sum / weight_sum) if weight_sum > 0 else None
 
     coverage_pct = (total_available / total_possible * 100.0) if total_possible > 0 else 0.0
     return domain_scores, coverage_pct
