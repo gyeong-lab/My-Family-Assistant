@@ -802,11 +802,13 @@ async function loadCorrelation() {
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
       chart.data.datasets.forEach((ds, dsIdx) => {
+        if (ds.type === "line") return;
         const meta = chart.getDatasetMeta(dsIdx);
         meta.data.forEach((pt, i) => {
           const raw = ds.data[i];
           if (!raw) return;
           const lbl = raw.shortLabel || raw.label;
+          if (!lbl) return;
           const x = pt.x;
           const y = pt.y - 8;
           ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
