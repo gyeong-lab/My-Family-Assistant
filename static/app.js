@@ -879,6 +879,14 @@ async function runRegionCompare() {
   renderCompareTable(compared);
   renderCompareCards(compared);
   appendCalcLogs("지역 비교", res.data.calc_logs || []);
+
+  const resultsEl = document.getElementById("compareResultsStart");
+  if (resultsEl) {
+    const navEl = document.querySelector(".tab-nav");
+    const offset = (navEl ? navEl.offsetHeight : 56) + 14;
+    const targetTop = resultsEl.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+  }
 }
 
 function renderScoreAudit(compared) {
