@@ -823,17 +823,17 @@ def api_chat():
         f"{live_kosis_block}"
     )
 
-    display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.1-flash-lite"
-    primary_model = env.get("GEMINI_MODEL") or "gemini-3.1-flash-lite"
+    display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.5-flash-lite"
+    primary_model = env.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     models = list(dict.fromkeys([
+        "gemini-3.5-flash-lite",
         display_model,
-        "gemini-flash-lite-latest",
+        primary_model,
+        "gemini-3.5-flash",
         "gemini-2.5-flash-lite",
         "gemini-2.5-flash",
+        "gemini-flash-lite-latest",
         "gemini-flash-latest",
-        "gemini-3.5-flash-lite",
-        "gemini-3.5-flash",
-        primary_model,
     ]))
     errors = []
     for model_name in models:
