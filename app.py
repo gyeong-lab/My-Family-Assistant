@@ -472,7 +472,7 @@ def api_housing_budget():
 @app.route("/api/correlation", methods=["POST"])
 def api_correlation():
     body = request.get_json(silent=True) or {}
-    x_key = body.get("x_key", "total_net_migration_rate")
+    x_key = body.get("x_key", "youth_20_34_net_migration_rate")
     y_key = body.get("y_key", "newlywed_income_median_man")
     logger.info(f"[REQUEST] POST /api/correlation ({x_key} vs {y_key})")
 
