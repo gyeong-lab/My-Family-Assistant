@@ -29,6 +29,15 @@ function fmtNum(v, suffix = "") {
   return `${Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}${suffix}`;
 }
 
+function formatPeriodLabel(yr) {
+  const s = String(yr || "").trim();
+  if (/^\d{4}\.\d{1,2}$/.test(s)) {
+    const [y, m] = s.split(".");
+    return `${y}.${m}월`;
+  }
+  return s.endsWith("년") ? s : `${s}년`;
+}
+
 async function fetchJson(url, options = {}) {
   const res = await fetch(url, {
     credentials: "same-origin",
@@ -475,7 +484,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
     APP.charts.netRate = new Chart(document.getElementById("chartNetRate"), {
       type: "bar",
       data: {
-        labels: series.map((s) => [`${s.year}년`, fmtNet(s.net)]),
+        labels: series.map((s) => [formatPeriodLabel(s.year), fmtNet(s.net)]),
         datasets: [{
           label: `${regName} ${ageLabel} 순이동률 (‰) / 순이동 (명)`,
           data: series.map((s) => s.rate),
@@ -625,7 +634,7 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
     APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
       type: "bar",
       data: {
-        labels: inOutSeries.map((s) => `${s.year}년`),
+        labels: inOutSeries.map((s) => formatPeriodLabel(s.year)),
         datasets: [
           { label: "총전입(명)", data: inOutSeries.map((s) => s.inflow), backgroundColor: "#3a7d6b", borderRadius: 5, maxBarThickness: 28 },
           { label: "총전출(명)", data: inOutSeries.map((s) => s.outflow), backgroundColor: "#a0aec0", borderRadius: 5, maxBarThickness: 28 },
