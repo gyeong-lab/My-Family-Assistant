@@ -1840,10 +1840,41 @@ async function loadDataManagementView() {
   toggle.addEventListener("click", () => panel.classList.toggle("hidden"));
   closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
 
+  const formatAiMarkdown = (raw) => {
+    const escaped = String(raw || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    return escaped
+      .replace(/\n{3,}/g, "\n\n")
+      .split("\n")
+      .map((line) => {
+        if (/^\s*---+\s*$/.test(line)) {
+          return '<hr style="border:none;border-top:1px solid #e5dcfa;margin:7px 0;">';
+        }
+        const hMatch = line.match(/^\s*#{1,4}\s+(.+)$/);
+        if (hMatch) {
+          const title = hMatch[1].replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          return `<div style="font-weight:800;color:#241046;margin:6px 0 2px;">${title}</div>`;
+        }
+        let formatted = line
+          .replace(/^\s{2,}[*-]\s+/, "  ◦ ")
+          .replace(/^\s*[*-]\s+/, "• ")
+          .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#241046;">$1</strong>');
+        return formatted;
+      })
+      .join("\n")
+      .replace(/(<\/div>|<hr[^>]*>)\n/g, "$1");
+  };
+
   const appendMsg = (role, text) => {
     const div = document.createElement("div");
     div.className = `ai-msg ${role}`;
-    div.textContent = text;
+    if (role === "bot" && text) {
+      div.innerHTML = formatAiMarkdown(text);
+    } else {
+      div.textContent = text;
+    }
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
     return div;
@@ -1873,7 +1904,7 @@ async function loadDataManagementView() {
       });
       if (res.ok) {
         const src = res.data?.live_source ? `\n\n[실시간 API 조회: ${res.data.live_source}]` : "";
-        pending.textContent = (res.data?.answer || "답변을 생성하지 못했습니다.") + src;
+        pending.innerHTML = formatAiMarkdown((res.data?.answer || "답변을 생성하지 못했습니다.") + src);
       } else {
         pending.textContent = `오류: ${res.error || "요청 실패"}`;
       }
