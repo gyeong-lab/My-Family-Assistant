@@ -823,30 +823,43 @@ def api_chat():
         f"{live_kosis_block}"
     )
 
-    display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.5-flash-lite"
-    primary_model = env.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.5-flash"
+    primary_model = env.get("GEMINI_MODEL") or "gemini-3.5-flash"
     models = list(dict.fromkeys([
-        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
         display_model,
         primary_model,
-        "gemini-3.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.5-flash",
-        "gemini-flash-lite-latest",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
         "gemini-flash-latest",
+        "gemini-flash-lite-latest",
     ]))
     errors = []
     for model_name in models:
+        gen_cfg: Dict[str, Any] = {"temperature": 0.2, "maxOutputTokens": 2048}
+        if model_name.startswith("gemini-3"):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "minimal"}
         try:
             resp = http_requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent",
                 params={"key": api_key},
                 json={
                     "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
-                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1200},
+                    "generationConfig": gen_cfg,
                 },
                 timeout=10,
             )
+            if resp.status_code == 400 and "thinkingConfig" in gen_cfg:
+                gen_cfg.pop("thinkingConfig", None)
+                resp = http_requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent",
+                    params={"key": api_key},
+                    json={
+                        "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
+                        "generationConfig": gen_cfg,
+                    },
+                    timeout=10,
+                )
             if resp.status_code == 200:
                 cands = resp.json().get("candidates", [])
                 parts = cands[0].get("content", {}).get("parts", []) if cands else []
