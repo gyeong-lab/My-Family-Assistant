@@ -618,13 +618,14 @@ function renderMigrationCharts(mig, filteredRows, allYearRows, selectedRegion = 
       options: { responsive: true, maintainAspectRatio: false },
     });
   } else {
+    const sortedRows = [...filteredRows].sort((a, b) => (b.inflow ?? 0) - (a.inflow ?? 0));
     APP.charts.inOut = new Chart(document.getElementById("chartInOut"), {
       type: "bar",
       data: {
-        labels: filteredRows.map((r) => r.region_name),
+        labels: sortedRows.map((r) => r.region_name),
         datasets: [
-          { label: "총전입(명)", data: filteredRows.map((r) => r.inflow), backgroundColor: "#3a7d6b", borderRadius: 4, maxBarThickness: 32 },
-          { label: "총전출(명)", data: filteredRows.map((r) => r.outflow), backgroundColor: "#a0aec0", borderRadius: 4, maxBarThickness: 32 },
+          { label: "총전입(명)", data: sortedRows.map((r) => r.inflow), backgroundColor: "#3a7d6b", borderRadius: 4, maxBarThickness: 32 },
+          { label: "총전출(명)", data: sortedRows.map((r) => r.outflow), backgroundColor: "#a0aec0", borderRadius: 4, maxBarThickness: 32 },
         ],
       },
       options: {
