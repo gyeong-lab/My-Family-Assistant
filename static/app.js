@@ -1151,7 +1151,7 @@ function buildWeightSliders() {
 const QUIZ_STEPS = [
   {
     key: "priority",
-    title: "Q1. 이번 정착에서 가장 중요한 목표는 무엇인가요?",
+    title: "Q1. 이번 지역선정에서 가장 중요한 목표는 무엇인가요?",
     options: [
       { value: "budget_saver", title: "🏠 집값 · 주거비 절약", desc: "전세·매매 부담이 적고 경제 여건이 안정적인 곳이 좋아요" },
       { value: "infant_care", title: "👶 영유아 보육 · 돌봄", desc: "어린이집·유치원·소아과 등 육아 인프라가 중요해요" },
