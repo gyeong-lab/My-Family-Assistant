@@ -71,6 +71,14 @@ function setupTabs() {
       } else if (targetId === "tab-data") {
         loadDataManagementView();
       }
+      const navEl = document.querySelector(".tab-nav");
+      const mainEl = document.querySelector("main.container");
+      if (navEl && mainEl) {
+        const tabTop = Math.max(0, mainEl.getBoundingClientRect().top + window.scrollY - navEl.offsetHeight);
+        if (window.scrollY > tabTop + 4 || window.scrollY < tabTop - 4) {
+          window.scrollTo({ top: tabTop, behavior: "smooth" });
+        }
+      }
     });
   });
 }
