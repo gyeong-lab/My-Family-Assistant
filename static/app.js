@@ -100,23 +100,29 @@ function setupEventListeners() {
   });
   document.getElementById("recPreset").addEventListener("change", () => {
     const isCustom = document.getElementById("recPreset").value === "custom";
-    setCustomSlidersVisible(isCustom);
+    setManualModeVisible(isCustom);
     applyPresetWeights();
     if (APP.ready) runRecommendation();
   });
   document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
-  document.getElementById("btnToggleQuickQuiz")?.addEventListener("click", toggleQuickQuizBox);
-  document.getElementById("btnApplyQuickQuiz")?.addEventListener("click", applyQuickQuizWeights);
-  document.getElementById("btnToggleCustomSliders")?.addEventListener("click", () => {
-    const slidersEl = document.getElementById("weightSliders");
-    const willShow = slidersEl ? slidersEl.classList.contains("hidden") : true;
-    setCustomSlidersVisible(willShow);
+  document.getElementById("btnToggleManualMode")?.addEventListener("click", () => {
+    const manualEl = document.getElementById("manualSlidersView");
+    const willShow = manualEl ? manualEl.classList.contains("hidden") : true;
+    setManualModeVisible(willShow);
     if (willShow) {
       const presetSel = document.getElementById("recPreset");
       if (presetSel) presetSel.value = "custom";
       updatePresetSummaryBox();
     }
   });
+  document.getElementById("btnRestartQuiz")?.addEventListener("click", restartQuiz);
+  document.getElementById("btnQuizPrev")?.addEventListener("click", () => {
+    if (QUIZ_STATE.step > 0) {
+      QUIZ_STATE.step -= 1;
+      renderQuizStep();
+    }
+  });
+  document.getElementById("btnApplyManualRecommend")?.addEventListener("click", runRecommendation);
   document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
 
@@ -1141,28 +1147,137 @@ function buildWeightSliders() {
     });
   });
   updatePresetSummaryBox();
+  renderQuizStep();
 }
 
-function setCustomSlidersVisible(visible) {
-  const slidersEl = document.getElementById("weightSliders");
-  const btn = document.getElementById("btnToggleCustomSliders");
-  if (!slidersEl || !btn) return;
-  slidersEl.classList.toggle("hidden", !visible);
-  btn.textContent = visible ? "▲ 직접 수치 조절 닫기" : "🎚️ 직접 수치 조절하기";
+const QUIZ_STEPS = [
+  {
+    key: "priority",
+    title: "Q1. 이번 정착에서 가장 중요한 목표는 무엇인가요?",
+    options: [
+      { value: "budget_saver", title: "🏠 집값 · 주거비 절약", desc: "전세·매매 부담이 적고 경제 여건이 안정적인 곳이 좋아요" },
+      { value: "infant_care", title: "👶 영유아 보육 · 돌봄", desc: "어린이집·유치원·소아과 등 육아 인프라가 중요해요" },
+      { value: "education_focus", title: "🎓 자녀 학군 · 교육 환경", desc: "학교·학원 등 교육 인프라와 안전한 통학 환경이 우선이에요" },
+      { value: "balanced", title: "⚖️ 균형 잡힌 밸런스", desc: "주거·육아·교육·생활이 고루 좋은 지역을 찾고 싶어요" },
+    ],
+  },
+  {
+    key: "family",
+    title: "Q2. 현재 자녀 계획 또는 양육 단계는 어떤가요?",
+    options: [
+      { value: "none", title: "💍 신혼 · 출산 예정", desc: "곧 출산을 준비하고 있어 보육·의료 여건을 함께 보고 싶어요" },
+      { value: "infant", title: "🍼 영유아 양육 중 (0~5세)", desc: "어린이집·소아청소년과 접근성이 특히 중요해요" },
+      { value: "school", title: "🎒 학령기 자녀 (6세 이상)", desc: "초·중·고 교육 환경과 안전한 생활권이 중요해요" },
+      { value: "dink", title: "🥂 자녀 계획 없음 (2인 가구)", desc: "부부의 일자리·생활 편의·문화 인프라가 더 중요해요" },
+    ],
+  },
+  {
+    key: "lifestyle",
+    title: "Q3. 선호하는 생활 분위기는 무엇인가요?",
+    options: [
+      { value: "convenience", title: "☕ 문화 · 상권 · 교통 편리", desc: "대중교통이 편하고 문화시설·상권이 가까운 활기찬 곳" },
+      { value: "safety", title: "🛡️ 조용하고 안전한 치안 · 의료", desc: "지역안전등급이 우수하고 병원 접근성이 좋은 곳" },
+      { value: "economy", title: "💼 일자리 · 소득 여건 중심", desc: "고용률이 높고 물가 대비 소득 여건이 탄탄한 곳" },
+      { value: "neutral", title: "🌐 특정 분위기 무관", desc: "기본 균형 그대로 전체 지표를 고르게 반영할래요" },
+    ],
+  },
+  {
+    key: "zone",
+    title: "Q4. 희망하는 거주 권역이 정해져 있나요?",
+    options: [
+      { value: "all", title: "🇰🇷 전국 전체 (17개 시도)", desc: "수도권과 지방을 가리지 않고 가장 잘 맞는 곳을 찾아요" },
+      { value: "capital", title: "🏙️ 수도권 (서울 · 인천 · 경기)", desc: "직주근접과 수도권 인프라 안에서 비교해 보고 싶어요" },
+      { value: "non_capital", title: "🏡 비수도권 (지방 14개 시도)", desc: "주거비 부담이 낮고 쾌적한 지방 정주 지역을 찾아요" },
+      { value: "all_keep", title: "🤷 아직 미정 (전국 비교)", desc: "일단 전국 기준으로 추천 결과를 먼저 살펴볼래요" },
+    ],
+  },
+];
+
+const QUIZ_STATE = { step: 0, answers: {}, completed: false };
+
+function setManualModeVisible(showManual) {
+  const wizardEl = document.getElementById("quizWizardView");
+  const doneEl = document.getElementById("quizDoneView");
+  const manualEl = document.getElementById("manualSlidersView");
+  const btn = document.getElementById("btnToggleManualMode");
+  if (!manualEl || !btn) return;
+
+  manualEl.classList.toggle("hidden", !showManual);
+  if (showManual) {
+    wizardEl?.classList.add("hidden");
+    doneEl?.classList.add("hidden");
+    btn.textContent = "📋 성향 진단으로 돌아가기";
+  } else {
+    if (QUIZ_STATE.completed) {
+      wizardEl?.classList.add("hidden");
+      doneEl?.classList.remove("hidden");
+    } else {
+      wizardEl?.classList.remove("hidden");
+      doneEl?.classList.add("hidden");
+    }
+    btn.textContent = "🎚️ 직접 수치 조절";
+  }
 }
 
-function toggleQuickQuizBox() {
-  const box = document.getElementById("quickQuizBox");
-  const btn = document.getElementById("btnToggleQuickQuiz");
-  if (!box || !btn) return;
-  const isHidden = box.classList.toggle("hidden");
-  btn.textContent = isHidden ? "💬 간단 질문으로 가중치 자동 설정" : "▲ 간단 질문 닫기";
+function renderQuizStep() {
+  const total = QUIZ_STEPS.length;
+  const idx = Math.min(Math.max(QUIZ_STATE.step, 0), total - 1);
+  const stepObj = QUIZ_STEPS[idx];
+  const pct = Math.round(((idx + 1) / total) * 100);
+
+  const labelEl = document.getElementById("quizStepLabel");
+  const pctEl = document.getElementById("quizStepPct");
+  const fillEl = document.getElementById("quizProgressFill");
+  const titleEl = document.getElementById("quizQuestionTitle");
+  const gridEl = document.getElementById("quizOptionsGrid");
+  const prevBtn = document.getElementById("btnQuizPrev");
+
+  if (labelEl) labelEl.textContent = `질문 ${idx + 1} / ${total}`;
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (titleEl) titleEl.textContent = stepObj.title;
+  if (prevBtn) prevBtn.classList.toggle("hidden", idx === 0);
+
+  if (gridEl) {
+    const selectedVal = QUIZ_STATE.answers[stepObj.key];
+    gridEl.innerHTML = stepObj.options
+      .map((opt) => `
+        <button type="button" class="quiz-opt-card ${selectedVal === opt.value ? "selected" : ""}" data-value="${opt.value}">
+          <span class="quiz-opt-title">${opt.title}</span>
+          <span class="quiz-opt-desc">${opt.desc}</span>
+        </button>
+      `)
+      .join("");
+    gridEl.querySelectorAll(".quiz-opt-card").forEach((btn) => {
+      btn.addEventListener("click", () => selectQuizOption(stepObj.key, btn.dataset.value));
+    });
+  }
 }
 
-function applyQuickQuizWeights() {
-  const priority = document.getElementById("qqPriority")?.value || "balanced";
-  const family = document.getElementById("qqFamily")?.value || "none";
-  const lifestyle = document.getElementById("qqLifestyle")?.value || "neutral";
+function selectQuizOption(key, value) {
+  QUIZ_STATE.answers[key] = value;
+  if (QUIZ_STATE.step < QUIZ_STEPS.length - 1) {
+    QUIZ_STATE.step += 1;
+    renderQuizStep();
+  } else {
+    applyQuizAnswers();
+  }
+}
+
+function restartQuiz() {
+  QUIZ_STATE.step = 0;
+  QUIZ_STATE.completed = false;
+  document.getElementById("btnRestartQuiz")?.classList.add("hidden");
+  setManualModeVisible(false);
+  renderQuizStep();
+}
+
+function applyQuizAnswers() {
+  const priority = QUIZ_STATE.answers.priority || "balanced";
+  const family = QUIZ_STATE.answers.family || "none";
+  const lifestyle = QUIZ_STATE.answers.lifestyle || "neutral";
+  const zoneRaw = QUIZ_STATE.answers.zone || "all";
+  const zone = zoneRaw === "all_keep" ? "all" : zoneRaw;
 
   const base = { ...(APP.presets?.[priority]?.weights || APP.presets?.balanced?.weights || {
     housing: 20, childcare: 15, education: 15, medical: 15, economy: 15, living: 10, safety: 10,
@@ -1192,6 +1307,10 @@ function applyQuickQuizWeights() {
     base.safety += 10;
     base.medical += 5;
     base.living -= 5;
+  } else if (lifestyle === "economy") {
+    base.economy += 10;
+    base.housing += 5;
+    base.living -= 5;
   }
 
   DOMAIN_ORDER.forEach((d) => {
@@ -1210,6 +1329,9 @@ function applyQuickQuizWeights() {
 
   const presetSel = document.getElementById("recPreset");
   if (presetSel) presetSel.value = "custom";
+  const zoneSel = document.getElementById("recPreferredZone");
+  if (zoneSel) zoneSel.value = zone;
+
   DOMAIN_ORDER.forEach((d) => {
     const val = normalized[d];
     const sl = document.getElementById(`wSlider_${d}`);
@@ -1219,15 +1341,15 @@ function applyQuickQuizWeights() {
   });
   updatePresetSummaryBox();
 
-  const box = document.getElementById("quickQuizBox");
-  const btn = document.getElementById("btnToggleQuickQuiz");
-  const msg = document.getElementById("quickQuizMsg");
-  if (box) box.classList.add("hidden");
-  if (btn) btn.textContent = "💬 간단 질문으로 가중치 자동 설정";
-  if (msg) {
-    msg.textContent = "✓ 질문 답변에 맞춰 아래 가중치가 자동 설정되었습니다.";
-    msg.classList.remove("hidden");
+  QUIZ_STATE.completed = true;
+  document.getElementById("btnRestartQuiz")?.classList.remove("hidden");
+  const doneSummary = document.getElementById("quizDoneSummary");
+  if (doneSummary) {
+    const summaryStr = DOMAIN_ORDER.map((d) => `${DOMAIN_LABELS[d]} <strong>${normalized[d]}%</strong>`).join(" · ");
+    doneSummary.innerHTML = `<strong>✓ 성향 진단 완료!</strong> 답변에 맞춰 가중치와 희망 권역이 자동 반영되었습니다.<div style="margin-top:4px; color:var(--navy);">${summaryStr}</div>`;
   }
+  setManualModeVisible(false);
+
   if (APP.ready) runRecommendation();
 }
 
@@ -1524,7 +1646,7 @@ function resetRecommendForm() {
   syncHousingBudgetFromFundsAndLoan();
   if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
   document.getElementById("recPreset").value = "balanced";
-  setCustomSlidersVisible(false);
+  restartQuiz();
   toggleHousingInputs();
   applyPresetWeights();
   APP.previousRecommendInput = null;
