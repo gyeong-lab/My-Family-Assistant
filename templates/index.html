@@ -292,7 +292,14 @@
         </div>
 
         <div id="manualSlidersView" class="hidden">
-          <p class="muted-note" style="margin: 0 0 12px;">각 정주 여건 분야의 중요도를 직접 슬라이더로 조절하세요. 합계는 자동으로 100%로 정규화됩니다.</p>
+          <div class="form-row" style="align-items: end; margin-bottom: 10px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="recPreset">가족 유형 프리셋 (예시 설정)</label>
+              <select id="recPreset"></select>
+            </div>
+            <p class="muted-note" style="margin: 0; font-size: 0.8rem;">프리셋을 고르거나 아래 슬라이더를 직접 움직여 보세요. 합계는 100%로 자동 정규화됩니다.</p>
+          </div>
+          <div id="presetDescBox" class="detail-strip" style="margin:0 0 12px; font-size:0.8rem; line-height:1.45;"></div>
           <div id="weightSliders" class="sliders-grid"></div>
           <div style="margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px;">
             <button type="button" id="btnApplyManualRecommend" class="btn btn-primary btn-sm">조절한 수치로 추천 실행</button>
@@ -398,16 +405,6 @@
             <small class="muted-note" style="display:block; margin-top:8px; line-height:1.45;">
               ※ <strong>기본 입력값 설정 근거:</strong> 월 실수령 550만 원은 KOSIS 신혼부부 소득 중앙값(연 약 6,200~7,700만 원 수준) 기반의 맞벌이 표준 예시이며, 보유 자금 1.5억 원 + 대출 4억 원(총 5.5억 원)·금리 3.8%는 신혼부부 전세자금대출 한도·시중 금리 수준, 부담률 상한 40%는 가계 주거비 과부담 기준(통상 30~40%)을 참고해 설정했습니다.
             </small>
-          </fieldset>
-
-          <fieldset class="input-section">
-            <legend>중요도 프리셋 및 가중치</legend>
-            <div class="form-group">
-              <label for="recPreset">가족 유형 프리셋 (예시 설정)</label>
-              <select id="recPreset"></select>
-            </div>
-            <div id="presetDescBox" class="detail-strip" style="margin:0 0 8px; font-size:0.79rem; line-height:1.45;"></div>
-            <p class="muted-note">가중치 합계는 자동으로 100%로 정규화되며, 7개 전 분야(주거·육아·교육·의료·경제·생활·안전) 실측 공공데이터를 기반으로 산출됩니다.</p>
           </fieldset>
 
           <button id="btnRunRecommend" class="btn btn-primary btn-block">맞춤형 지역 추천 실행</button>

@@ -99,8 +99,6 @@ function setupEventListeners() {
     document.getElementById(id)?.addEventListener("input", syncHousingBudgetFromFundsAndLoan);
   });
   document.getElementById("recPreset").addEventListener("change", () => {
-    const isCustom = document.getElementById("recPreset").value === "custom";
-    setManualModeVisible(isCustom);
     applyPresetWeights();
     if (APP.ready) runRecommendation();
   });
