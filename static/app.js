@@ -29,6 +29,15 @@ function fmtNum(v, suffix = "") {
   return `${Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}${suffix}`;
 }
 
+function scrollToElementWithNavOffset(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const navEl = document.querySelector(".tab-nav");
+  const offset = (navEl ? navEl.offsetHeight : 56) + 14;
+  const targetTop = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+}
+
 function formatPeriodLabel(yr) {
   const s = String(yr || "").trim();
   if (/^\d{4}\.\d{1,2}$/.test(s)) {
@@ -141,8 +150,14 @@ function setupEventListeners() {
       renderQuizStep();
     }
   });
-  document.getElementById("btnApplyManualRecommend")?.addEventListener("click", runRecommendation);
-  document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
+  document.getElementById("btnApplyManualRecommend")?.addEventListener("click", async () => {
+    await runRecommendation();
+    scrollToElementWithNavOffset("recommendTop5Card");
+  });
+  document.getElementById("btnRunRecommend").addEventListener("click", async () => {
+    await runRecommendation();
+    scrollToElementWithNavOffset("recommendTop5Card");
+  });
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
 
   document.getElementById("btnReprocessData")?.addEventListener("click", async () => {
@@ -919,14 +934,7 @@ async function runRegionCompare() {
   renderCompareTable(compared);
   renderCompareCards(compared);
   appendCalcLogs("지역 비교", res.data.calc_logs || []);
-
-  const resultsEl = document.getElementById("compareResultsStart");
-  if (resultsEl) {
-    const navEl = document.querySelector(".tab-nav");
-    const offset = (navEl ? navEl.offsetHeight : 56) + 14;
-    const targetTop = resultsEl.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
-  }
+  scrollToElementWithNavOffset("compareResultsStart");
 }
 
 function renderScoreAudit(compared) {
