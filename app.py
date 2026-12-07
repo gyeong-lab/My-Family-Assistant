@@ -830,10 +830,12 @@ def api_chat():
         "gemini-flash-lite-latest",
         "gemini-2.5-flash-lite",
         "gemini-2.5-flash",
-        "gemini-2.0-flash",
+        "gemini-flash-latest",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
         primary_model,
     ]))
-    last_err = ""
+    errors = []
     for model_name in models:
         try:
             resp = http_requests.post(
@@ -843,7 +845,7 @@ def api_chat():
                     "contents": [{"parts": [{"text": f"{sys_prompt}\n\n사용자 질문: {question}"}]}],
                     "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1200},
                 },
-                timeout=14,
+                timeout=10,
             )
             if resp.status_code == 200:
                 cands = resp.json().get("candidates", [])
@@ -856,11 +858,11 @@ def api_chat():
                         "live_kosis_used": bool(live_kosis.get("used")),
                         "live_source": live_kosis.get("source"),
                     })
-            last_err = f"{model_name} HTTP {resp.status_code}"
+            errors.append(f"{model_name} HTTP {resp.status_code}")
         except Exception as exc:
-            last_err = f"{model_name}: {exc}"
+            errors.append(f"{model_name}: {exc}")
 
-    return api_response(False, error=f"Gemini API 응답 실패 ({last_err})", status_code=502)
+    return api_response(False, error=f"Gemini API 응답 실패 ({'; '.join(errors[-3:])})", status_code=502)
 
 
 @app.route("/api/download", methods=["GET"])
