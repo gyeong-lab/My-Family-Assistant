@@ -636,11 +636,12 @@ body {
   font-size: 0.86rem;
 }
 
-/* ==================== TAB 3 상단 성향 진단 & 직접 가중치 조절 카드 ==================== */
+/* ==================== TAB 3 상단 정착 우선순위 맞춤 설정 카드 ==================== */
 .quiz-hero-card {
   margin-bottom: 18px;
-  padding: 22px 24px;
-  background: var(--card);
+  padding: 24px 26px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+  border: 1px solid #e5dcfa;
   color: var(--text);
 }
 .quiz-hero-head {
@@ -649,11 +650,24 @@ body {
   align-items: flex-start;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #efe9fc;
+}
+.quiz-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6d28d9;
+  background: #f3e8ff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
 }
 .quiz-hero-title {
   margin: 0 0 4px;
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--navy);
 }
@@ -673,43 +687,79 @@ body {
   color: #241046;
   border: 1px solid #d8cef2;
   border-radius: 10px;
-  padding: 7px 13px;
+  padding: 8px 14px;
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .quiz-mode-btn:hover {
   background: #ede9fe;
   border-color: var(--sage);
   color: #160a2e;
 }
-.quiz-progress-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-.quiz-progress-track {
-  width: 100%;
-  height: 9px;
-  border-radius: 999px;
-  background: #ede9fe;
-  overflow: hidden;
+.quiz-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   margin-bottom: 18px;
 }
-.quiz-progress-fill {
-  height: 100%;
+.quiz-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid #ebe4fa;
+  background: #faf8ff;
+  color: #6b6382;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+.quiz-step-pill.done {
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+  color: #4c1d95;
+  cursor: pointer;
+}
+.quiz-step-pill.active {
+  background: linear-gradient(135deg, #5b21b6, #7c3aed);
+  border-color: #6d28d9;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22);
+}
+.quiz-step-num {
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #5b21b6, #7c3aed, #a855f7);
-  transition: width 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(124, 58, 237, 0.12);
+  color: #4c1d95;
+}
+.quiz-step-pill.active .quiz-step-num {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.quiz-step-pill.done .quiz-step-num {
+  background: #7c3aed;
+  color: #ffffff;
+}
+.quiz-stage {
+  background: #faf8ff;
+  border: 1px solid #ece5fb;
+  border-radius: 16px;
+  padding: 18px;
 }
 .quiz-question-title {
   margin: 0 0 14px;
-  text-align: center;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 800;
   color: var(--navy);
 }
@@ -720,12 +770,10 @@ body {
 }
 .quiz-opt-card {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 5px;
-  padding: 18px 16px;
+  gap: 14px;
+  text-align: left;
+  padding: 15px 16px;
   border-radius: 14px;
   border: 1.5px solid #e5dcfa;
   background: #ffffff;
@@ -735,45 +783,95 @@ body {
 }
 .quiz-opt-card:hover {
   border-color: var(--sage);
-  background: #faf7ff;
-  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.10);
-  transform: translateY(-1px);
+  background: #fcfaff;
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.11);
+  transform: translateY(-2px);
 }
 .quiz-opt-card.selected {
   border-color: var(--sage);
-  background: #f3e8ff;
+  background: #f5f0ff;
   box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.18);
 }
+.quiz-opt-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f3e8ff, #ede9fe);
+  border: 1px solid #e2d4fc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.quiz-opt-card.selected .quiz-opt-badge {
+  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+  border-color: #6d28d9;
+}
+.quiz-opt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
 .quiz-opt-title {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: #1e1b2e;
 }
 .quiz-opt-desc {
-  font-size: 0.83rem;
+  font-size: 0.81rem;
   color: #5b5375;
   line-height: 1.4;
 }
+.quiz-opt-arrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #a78bfa;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.quiz-opt-card:hover .quiz-opt-arrow,
+.quiz-opt-card.selected .quiz-opt-arrow {
+  color: #6d28d9;
+  transform: translateX(3px);
+}
 .quiz-nav-row {
-  margin-top: 12px;
+  margin-top: 14px;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quiz-live-hint {
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-left: auto;
 }
 .quiz-done-box {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: #faf7ff;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #faf7ff 0%, #f3e8ff 100%);
   border: 1px solid #d8cef2;
   color: #1e1b2e;
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .sliders-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px 18px;
 }
+@media (max-width: 768px) {
+  .quiz-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 680px) {
+  .quiz-hero-card { padding: 18px 16px; }
+  .quiz-stage { padding: 14px; }
   .quiz-options-grid {
     grid-template-columns: 1fr;
   }

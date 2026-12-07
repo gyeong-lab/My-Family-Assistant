@@ -1163,42 +1163,46 @@ function buildWeightSliders() {
 const QUIZ_STEPS = [
   {
     key: "priority",
-    title: "Q1. 이번 지역선정에서 가장 중요한 목표는 무엇인가요?",
+    shortLabel: "정착 목표",
+    title: "이번 지역선정에서 가장 중요한 목표는 무엇인가요?",
     options: [
-      { value: "budget_saver", title: "🏠 집값 · 주거비 절약", desc: "전세·매매 부담이 적고 경제 여건이 안정적인 곳이 좋아요" },
-      { value: "infant_care", title: "👶 영유아 보육 · 돌봄", desc: "어린이집·유치원·소아과 등 육아 인프라가 중요해요" },
-      { value: "education_focus", title: "🎓 자녀 학군 · 교육 환경", desc: "학교·학원 등 교육 인프라와 안전한 통학 환경이 우선이에요" },
-      { value: "balanced", title: "⚖️ 균형 잡힌 밸런스", desc: "주거·육아·교육·생활이 고루 좋은 지역을 찾고 싶어요" },
+      { value: "budget_saver", icon: "🏠", title: "집값 · 주거비 절약", desc: "전세·매매 부담이 적고 경제 여건이 안정적인 곳이 좋아요" },
+      { value: "infant_care", icon: "👶", title: "영유아 보육 · 돌봄", desc: "어린이집·유치원·소아과 등 육아 인프라가 중요해요" },
+      { value: "education_focus", icon: "🎓", title: "자녀 학군 · 교육 환경", desc: "학교·학원 등 교육 인프라와 안전한 통학 환경이 우선이에요" },
+      { value: "balanced", icon: "⚖️", title: "균형 잡힌 밸런스", desc: "주거·육아·교육·생활이 고루 좋은 지역을 찾고 싶어요" },
     ],
   },
   {
     key: "family",
-    title: "Q2. 현재 자녀 계획 또는 양육 단계는 어떤가요?",
+    shortLabel: "가족 구성",
+    title: "현재 자녀 계획 또는 양육 단계는 어떤가요?",
     options: [
-      { value: "none", title: "💍 신혼 · 출산 예정", desc: "곧 출산을 준비하고 있어 보육·의료 여건을 함께 보고 싶어요" },
-      { value: "infant", title: "🍼 영유아 양육 중 (0~5세)", desc: "어린이집·소아청소년과 접근성이 특히 중요해요" },
-      { value: "school", title: "🎒 학령기 자녀 (6세 이상)", desc: "초·중·고 교육 환경과 안전한 생활권이 중요해요" },
-      { value: "dink", title: "🥂 자녀 계획 없음 (2인 가구)", desc: "부부의 일자리·생활 편의·문화 인프라가 더 중요해요" },
+      { value: "none", icon: "💍", title: "신혼 · 출산 예정", desc: "곧 출산을 준비하고 있어 보육·의료 여건을 함께 보고 싶어요" },
+      { value: "infant", icon: "🍼", title: "영유아 양육 중 (0~5세)", desc: "어린이집·소아청소년과 접근성이 특히 중요해요" },
+      { value: "school", icon: "🎒", title: "학령기 자녀 (6세 이상)", desc: "초·중·고 교육 환경과 안전한 생활권이 중요해요" },
+      { value: "dink", icon: "🥂", title: "자녀 계획 없음 (2인 가구)", desc: "부부의 일자리·생활 편의·문화 인프라가 더 중요해요" },
     ],
   },
   {
     key: "lifestyle",
-    title: "Q3. 선호하는 생활 분위기는 무엇인가요?",
+    shortLabel: "생활 스타일",
+    title: "선호하는 생활 분위기는 무엇인가요?",
     options: [
-      { value: "convenience", title: "☕ 문화 · 상권 · 교통 편리", desc: "대중교통이 편하고 문화시설·상권이 가까운 활기찬 곳" },
-      { value: "safety", title: "🛡️ 조용하고 안전한 치안 · 의료", desc: "지역안전등급이 우수하고 병원 접근성이 좋은 곳" },
-      { value: "economy", title: "💼 일자리 · 소득 여건 중심", desc: "고용률이 높고 물가 대비 소득 여건이 탄탄한 곳" },
-      { value: "neutral", title: "🌐 특정 분위기 무관", desc: "기본 균형 그대로 전체 지표를 고르게 반영할래요" },
+      { value: "convenience", icon: "☕", title: "문화 · 상권 · 교통 편리", desc: "대중교통이 편하고 문화시설·상권이 가까운 활기찬 곳" },
+      { value: "safety", icon: "🛡️", title: "조용하고 안전한 치안 · 의료", desc: "지역안전등급이 우수하고 병원 접근성이 좋은 곳" },
+      { value: "economy", icon: "💼", title: "일자리 · 소득 여건 중심", desc: "고용률이 높고 물가 대비 소득 여건이 탄탄한 곳" },
+      { value: "neutral", icon: "🌐", title: "특정 분위기 무관", desc: "기본 균형 그대로 전체 지표를 고르게 반영할래요" },
     ],
   },
   {
     key: "zone",
-    title: "Q4. 희망하는 거주 권역이 정해져 있나요?",
+    shortLabel: "희망 권역",
+    title: "희망하는 거주 권역이 정해져 있나요?",
     options: [
-      { value: "all", title: "🇰🇷 전국 전체 (17개 시도)", desc: "수도권과 지방을 가리지 않고 가장 잘 맞는 곳을 찾아요" },
-      { value: "capital", title: "🏙️ 수도권 (서울 · 인천 · 경기)", desc: "직주근접과 수도권 인프라 안에서 비교해 보고 싶어요" },
-      { value: "non_capital", title: "🏡 비수도권 (지방 14개 시도)", desc: "주거비 부담이 낮고 쾌적한 지방 정주 지역을 찾아요" },
-      { value: "all_keep", title: "🤷 아직 미정 (전국 비교)", desc: "일단 전국 기준으로 추천 결과를 먼저 살펴볼래요" },
+      { value: "all", icon: "🇰🇷", title: "전국 전체 (17개 시도)", desc: "수도권과 지방을 가리지 않고 가장 잘 맞는 곳을 찾아요" },
+      { value: "capital", icon: "🏙️", title: "수도권 (서울 · 인천 · 경기)", desc: "직주근접과 수도권 인프라 안에서 비교해 보고 싶어요" },
+      { value: "non_capital", icon: "🏡", title: "비수도권 (지방 14개 시도)", desc: "주거비 부담이 낮고 쾌적한 지방 정주 지역을 찾아요" },
+      { value: "all_keep", icon: "🤷", title: "아직 미정 (전국 비교)", desc: "일단 전국 기준으로 추천 결과를 먼저 살펴볼래요" },
     ],
   },
 ];
@@ -1216,7 +1220,7 @@ function setManualModeVisible(showManual) {
   if (showManual) {
     wizardEl?.classList.add("hidden");
     doneEl?.classList.add("hidden");
-    btn.textContent = "📋 성향 진단으로 돌아가기";
+    btn.textContent = "🧭 단계별 설정으로 돌아가기";
   } else {
     if (QUIZ_STATE.completed) {
       wizardEl?.classList.add("hidden");
@@ -1233,19 +1237,33 @@ function renderQuizStep() {
   const total = QUIZ_STEPS.length;
   const idx = Math.min(Math.max(QUIZ_STATE.step, 0), total - 1);
   const stepObj = QUIZ_STEPS[idx];
-  const pct = Math.round(((idx + 1) / total) * 100);
 
-  const labelEl = document.getElementById("quizStepLabel");
-  const pctEl = document.getElementById("quizStepPct");
-  const fillEl = document.getElementById("quizProgressFill");
+  const stepperEl = document.getElementById("quizStepper");
   const titleEl = document.getElementById("quizQuestionTitle");
   const gridEl = document.getElementById("quizOptionsGrid");
   const prevBtn = document.getElementById("btnQuizPrev");
 
-  if (labelEl) labelEl.textContent = `질문 ${idx + 1} / ${total}`;
-  if (pctEl) pctEl.textContent = `${pct}%`;
-  if (fillEl) fillEl.style.width = `${pct}%`;
-  if (titleEl) titleEl.textContent = stepObj.title;
+  if (stepperEl) {
+    stepperEl.innerHTML = QUIZ_STEPS.map((st, i) => {
+      const isActive = i === idx;
+      const isDone = i < idx;
+      const cls = isActive ? "active" : (isDone ? "done" : "");
+      return `
+        <button type="button" class="quiz-step-pill ${cls}" data-step="${i}" ${isDone ? "" : "disabled"}>
+          <span class="quiz-step-num">${isDone ? "✓" : i + 1}</span>
+          <span>${st.shortLabel}</span>
+        </button>
+      `;
+    }).join("");
+    stepperEl.querySelectorAll(".quiz-step-pill.done").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        QUIZ_STATE.step = Number(pill.dataset.step);
+        renderQuizStep();
+      });
+    });
+  }
+
+  if (titleEl) titleEl.textContent = `${idx + 1}단계. ${stepObj.title}`;
   if (prevBtn) prevBtn.classList.toggle("hidden", idx === 0);
 
   if (gridEl) {
@@ -1253,8 +1271,12 @@ function renderQuizStep() {
     gridEl.innerHTML = stepObj.options
       .map((opt) => `
         <button type="button" class="quiz-opt-card ${selectedVal === opt.value ? "selected" : ""}" data-value="${opt.value}">
-          <span class="quiz-opt-title">${opt.title}</span>
-          <span class="quiz-opt-desc">${opt.desc}</span>
+          <span class="quiz-opt-badge" aria-hidden="true">${opt.icon}</span>
+          <span class="quiz-opt-body">
+            <span class="quiz-opt-title">${opt.title}</span>
+            <span class="quiz-opt-desc">${opt.desc}</span>
+          </span>
+          <span class="quiz-opt-arrow" aria-hidden="true">→</span>
         </button>
       `)
       .join("");

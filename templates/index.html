@@ -263,27 +263,25 @@
       <div class="card quiz-hero-card" id="quizHeroCard">
         <div class="quiz-hero-head">
           <div>
-            <h3 class="quiz-hero-title">우리 가족 성향 진단 &amp; 맞춤 가중치 설정</h3>
-            <p class="quiz-hero-sub">4가지 질문에 답하면 7개 정주 여건 분야의 가중치와 희망 권역이 자동으로 설정됩니다.</p>
+            <span class="quiz-eyebrow">STEP-BY-STEP SETTLEMENT MATCHING</span>
+            <h3 class="quiz-hero-title">우리 가족 정착 우선순위 맞춤 설정</h3>
+            <p class="quiz-hero-sub">4가지 핵심 조건을 고르면 7개 정주 여건 비중과 희망 권역이 자동으로 맞춰집니다.</p>
           </div>
           <div class="quiz-hero-actions">
             <button type="button" id="btnToggleManualMode" class="btn quiz-mode-btn">🎚️ 직접 수치 조절</button>
-            <button type="button" id="btnRestartQuiz" class="btn quiz-mode-btn hidden">↺ 다시 진단하기</button>
+            <button type="button" id="btnRestartQuiz" class="btn quiz-mode-btn hidden">↺ 다시 설정하기</button>
           </div>
         </div>
 
         <div id="quizWizardView">
-          <div class="quiz-progress-row">
-            <span id="quizStepLabel">질문 1 / 4</span>
-            <span id="quizStepPct">25%</span>
-          </div>
-          <div class="quiz-progress-track">
-            <div id="quizProgressFill" class="quiz-progress-fill" style="width: 25%;"></div>
-          </div>
-          <h4 id="quizQuestionTitle" class="quiz-question-title"></h4>
-          <div id="quizOptionsGrid" class="quiz-options-grid"></div>
-          <div class="quiz-nav-row">
-            <button type="button" id="btnQuizPrev" class="btn btn-ghost btn-sm hidden">← 이전 질문</button>
+          <div id="quizStepper" class="quiz-stepper" aria-label="맞춤 설정 진행 단계"></div>
+          <div class="quiz-stage">
+            <h4 id="quizQuestionTitle" class="quiz-question-title"></h4>
+            <div id="quizOptionsGrid" class="quiz-options-grid"></div>
+            <div class="quiz-nav-row">
+              <button type="button" id="btnQuizPrev" class="btn btn-ghost btn-sm hidden">← 이전 단계</button>
+              <span id="quizLiveHint" class="quiz-live-hint">원하는 카드를 클릭하면 다음 단계로 넘어갑니다.</span>
+            </div>
           </div>
         </div>
 
