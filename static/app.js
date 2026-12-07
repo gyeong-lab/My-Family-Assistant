@@ -99,12 +99,24 @@ function setupEventListeners() {
     document.getElementById(id)?.addEventListener("input", syncHousingBudgetFromFundsAndLoan);
   });
   document.getElementById("recPreset").addEventListener("change", () => {
+    const isCustom = document.getElementById("recPreset").value === "custom";
+    setCustomSlidersVisible(isCustom);
     applyPresetWeights();
     if (APP.ready) runRecommendation();
   });
   document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
   document.getElementById("btnToggleQuickQuiz")?.addEventListener("click", toggleQuickQuizBox);
   document.getElementById("btnApplyQuickQuiz")?.addEventListener("click", applyQuickQuizWeights);
+  document.getElementById("btnToggleCustomSliders")?.addEventListener("click", () => {
+    const slidersEl = document.getElementById("weightSliders");
+    const willShow = slidersEl ? slidersEl.classList.contains("hidden") : true;
+    setCustomSlidersVisible(willShow);
+    if (willShow) {
+      const presetSel = document.getElementById("recPreset");
+      if (presetSel) presetSel.value = "custom";
+      updatePresetSummaryBox();
+    }
+  });
   document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
 
@@ -1130,6 +1142,14 @@ function buildWeightSliders() {
   updatePresetSummaryBox();
 }
 
+function setCustomSlidersVisible(visible) {
+  const slidersEl = document.getElementById("weightSliders");
+  const btn = document.getElementById("btnToggleCustomSliders");
+  if (!slidersEl || !btn) return;
+  slidersEl.classList.toggle("hidden", !visible);
+  btn.textContent = visible ? "▲ 직접 수치 조절 닫기" : "🎚️ 직접 수치 조절하기";
+}
+
 function toggleQuickQuizBox() {
   const box = document.getElementById("quickQuizBox");
   const btn = document.getElementById("btnToggleQuickQuiz");
@@ -1503,6 +1523,7 @@ function resetRecommendForm() {
   syncHousingBudgetFromFundsAndLoan();
   if (document.getElementById("recBurdenLimit")) document.getElementById("recBurdenLimit").value = 40;
   document.getElementById("recPreset").value = "balanced";
+  setCustomSlidersVisible(false);
   toggleHousingInputs();
   applyPresetWeights();
   APP.previousRecommendInput = null;
