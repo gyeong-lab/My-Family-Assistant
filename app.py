@@ -824,7 +824,14 @@ def api_chat():
 
     display_model = env.get("DISPLAY_MODEL_NAME") or "gemini-3.1-flash-lite"
     primary_model = env.get("GEMINI_MODEL") or "gemini-3.1-flash-lite"
-    models = list(dict.fromkeys([display_model, "gemini-flash-lite-latest", primary_model]))
+    models = list(dict.fromkeys([
+        display_model,
+        "gemini-flash-lite-latest",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        primary_model,
+    ]))
     last_err = ""
     for model_name in models:
         try:
