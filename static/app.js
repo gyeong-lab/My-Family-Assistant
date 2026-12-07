@@ -754,7 +754,7 @@ async function loadCorrelation() {
         ? `통계적으로 유의한 <strong>양(+)의 상관관계</strong>가 나타나, 순유입률이 높은 지역일수록 <strong>${yLabel}</strong>도 높은 경향을 보입니다.`
         : `통계적으로 유의한 <strong>음(-)의 상관관계</strong>가 나타나, 순유입률이 높은 지역일수록 <strong>${yLabel}</strong>는 낮은 경향을 보입니다.`;
     } else {
-      meaning = `유의수준 5%(p &lt; 0.05) 기준으로 <strong>${yLabel}</strong> 단일 지표만으로는 청년층(20~34세) 순이동률과 뚜렷한 직선형 상관관계가 확인되지 않습니다 (여러 정주·고용·주거 요인이 복합 작용).`;
+      meaning = `유의수준 5%(p &lt; 0.05) 기준으로 <strong>${yLabel}</strong> 단일 지표만으로는 청년층(19~34세) 순이동률과 뚜렷한 직선형 상관관계가 확인되지 않습니다 (여러 정주·고용·주거 요인이 복합 작용).`;
     }
     const pts = (d.points || []).slice().sort((a, b) => b.y - a.y);
     const extremeNote = pts.length >= 2
@@ -763,7 +763,7 @@ async function loadCorrelation() {
     guideEl.innerHTML = `
       <div><strong>선택 지표 설명:</strong> ${metricHints[yKey] || yLabel}${extremeNote}</div>
       <div style="margin-top:4px;"><strong>이 그래프가 말하는 내용:</strong> 점들이 오른쪽 위로 향하면 양(+)의 관계, 오른쪽 아래로 향하면 음(-)의 관계입니다. ${meaning}</div>
-      <div style="margin-top:4px;"><strong>가로축(X축 · 열):</strong> 청년층(20~34세) 순이동률(‰) = (청년 전입 − 청년 전출) ÷ 청년 인구 × 1,000 (0 이상 순유입 / 0 미만 순유출) &nbsp;|&nbsp; <strong>세로축(Y축 · 행):</strong> ${yLabel} &nbsp;|&nbsp; <strong>각 점:</strong> 전국 17개 시·도 각각 1개</div>
+      <div style="margin-top:4px;"><strong>가로축(X축 · 열):</strong> 청년층(19~34세) 순이동률(‰) = (청년 전입 − 청년 전출) ÷ 청년 인구 × 1,000 (0 이상 순유입 / 0 미만 순유출) &nbsp;|&nbsp; <strong>세로축(Y축 · 행):</strong> ${yLabel} &nbsp;|&nbsp; <strong>각 점:</strong> 전국 17개 시·도 각각 1개</div>
     `;
   }
 
@@ -882,7 +882,7 @@ async function loadCorrelation() {
       maintainAspectRatio: false,
       layout: { padding: { top: 18, right: 14 } },
       scales: {
-        x: { title: { display: true, text: "가로축(X): 청년층(20~34세) 순이동률 (‰)" } },
+        x: { title: { display: true, text: "가로축(X): 청년층(19~34세) 순이동률 (‰)" } },
         y: { title: { display: true, text: `세로축(Y): ${yLabel}` } },
       },
       plugins: {
