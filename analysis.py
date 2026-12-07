@@ -506,13 +506,14 @@ def compute_domain_scores(
 ) -> Tuple[Dict[str, Optional[float]], float]:
     """
     각 분야 내부의 유효 지표들을 가중평균하여 분야별 점수(0~100)를 계산합니다.
-    육아 분야는 생활권 면적 밀집도(10㎢당 어린이집·유치원) 비중을 높이고, 영유아 수 대비 지표 비중은 낮춰 반영합니다.
+    육아 분야는 생활권 면적 밀집도(어린이집 20%·유치원 20% = 40%), 영유아 수 대비 공급 여유도(어린이집 20%·유치원 20% = 40%),
+    공공 육아종합지원센터(20%)를 균형 있게 동일 비율(각 20%)로 반영합니다.
     전체 필수 지표 대비 확보된 지표 비율(데이터 충족률 %)도 함께 반환합니다.
     """
     metric_weights: Dict[str, float] = {
-        "daycare_per_10km2": 3.0,
-        "kindergartens_per_10km2": 3.0,
-        "childcare_centers_per_10k_infants": 2.0,
+        "daycare_per_10km2": 1.0,
+        "kindergartens_per_10km2": 1.0,
+        "childcare_centers_per_10k_infants": 1.0,
         "daycare_per_1k_infants": 1.0,
         "kindergartens_per_1k_infants": 1.0,
     }
