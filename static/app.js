@@ -719,7 +719,14 @@ async function loadCorrelation() {
   const d = res.data;
   const ySel = document.getElementById("corrMetricSelect");
   const yLabel = ySel ? ySel.options[ySel.selectedIndex].text : "선택 지표";
-  summaryEl.textContent = `Pearson r = ${d.pearson_r?.toFixed(3)} (p=${d.pearson_p?.toFixed(3)}), Spearman ρ = ${d.spearman_r?.toFixed(3)}, 표본 수 n = ${d.n}. (${d.note})`;
+  const rDisp = d.pearson_r !== null && d.pearson_r !== undefined ? d.pearson_r.toFixed(3) : "-";
+  const pDisp = d.pearson_p !== null && d.pearson_p !== undefined ? d.pearson_p.toFixed(3) : "-";
+  const spDisp = d.spearman_r !== null && d.spearman_r !== undefined ? d.spearman_r.toFixed(3) : "-";
+  const rAbs = Math.abs(d.pearson_r ?? 0);
+  const strengthText = (d.pearson_p ?? 1) < 0.05
+    ? `${(d.pearson_r ?? 0) >= 0 ? "뚜렷한 양(+)의" : "뚜렷한 음(-)의"} 상관관계`
+    : (rAbs >= 0.3 ? "약한 경향 (통계적 유의성 부족)" : "뚜렷한 직선 관계 없음");
+  summaryEl.textContent = `${strengthText} | 상관계수 r = ${rDisp} (p=${pDisp}), Spearman ρ = ${spDisp}, n = ${d.n}`;
 
   const metricHints = {
     newlywed_income_median_man: "초혼 신혼부부 가구의 연간 소득 중앙값(만원, KOSIS 2024)으로, 지역별 가계 소득 수준을 나타냅니다.",
@@ -813,31 +820,60 @@ async function loadCorrelation() {
     },
   };
 
+  const ptsAll = d.points || [];
+  let trendDataset = null;
+  if (ptsAll.length >= 2) {
+    const meanX = ptsAll.reduce((s, p) => s + p.x, 0) / ptsAll.length;
+    const meanY = ptsAll.reduce((s, p) => s + p.y, 0) / ptsAll.length;
+    const num = ptsAll.reduce((s, p) => s + (p.x - meanX) * (p.y - meanY), 0);
+    const den = ptsAll.reduce((s, p) => s + (p.x - meanX) ** 2, 0);
+    if (den > 0) {
+      const slope = num / den;
+      const intercept = meanY - slope * meanX;
+      const minX = Math.min(...ptsAll.map((p) => p.x));
+      const maxX = Math.max(...ptsAll.map((p) => p.x));
+      trendDataset = {
+        type: "line",
+        label: `추세선 (r = ${rDisp})`,
+        data: [
+          { x: minX, y: +(slope * minX + intercept).toFixed(2) },
+          { x: maxX, y: +(slope * maxX + intercept).toFixed(2) },
+        ],
+        borderColor: "#7c3aed",
+        borderWidth: 2.2,
+        borderDash: [6, 4],
+        pointRadius: 0,
+        fill: false,
+      };
+    }
+  }
+
+  const corrDatasets = [
+    {
+      label: "순유입 지역 (+)",
+      data: inflowPts,
+      backgroundColor: "#2563EB",
+      borderColor: "#ffffff",
+      borderWidth: 1.5,
+      pointRadius: 6.5,
+      pointHoverRadius: 8.5,
+    },
+    {
+      label: "순유출 지역 (-)",
+      data: outflowPts,
+      backgroundColor: "#E11D48",
+      borderColor: "#ffffff",
+      borderWidth: 1.5,
+      pointRadius: 6.5,
+      pointHoverRadius: 8.5,
+    },
+  ];
+  if (trendDataset) corrDatasets.push(trendDataset);
+
   destroyChart("correlation");
   APP.charts.correlation = new Chart(document.getElementById("chartCorrelation"), {
     type: "scatter",
-    data: {
-      datasets: [
-        {
-          label: "순유입 지역 (+)",
-          data: inflowPts,
-          backgroundColor: "#2563EB",
-          borderColor: "#ffffff",
-          borderWidth: 1.5,
-          pointRadius: 6.5,
-          pointHoverRadius: 8.5,
-        },
-        {
-          label: "순유출 지역 (-)",
-          data: outflowPts,
-          backgroundColor: "#E11D48",
-          borderColor: "#ffffff",
-          borderWidth: 1.5,
-          pointRadius: 6.5,
-          pointHoverRadius: 8.5,
-        },
-      ],
-    },
+    data: { datasets: corrDatasets },
     plugins: [scatterRegionLabelsPlugin],
     options: {
       responsive: true,
@@ -850,7 +886,10 @@ async function loadCorrelation() {
       plugins: {
         tooltip: {
           callbacks: {
-            label: (ctx) => `${ctx.raw.label}: (청년 순이동률 ${ctx.raw.x}‰, ${ctx.raw.y})`,
+            label: (ctx) => {
+              if (ctx.dataset.type === "line") return ctx.dataset.label;
+              return `${ctx.raw.label}: (청년 순이동률 ${ctx.raw.x}‰, ${ctx.raw.y})`;
+            },
           },
         },
       },
