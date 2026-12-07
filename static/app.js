@@ -31,9 +31,13 @@ function fmtNum(v, suffix = "") {
 
 async function fetchJson(url, options = {}) {
   const res = await fetch(url, {
+    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  if (res.status === 401) {
+    window.location.href = "/login";
+  }
   return res.json();
 }
 

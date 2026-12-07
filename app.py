@@ -6,6 +6,7 @@ import io
 import json
 import logging
 import os
+from datetime import timedelta
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -26,6 +27,9 @@ logger = logging.getLogger("my_family_assistant.app")
 
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "my-family-assistant-secret-key-2026")
 SITE_PASSWORD = os.getenv("SITE_PASSWORD", "1234")
 
@@ -66,6 +70,7 @@ def require_site_password():
     if path in {"/health", "/login", "/logout", "/favicon.ico"} or path.startswith("/static/"):
         return None
     if session.get("site_authenticated"):
+        session.permanent = True
         return None
     if path.startswith("/api/"):
         return api_response(False, error="비밀번호 인증이 필요합니다.", status_code=401)
@@ -85,6 +90,7 @@ def login():
         password = payload.get("password", "")
 
     if str(password) == SITE_PASSWORD:
+        session.permanent = True
         session["site_authenticated"] = True
         if request.is_json:
             return api_response(True, {"authenticated": True})
