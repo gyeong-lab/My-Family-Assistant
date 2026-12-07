@@ -359,6 +359,43 @@
 
           <fieldset class="input-section">
             <legend>중요도 프리셋 및 가중치</legend>
+            <div style="margin-bottom:10px;">
+              <button type="button" id="btnToggleQuickQuiz" class="btn btn-outline btn-sm" style="width:100%;">
+                💬 간단 질문으로 가중치 자동 설정
+              </button>
+              <div id="quickQuizMsg" class="muted-note hidden" style="margin-top:6px; color:var(--sage); font-weight:600;"></div>
+            </div>
+            <div id="quickQuizBox" class="detail-strip hidden" style="margin:0 0 12px; padding:12px; background:#faf7ff; border:1px solid #d8cef2; border-radius:12px;">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="qqPriority">1. 가장 우선하는 정착 가치는?</label>
+                <select id="qqPriority">
+                  <option value="balanced">⚖️ 전반적으로 고른 균형</option>
+                  <option value="budget_saver">🏠 집값 · 주거비 부담 절약</option>
+                  <option value="infant_care">👶 영유아 보육 · 돌봄 환경</option>
+                  <option value="education_focus">🎓 자녀 학군 · 교육 인프라</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="qqFamily">2. 현재 자녀 계획 또는 양육 단계는?</label>
+                <select id="qqFamily">
+                  <option value="none">신혼 · 출산 예정</option>
+                  <option value="infant">영유아 양육 중 (0~5세)</option>
+                  <option value="school">학령기 자녀 (6세 이상)</option>
+                  <option value="dink">자녀 계획 없음 (2인 가구)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <label for="qqLifestyle">3. 선호하는 생활 분위기는?</label>
+                <select id="qqLifestyle">
+                  <option value="neutral">무관 (기본 균형 유지)</option>
+                  <option value="convenience">☕ 문화 · 상권 · 대중교통 편리</option>
+                  <option value="safety">🛡️ 조용하고 안전한 치안 · 의료</option>
+                </select>
+              </div>
+              <button type="button" id="btnApplyQuickQuiz" class="btn btn-primary btn-sm" style="width:100%;">
+                답변으로 가중치 자동 설정
+              </button>
+            </div>
             <div class="form-group">
               <label for="recPreset">가족 유형 프리셋 (예시 설정)</label>
               <select id="recPreset"></select>

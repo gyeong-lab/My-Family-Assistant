@@ -103,6 +103,8 @@ function setupEventListeners() {
     if (APP.ready) runRecommendation();
   });
   document.getElementById("recChildAge").addEventListener("change", applyChildAgeSuggestion);
+  document.getElementById("btnToggleQuickQuiz")?.addEventListener("click", toggleQuickQuizBox);
+  document.getElementById("btnApplyQuickQuiz")?.addEventListener("click", applyQuickQuizWeights);
   document.getElementById("btnRunRecommend").addEventListener("click", runRecommendation);
   document.getElementById("btnResetRecommend").addEventListener("click", resetRecommendForm);
 
@@ -1126,6 +1128,86 @@ function buildWeightSliders() {
     });
   });
   updatePresetSummaryBox();
+}
+
+function toggleQuickQuizBox() {
+  const box = document.getElementById("quickQuizBox");
+  const btn = document.getElementById("btnToggleQuickQuiz");
+  if (!box || !btn) return;
+  const isHidden = box.classList.toggle("hidden");
+  btn.textContent = isHidden ? "💬 간단 질문으로 가중치 자동 설정" : "▲ 간단 질문 닫기";
+}
+
+function applyQuickQuizWeights() {
+  const priority = document.getElementById("qqPriority")?.value || "balanced";
+  const family = document.getElementById("qqFamily")?.value || "none";
+  const lifestyle = document.getElementById("qqLifestyle")?.value || "neutral";
+
+  const base = { ...(APP.presets?.[priority]?.weights || APP.presets?.balanced?.weights || {
+    housing: 20, childcare: 15, education: 15, medical: 15, economy: 15, living: 10, safety: 10,
+  }) };
+
+  if (family === "none") {
+    base.childcare += 5;
+    base.medical += 5;
+  } else if (family === "infant") {
+    base.childcare += 10;
+    base.medical += 5;
+    base.housing -= 5;
+  } else if (family === "school") {
+    base.education += 10;
+    base.safety += 5;
+    base.childcare -= 5;
+  } else if (family === "dink") {
+    base.living += 10;
+    base.economy += 5;
+    base.childcare -= 10;
+  }
+
+  if (lifestyle === "convenience") {
+    base.living += 10;
+    base.housing -= 5;
+  } else if (lifestyle === "safety") {
+    base.safety += 10;
+    base.medical += 5;
+    base.living -= 5;
+  }
+
+  DOMAIN_ORDER.forEach((d) => {
+    base[d] = Math.max(5, Number(base[d] || 5));
+  });
+  const total = DOMAIN_ORDER.reduce((acc, d) => acc + base[d], 0);
+  const normalized = {};
+  let sumNorm = 0;
+  let maxKey = DOMAIN_ORDER[0];
+  DOMAIN_ORDER.forEach((d) => {
+    normalized[d] = Math.round((base[d] / total) * 100);
+    sumNorm += normalized[d];
+    if (normalized[d] > normalized[maxKey]) maxKey = d;
+  });
+  normalized[maxKey] += 100 - sumNorm;
+
+  const presetSel = document.getElementById("recPreset");
+  if (presetSel) presetSel.value = "custom";
+  DOMAIN_ORDER.forEach((d) => {
+    const val = normalized[d];
+    const sl = document.getElementById(`wSlider_${d}`);
+    const vl = document.getElementById(`wVal_${d}`);
+    if (sl) sl.value = val;
+    if (vl) vl.textContent = `${val}%`;
+  });
+  updatePresetSummaryBox();
+
+  const box = document.getElementById("quickQuizBox");
+  const btn = document.getElementById("btnToggleQuickQuiz");
+  const msg = document.getElementById("quickQuizMsg");
+  if (box) box.classList.add("hidden");
+  if (btn) btn.textContent = "💬 간단 질문으로 가중치 자동 설정";
+  if (msg) {
+    msg.textContent = "✓ 질문 답변에 맞춰 아래 가중치가 자동 설정되었습니다.";
+    msg.classList.remove("hidden");
+  }
+  if (APP.ready) runRecommendation();
 }
 
 function applyPresetWeights() {
