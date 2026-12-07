@@ -510,11 +510,11 @@ def compute_domain_scores(
     전체 필수 지표 대비 확보된 지표 비율(데이터 충족률 %)도 함께 반환합니다.
     """
     metric_weights: Dict[str, float] = {
-        "daycare_per_10km2": 2.5,
-        "kindergartens_per_10km2": 1.5,
-        "childcare_centers_per_10k_infants": 1.0,
-        "daycare_per_1k_infants": 0.5,
-        "kindergartens_per_1k_infants": 0.5,
+        "daycare_per_10km2": 3.0,
+        "kindergartens_per_10km2": 3.0,
+        "childcare_centers_per_10k_infants": 2.0,
+        "daycare_per_1k_infants": 1.0,
+        "kindergartens_per_1k_infants": 1.0,
     }
     domain_scores: Dict[str, Optional[float]] = {}
     total_possible = 0
